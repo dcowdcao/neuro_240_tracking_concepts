@@ -1,0 +1,365 @@
+{
+  "app": "neuro240-featurizers",
+  "mode": "smoke",
+  "experiment": "prereg11",
+  "p08_winner": null,
+  "jobs_pattern": "",
+  "results_volume": "neuro240-results",
+  "containers": {
+    "gpu": {
+      "name": "gpu",
+      "gpu": "A100-40GB",
+      "cpu_cores": 2.0,
+      "memory_gib": 16
+    },
+    "cpu": {
+      "name": "cpu",
+      "gpu": null,
+      "cpu_cores": 4.0,
+      "memory_gib": 8
+    }
+  },
+  "usd_per_second": {
+    "gpu": 0.00064472,
+    "cpu": 7.015999999999999e-05
+  },
+  "budget_item": "smoke",
+  "estimated_worst_case_total_usd": 0.34,
+  "estimated_typical_total_usd": 0.17,
+  "confirm_estimate_usd": 0.34,
+  "timing_profile": {
+    "source": "MEASURED: results/featurizers_gpt2_timing/timing_run.json",
+    "measured": true,
+    "gpu_container_startup_seconds": 20.0,
+    "cpu_container_startup_seconds": 20.0,
+    "stream_tokens_per_second": 117135.80710152356,
+    "cache_tokens_per_second": 101519.27424130839,
+    "featurizer_step_seconds": {
+      "batchtopk_sae": {
+        "8": -0.0029784393310546874,
+        "16": 0.026454448699951172,
+        "32": 0.06481977462768555
+      },
+      "vanilla_bsf": {
+        "8": 0.0027199940794096255,
+        "16": 0.013461738120852496,
+        "32": 0.047083144676028275
+      }
+    },
+    "heldout_eval_seconds_per_million_tokens": {
+      "batchtopk_sae": 2.048299336728417,
+      "vanilla_bsf": 1.6110719047387143
+    },
+    "gpu_model_load_seconds": {
+      "base": 2.8718857765197754,
+      "lora": 3.7118442058563232,
+      "full": 5.189336061477661
+    },
+    "cpu_model_load_seconds": {
+      "base": 3.0806262493133545,
+      "lora": 4.052855491638184,
+      "full": 6.148247480392456
+    },
+    "token_set_seconds_per_million_tokens": 3.819339686315261,
+    "concept_activation_seconds_cpu": 5.711282730102539,
+    "manifold_metrics_seconds_per_featurizer": {
+      "batchtopk_sae": 175.99538850784302,
+      "vanilla_bsf": 192.9531168937683
+    },
+    "volume_commit_seconds": 2.6504199504852295
+  },
+  "budget_before_launch": {
+    "item": "smoke",
+    "estimated_cost_usd": 0.34,
+    "item_cap_usd": 5.0,
+    "spent_on_item_usd": 1.1840000000000002,
+    "total_spent_usd": 100.274,
+    "total_budget_usd": 250.0,
+    "reserve_usd": 125.0,
+    "num_pending_rows": 2,
+    "violations": []
+  },
+  "git_commit": "7364393327cd4741b1a940477b833534816958c2",
+  "provenance": {
+    "git_commit": "7364393327cd4741b1a940477b833534816958c2",
+    "git_branch": "gating-and-setup",
+    "git_tree_dirty": true,
+    "git_dirty_paths": [
+      "results/manifold_explorer/index.html",
+      "scripts/build_manifold_explorer_data.py"
+    ],
+    "git_untracked_paths": [
+      "results/manifold_trajectories/pythia_160m_pretraining_calendar_circles_SMOKE_TEST/"
+    ],
+    "utc_timestamp": "2026-11-30T14:50:51+00:00",
+    "python_version": "3.11.14",
+    "platform": "macOS-15.3.1-arm64-arm-64bit"
+  },
+  "waves": [
+    [
+      "SMOKE_P11_fit"
+    ],
+    [
+      "SMOKE_P11_metrics",
+      "SMOKE_P11_links"
+    ],
+    [
+      "SMOKE_P11_swap"
+    ]
+  ],
+  "already_complete": [],
+  "jobs": [
+    {
+      "job_id": "SMOKE_P11_fit",
+      "resource": "gpu",
+      "typical_seconds": 120.0,
+      "worst_case_seconds": 240,
+      "usd_per_second": 0.00064472,
+      "typical_usd": 0.0774,
+      "worst_case_usd": 0.1547,
+      "job": {
+        "job_id": "SMOKE_P11_fit",
+        "block": "SMOKE",
+        "operation": "p08_fit",
+        "resource": "gpu",
+        "budget_item": "smoke",
+        "output_dir": "featurizers_gpt2_dense_prereg11_SMOKE_TEST",
+        "depends_on": [],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": null,
+        "links": [],
+        "smoke_test": true,
+        "config_ids": [
+          "sae_k6_owt",
+          "bsf3_l2_owt"
+        ]
+      }
+    },
+    {
+      "job_id": "SMOKE_P11_metrics",
+      "resource": "cpu",
+      "typical_seconds": 120.0,
+      "worst_case_seconds": 240,
+      "usd_per_second": 7.015999999999999e-05,
+      "typical_usd": 0.0084,
+      "worst_case_usd": 0.0168,
+      "job": {
+        "job_id": "SMOKE_P11_metrics",
+        "block": "SMOKE",
+        "operation": "p08_metrics",
+        "resource": "cpu",
+        "budget_item": "smoke",
+        "output_dir": "featurizers_gpt2_dense_prereg11_SMOKE_TEST",
+        "depends_on": [
+          "SMOKE_P11_fit"
+        ],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": null,
+        "links": [],
+        "smoke_test": true,
+        "config_ids": [
+          "sae_k6_owt",
+          "bsf3_l2_owt"
+        ]
+      }
+    },
+    {
+      "job_id": "SMOKE_P11_links",
+      "resource": "gpu",
+      "typical_seconds": 120.0,
+      "worst_case_seconds": 240,
+      "usd_per_second": 0.00064472,
+      "typical_usd": 0.0774,
+      "worst_case_usd": 0.1547,
+      "job": {
+        "job_id": "SMOKE_P11_links",
+        "block": "SMOKE",
+        "operation": "p08_links",
+        "resource": "gpu",
+        "budget_item": "smoke",
+        "output_dir": "featurizers_gpt2_dense_prereg11_SMOKE_TEST",
+        "depends_on": [
+          "SMOKE_P11_fit"
+        ],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": null,
+        "links": [
+          {
+            "index": 1,
+            "step": 10,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora16__april_august__seed0/checkpoint_weights/step00010",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 2,
+            "step": 10,
+            "checkpoint_dir": "gate_runs/dense_timing__T-full__april_august__seed0/checkpoint_weights/step00010",
+            "model_type": "full",
+            "label_template": "dense_timing__T-full__april_august__seed0"
+          },
+          {
+            "index": 3,
+            "step": 0,
+            "checkpoint_dir": null,
+            "model_type": "base",
+            "label_template": "base_model"
+          }
+        ],
+        "smoke_test": true,
+        "config_ids": [
+          "sae_k6_owt",
+          "bsf3_l2_owt"
+        ]
+      }
+    },
+    {
+      "job_id": "SMOKE_P11_swap",
+      "resource": "cpu",
+      "typical_seconds": 120.0,
+      "worst_case_seconds": 240,
+      "usd_per_second": 7.015999999999999e-05,
+      "typical_usd": 0.0084,
+      "worst_case_usd": 0.0168,
+      "job": {
+        "job_id": "SMOKE_P11_swap",
+        "block": "SMOKE",
+        "operation": "p08_swap",
+        "resource": "cpu",
+        "budget_item": "smoke",
+        "output_dir": "featurizers_gpt2_dense_prereg11_SMOKE_TEST",
+        "depends_on": [
+          "SMOKE_P11_links",
+          "SMOKE_P11_metrics"
+        ],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": null,
+        "links": [
+          {
+            "index": 1,
+            "step": 10,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora16__april_august__seed0/checkpoint_weights/step00010",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 2,
+            "step": 10,
+            "checkpoint_dir": "gate_runs/dense_timing__T-full__april_august__seed0/checkpoint_weights/step00010",
+            "model_type": "full",
+            "label_template": "dense_timing__T-full__april_august__seed0"
+          },
+          {
+            "index": 3,
+            "step": 0,
+            "checkpoint_dir": null,
+            "model_type": "base",
+            "label_template": "base_model"
+          }
+        ],
+        "smoke_test": true,
+        "config_ids": [
+          "sae_k6_owt",
+          "bsf3_l2_owt"
+        ]
+      }
+    }
+  ],
+  "status": "finished",
+  "results": [
+    {
+      "job_id": "SMOKE_P11_fit",
+      "output_dir_on_volume": "featurizers_gpt2_dense_prereg11_SMOKE_TEST",
+      "app": "neuro240-featurizers",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "cpu_count": 18,
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8PEZX7ZW10KK5M979P83CNR",
+      "smoke_test": true,
+      "status": "completed",
+      "stage_seconds": {
+        "fit": 9.204377889633179
+      },
+      "wall_clock_seconds": 16.850852251052856,
+      "local_wall_clock_seconds": 22.581088066101074
+    },
+    {
+      "job_id": "SMOKE_P11_metrics",
+      "output_dir_on_volume": "featurizers_gpt2_dense_prereg11_SMOKE_TEST",
+      "app": "neuro240-featurizers",
+      "gpu_name": null,
+      "cpu_count": 20,
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8PF0MZFQK6VCYTJ4GCARAGR",
+      "smoke_test": true,
+      "status": "completed",
+      "stage_seconds": {
+        "metrics": 44.86428475379944
+      },
+      "wall_clock_seconds": 54.67273831367493,
+      "local_wall_clock_seconds": 62.551926136016846
+    },
+    {
+      "job_id": "SMOKE_P11_links",
+      "output_dir_on_volume": "featurizers_gpt2_dense_prereg11_SMOKE_TEST",
+      "app": "neuro240-featurizers",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "cpu_count": 18,
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8PEZX7ZW10KK5M979P83CNR",
+      "smoke_test": true,
+      "status": "completed",
+      "stage_seconds": {
+        "dense_timing__T-lora16__april_august__seed0": 5.657705783843994,
+        "dense_timing__T-full__april_august__seed0": 6.493140935897827,
+        "base_model": 4.135107755661011
+      },
+      "wall_clock_seconds": 18.809679985046387,
+      "local_wall_clock_seconds": 62.53587198257446
+    },
+    {
+      "job_id": "SMOKE_P11_swap",
+      "output_dir_on_volume": "featurizers_gpt2_dense_prereg11_SMOKE_TEST",
+      "app": "neuro240-featurizers",
+      "gpu_name": null,
+      "cpu_count": 20,
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8PF0MZFQK6VCYTJ4GCARAGR",
+      "smoke_test": true,
+      "status": "completed",
+      "stage_seconds": {
+        "dense_timing__T-lora16__april_august__seed0": 25.249503135681152,
+        "dense_timing__T-full__april_august__seed0": 26.18138575553894,
+        "base_model": 22.52320384979248
+      },
+      "wall_clock_seconds": 78.99449348449707,
+      "local_wall_clock_seconds": 79.07977199554443
+    }
+  ],
+  "launch_wall_clock_seconds": 164.7887201309204,
+  "finished_utc": "2026-11-30T14:53:37+00:00"
+}

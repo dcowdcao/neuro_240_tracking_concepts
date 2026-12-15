@@ -1,0 +1,88 @@
+{
+  "app": "neuro240-board-seam-exposure",
+  "mode": "campaign",
+  "config": "configs/board_seam_exposure_8x8.yaml",
+  "only": "mobius__seam_biased_w8__heldout4__seed0",
+  "gpu": "A100",
+  "container": {
+    "cpu_cores": 2.0,
+    "memory_gib": 8
+  },
+  "max_containers": 8,
+  "budget_item": "board_seam_exposure",
+  "estimate": {
+    "runs": 1,
+    "usd_per_container_second": 0.00062696,
+    "typical_container_minutes": 7.616666666666666,
+    "worst_case_container_minutes": 22.0,
+    "typical_total_usd": 0.29,
+    "worst_case_total_usd": 0.83,
+    "max_containers": 8,
+    "waves": 1,
+    "typical_wall_clock_minutes": 7.616666666666666,
+    "worst_case_wall_clock_minutes": 22.0
+  },
+  "confirm_estimate_usd": 0.83,
+  "spawn_only": true,
+  "budget_before_launch": {
+    "item": "board_seam_exposure",
+    "estimated_cost_usd": 0.83,
+    "item_cap_usd": 43.0,
+    "spent_on_item_usd": 0,
+    "total_spent_usd": 149.374,
+    "total_budget_usd": 250.0,
+    "reserve_usd": 125.0,
+    "num_pending_rows": 4,
+    "violations": []
+  },
+  "git_commit": "31ae4dfda90644ecc163736ea7bc5da5d4efed4f",
+  "provenance": {
+    "git_commit": "31ae4dfda90644ecc163736ea7bc5da5d4efed4f",
+    "git_branch": "gating-and-setup",
+    "git_tree_dirty": false,
+    "git_dirty_paths": [],
+    "git_untracked_paths": [
+      "results/manifold_trajectories/board_distance_supervision/",
+      "results/manifold_trajectories/pythia_160m_pretraining_calendar_circles_SMOKE_TEST/"
+    ],
+    "utc_timestamp": "2026-12-03T21:53:13+00:00",
+    "python_version": "3.11.14",
+    "platform": "macOS-15.3.1-arm64-arm-64bit"
+  },
+  "results_volume": "neuro240-results",
+  "jobs": [
+    {
+      "mode": "campaign",
+      "topology": "mobius",
+      "seam_share": "seam_biased_w8",
+      "hold_out_level": 4,
+      "seed": 0,
+      "run_name": "mobius__seam_biased_w8__heldout4__seed0",
+      "argv": [
+        "--config",
+        "/root/configs/board_seam_exposure_8x8.yaml",
+        "--topology",
+        "mobius",
+        "--seam-share",
+        "seam_biased_w8",
+        "--hold-out-level",
+        "4",
+        "--seed",
+        "0",
+        "--device",
+        "cuda",
+        "--results-root",
+        "/results/board_runs"
+      ],
+      "run_directory_on_volume": "board_runs/board_seam_exposure_8x8/mobius__seam_biased_w8__heldout4__seed0",
+      "budget_item": "board_seam_exposure",
+      "typical_minutes": 7.616666666666666,
+      "worst_case_minutes": 22.0
+    }
+  ],
+  "status": "spawned",
+  "function_call_ids": {
+    "mobius__seam_biased_w8__heldout4__seed0": "fc-01M8YYBCNR1G8HNPHMA6GRR640"
+  },
+  "spawned_utc": "2026-12-03T21:53:13+00:00"
+}

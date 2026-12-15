@@ -1,0 +1,55 @@
+# SMOKE TEST ONLY: a tiny configuration that checks the board-walk pipeline end to end in seconds on CPU.
+# Its outputs are not results. They go to results/board_walk_experiment_SMOKE_TEST*/ (gitignored).
+#   .venv/bin/python scripts/run_board_walk_experiment.py --config configs/board_walk_experiment_SMOKE.yaml --smoke-test
+experiment_name: board_walk_experiment_SMOKE_TEST
+preregistered: false
+preregistration_status: "SMOKE TEST: pipeline check only"
+
+data:
+  board_size: 8
+  topologies: [cylinder, flat_grid, mobius, torus, klein_bottle]
+  seeds: [0]
+  walk_length_in_moves: 8
+  num_train_walks: 400
+  num_validation_walks: 128
+  num_held_out_edges: 4
+  seam_edge_fraction: 0.5
+  num_test_walks_per_held_out_directed_edge: 4
+
+model:
+  n_layers: 2
+  d_model: 32
+  n_heads: 2
+  d_mlp: 64
+
+training:
+  num_steps: 30
+  batch_size: 16
+  learning_rate: 0.001
+  weight_decay: 0.1
+  adam_betas: [0.9, 0.98]
+  warmup_steps: 5
+  learning_rate_schedule: cosine
+  final_learning_rate_fraction: 0.1
+  gradient_clip_norm: 1.0
+  loss_target_positions: destination_nodes
+  log_spaced_checkpoint_steps: [0, 10, 20]
+  linear_checkpoint_interval: 1000
+  training_log_interval: 5
+  evaluation_batch_size: 128
+  device: cpu
+
+geometry:
+  sites: all
+  representation_walks: validation
+  first_position_to_include: 1
+  candidate_topologies: [flat_grid, cylinder, mobius, torus, klein_bottle]
+  seam_pair_comparisons:
+    - [cylinder, mobius]
+    - [torus, klein_bottle]
+  save_node_representations: true
+  persistent_homology:
+    coefficient_fields: [2, 3]
+    maxdim: 2
+    persistence_threshold_fraction: 0.25
+    checkpoint_steps: [0]

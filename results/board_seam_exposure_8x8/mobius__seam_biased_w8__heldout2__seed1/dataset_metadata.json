@@ -1,0 +1,695 @@
+{
+  "topology": "mobius",
+  "board_size": 8,
+  "seed": 1,
+  "square_label_seed": 1641411168,
+  "held_out_edge_selection_seed": 1454127163,
+  "train_walk_seed": 2749604155,
+  "test_walk_seed": 3056722145,
+  "num_train_walks": 200000,
+  "walk_length_in_moves": 32,
+  "sequence_length": 66,
+  "num_held_out_edges": 6,
+  "seam_edge_fraction": 0.5,
+  "num_held_out_seam_crossing_edges": 2,
+  "num_test_walks_per_held_out_directed_edge": 64,
+  "held_out_undirected_edges": [
+    [
+      6,
+      14
+    ],
+    [
+      7,
+      56
+    ],
+    [
+      23,
+      40
+    ],
+    [
+      30,
+      38
+    ],
+    [
+      32,
+      33
+    ],
+    [
+      34,
+      42
+    ]
+  ],
+  "held_out_directed_edges": [
+    {
+      "source_node_index": 6,
+      "destination_node_index": 14,
+      "source_square": [
+        0,
+        6
+      ],
+      "destination_square": [
+        1,
+        6
+      ],
+      "direction": "down",
+      "is_seam_crossing": false
+    },
+    {
+      "source_node_index": 14,
+      "destination_node_index": 6,
+      "source_square": [
+        1,
+        6
+      ],
+      "destination_square": [
+        0,
+        6
+      ],
+      "direction": "up",
+      "is_seam_crossing": false
+    },
+    {
+      "source_node_index": 7,
+      "destination_node_index": 56,
+      "source_square": [
+        0,
+        7
+      ],
+      "destination_square": [
+        7,
+        0
+      ],
+      "direction": "right",
+      "is_seam_crossing": true
+    },
+    {
+      "source_node_index": 56,
+      "destination_node_index": 7,
+      "source_square": [
+        7,
+        0
+      ],
+      "destination_square": [
+        0,
+        7
+      ],
+      "direction": "left",
+      "is_seam_crossing": true
+    },
+    {
+      "source_node_index": 23,
+      "destination_node_index": 40,
+      "source_square": [
+        2,
+        7
+      ],
+      "destination_square": [
+        5,
+        0
+      ],
+      "direction": "right",
+      "is_seam_crossing": true
+    },
+    {
+      "source_node_index": 40,
+      "destination_node_index": 23,
+      "source_square": [
+        5,
+        0
+      ],
+      "destination_square": [
+        2,
+        7
+      ],
+      "direction": "left",
+      "is_seam_crossing": true
+    },
+    {
+      "source_node_index": 30,
+      "destination_node_index": 38,
+      "source_square": [
+        3,
+        6
+      ],
+      "destination_square": [
+        4,
+        6
+      ],
+      "direction": "down",
+      "is_seam_crossing": false
+    },
+    {
+      "source_node_index": 38,
+      "destination_node_index": 30,
+      "source_square": [
+        4,
+        6
+      ],
+      "destination_square": [
+        3,
+        6
+      ],
+      "direction": "up",
+      "is_seam_crossing": false
+    },
+    {
+      "source_node_index": 32,
+      "destination_node_index": 33,
+      "source_square": [
+        4,
+        0
+      ],
+      "destination_square": [
+        4,
+        1
+      ],
+      "direction": "right",
+      "is_seam_crossing": false
+    },
+    {
+      "source_node_index": 33,
+      "destination_node_index": 32,
+      "source_square": [
+        4,
+        1
+      ],
+      "destination_square": [
+        4,
+        0
+      ],
+      "direction": "left",
+      "is_seam_crossing": false
+    },
+    {
+      "source_node_index": 34,
+      "destination_node_index": 42,
+      "source_square": [
+        4,
+        2
+      ],
+      "destination_square": [
+        5,
+        2
+      ],
+      "direction": "down",
+      "is_seam_crossing": false
+    },
+    {
+      "source_node_index": 42,
+      "destination_node_index": 34,
+      "source_square": [
+        5,
+        2
+      ],
+      "destination_square": [
+        4,
+        2
+      ],
+      "direction": "up",
+      "is_seam_crossing": false
+    }
+  ],
+  "square_labels": [
+    30,
+    59,
+    31,
+    17,
+    61,
+    18,
+    52,
+    54,
+    56,
+    14,
+    25,
+    62,
+    63,
+    50,
+    37,
+    58,
+    21,
+    3,
+    7,
+    4,
+    9,
+    45,
+    28,
+    6,
+    34,
+    46,
+    20,
+    13,
+    33,
+    15,
+    40,
+    47,
+    19,
+    22,
+    27,
+    1,
+    49,
+    8,
+    38,
+    5,
+    12,
+    24,
+    41,
+    26,
+    23,
+    29,
+    55,
+    39,
+    53,
+    11,
+    10,
+    44,
+    32,
+    36,
+    35,
+    16,
+    2,
+    0,
+    60,
+    42,
+    48,
+    43,
+    57,
+    51
+  ],
+  "vocabulary": {
+    "board_size": 8,
+    "num_node_tokens": 64,
+    "direction_token_ids": {
+      "up": 64,
+      "down": 65,
+      "left": 66,
+      "right": 67
+    },
+    "bos_token_id": 68,
+    "vocab_size": 69
+  },
+  "sequence_format": "sparse_observation: [BOS, s_0, d_1, (s_1), ..., d_L, s_L]; intermediate squares shown with probability observation_probability, right-padded with the BOS id to 2L+2",
+  "num_validation_walks": 2000,
+  "validation_walk_seed": 3734005922,
+  "seam_exposure": {
+    "seam_share_condition": "seam_biased_w8",
+    "training_walk_generator": "seam_biased (generate_seam_biased_random_walk_sequences): fixed weight w for a left-right seam crossing, 1 for every other allowed move and for a move that reverses the previous move; no calibration",
+    "left_right_seam_crossing_weight": 8.0,
+    "realised_left_right_seam_share": 0.130503125,
+    "reversal_share_of_left_right_seam_crossings": 0.2605888268959077,
+    "edge_column_visit_share": 0.29874954545454546,
+    "edge_column_mean_visit_share_per_square": 0.01867184659090909,
+    "traversals_per_trained_edge": {
+      "left_right_seam": {
+        "num_edges": 6,
+        "mean": 139203.33333333334,
+        "min": 119524
+      },
+      "top_bottom_seam": {
+        "num_edges": 0,
+        "mean": null,
+        "min": null
+      },
+      "interior": {
+        "num_edges": 108,
+        "mean": 51525.74074074074,
+        "min": 46800
+      }
+    },
+    "training_walk_statistics": {
+      "num_moves": 6400000,
+      "num_left_right_seam_crossings": 835220,
+      "left_right_seam_share": 0.130503125,
+      "num_left_right_seam_crossings_reversing_previous_move": 217649,
+      "reversal_share_of_left_right_seam_crossings": 0.2605888268959077,
+      "edge_column_visit_share": 0.29874954545454546,
+      "edge_column_mean_visit_share_per_square": 0.01867184659090909,
+      "uniform_visit_share_per_square": 0.015625,
+      "visit_share_by_node_index": [
+        0.01692212121212121,
+        0.011826212121212121,
+        0.01225439393939394,
+        0.012539242424242425,
+        0.01270030303030303,
+        0.012849545454545454,
+        0.008795,
+        0.008721060606060605,
+        0.022215151515151514,
+        0.015541818181818183,
+        0.016040151515151514,
+        0.01636469696969697,
+        0.01646712121212121,
+        0.016583939393939394,
+        0.012423030303030304,
+        0.02442560606060606,
+        0.022150757575757577,
+        0.015503333333333333,
+        0.015886969696969698,
+        0.016132272727272728,
+        0.01616060606060606,
+        0.01613378787878788,
+        0.015983333333333332,
+        0.011762424242424243,
+        0.022677272727272726,
+        0.015644848484848484,
+        0.01597090909090909,
+        0.01615727272727273,
+        0.016009393939393938,
+        0.015899090909090908,
+        0.011616969696969697,
+        0.021495757575757574,
+        0.018806212121212123,
+        0.012216515151515152,
+        0.012145151515151515,
+        0.016208636363636363,
+        0.016024545454545455,
+        0.01585060606060606,
+        0.011698939393939393,
+        0.022326515151515153,
+        0.012790757575757575,
+        0.016677878787878787,
+        0.012539393939393939,
+        0.01634469696969697,
+        0.016131363636363635,
+        0.015867727272727273,
+        0.015467878787878787,
+        0.022111212121212122,
+        0.024553636363636364,
+        0.01672348484848485,
+        0.016696969696969696,
+        0.016584696969696968,
+        0.016312121212121212,
+        0.015977121212121213,
+        0.015521666666666666,
+        0.02223560606060606,
+        0.008571666666666667,
+        0.012853939393939393,
+        0.012786969696969698,
+        0.012700454545454546,
+        0.012474848484848484,
+        0.012150454545454546,
+        0.011810151515151515,
+        0.01698378787878788
+      ],
+      "left_right_seam_edge_traversal_counts": {
+        "0-63": 119524,
+        "7-56": 0,
+        "8-55": 141547,
+        "15-48": 155822,
+        "16-47": 140685,
+        "23-40": 0,
+        "24-39": 143166,
+        "31-32": 134476
+      },
+      "edge_traversal_counts": {
+        "0-1": 49133,
+        "0-8": 48056,
+        "0-63": 119524,
+        "1-2": 51569,
+        "1-9": 49981,
+        "2-3": 53047,
+        "2-10": 51653,
+        "3-4": 54035,
+        "3-11": 52877,
+        "4-5": 54565,
+        "4-12": 53549,
+        "5-6": 55234,
+        "5-13": 54299,
+        "6-7": 56178,
+        "7-15": 54235,
+        "8-9": 48589,
+        "8-16": 47320,
+        "8-55": 141547,
+        "9-10": 50758,
+        "9-17": 49615,
+        "10-11": 52119,
+        "10-18": 50872,
+        "11-12": 52698,
+        "11-19": 51987,
+        "12-13": 52762,
+        "12-20": 52038,
+        "13-14": 53284,
+        "13-21": 52334,
+        "14-15": 52785,
+        "14-22": 52352,
+        "15-23": 51506,
+        "15-48": 155822,
+        "16-17": 48745,
+        "16-24": 47749,
+        "16-47": 140685,
+        "17-18": 50501,
+        "17-25": 49439,
+        "18-19": 51180,
+        "18-26": 50856,
+        "19-20": 51599,
+        "19-27": 51701,
+        "20-21": 51899,
+        "20-28": 51439,
+        "21-22": 51099,
+        "21-29": 51370,
+        "22-23": 50656,
+        "22-30": 50604,
+        "23-31": 47684,
+        "24-25": 48869,
+        "24-32": 51569,
+        "24-39": 143166,
+        "25-26": 50700,
+        "25-33": 51128,
+        "26-27": 51626,
+        "26-34": 51240,
+        "27-28": 51476,
+        "27-35": 52132,
+        "28-29": 51141,
+        "28-36": 50984,
+        "29-30": 50176,
+        "29-37": 50844,
+        "30-31": 47167,
+        "31-32": 134476,
+        "31-39": 46800,
+        "32-40": 55127,
+        "33-34": 51821,
+        "33-41": 52798,
+        "34-35": 51769,
+        "35-36": 51769,
+        "35-43": 51823,
+        "36-37": 51112,
+        "36-44": 51192,
+        "37-38": 50396,
+        "37-45": 50632,
+        "38-39": 49055,
+        "38-46": 49432,
+        "39-47": 47661,
+        "40-41": 54007,
+        "40-48": 54128,
+        "41-42": 53697,
+        "41-49": 53324,
+        "42-43": 52938,
+        "42-50": 53192,
+        "43-44": 51959,
+        "43-51": 52709,
+        "44-45": 51337,
+        "44-52": 52088,
+        "45-46": 50214,
+        "45-53": 50938,
+        "46-47": 48477,
+        "46-54": 49679,
+        "47-55": 47235,
+        "48-49": 52987,
+        "48-56": 53290,
+        "49-50": 53580,
+        "49-57": 54300,
+        "50-51": 53310,
+        "50-58": 54083,
+        "51-52": 52556,
+        "51-59": 54036,
+        "52-53": 51698,
+        "52-60": 52704,
+        "53-54": 50454,
+        "53-61": 51421,
+        "54-55": 48635,
+        "54-62": 49789,
+        "55-63": 48388,
+        "56-57": 55143,
+        "57-58": 54728,
+        "58-59": 54470,
+        "59-60": 53585,
+        "60-61": 52830,
+        "61-62": 50790,
+        "62-63": 49691
+      }
+    },
+    "hold_out_level": 2,
+    "held_out_left_right_seam_edges": [
+      [
+        7,
+        56
+      ],
+      [
+        23,
+        40
+      ]
+    ],
+    "held_out_top_bottom_seam_edges": [],
+    "held_out_non_seam_edges": [
+      [
+        6,
+        14
+      ],
+      [
+        30,
+        38
+      ],
+      [
+        32,
+        33
+      ],
+      [
+        34,
+        42
+      ]
+    ],
+    "held_out_left_right_seam_directed_edge_keys": [
+      "7->56",
+      "56->7",
+      "23->40",
+      "40->23"
+    ],
+    "trained_left_right_seam_edges": [
+      [
+        0,
+        63
+      ],
+      [
+        8,
+        55
+      ],
+      [
+        15,
+        48
+      ],
+      [
+        16,
+        47
+      ],
+      [
+        24,
+        39
+      ],
+      [
+        31,
+        32
+      ]
+    ],
+    "level_4_left_right_seam_edges_in_level_order": [
+      [
+        7,
+        56
+      ],
+      [
+        23,
+        40
+      ],
+      [
+        8,
+        55
+      ],
+      [
+        24,
+        39
+      ]
+    ],
+    "left_right_seam_extension_edges": [],
+    "level_4_adjacent_partner_flagged_edges": [
+      [
+        24,
+        39
+      ]
+    ],
+    "level_2_left_right_seam_edges": [
+      [
+        7,
+        56
+      ],
+      [
+        23,
+        40
+      ]
+    ],
+    "level_2_is_mirror_pair": false,
+    "base_experiment": "board_map_forcing_8x8",
+    "base_held_out_undirected_edges": [
+      [
+        6,
+        14
+      ],
+      [
+        7,
+        56
+      ],
+      [
+        8,
+        55
+      ],
+      [
+        23,
+        40
+      ],
+      [
+        24,
+        39
+      ],
+      [
+        30,
+        38
+      ],
+      [
+        32,
+        33
+      ],
+      [
+        34,
+        42
+      ]
+    ],
+    "base_held_out_left_right_seam_edges": [
+      [
+        7,
+        56
+      ],
+      [
+        8,
+        55
+      ],
+      [
+        23,
+        40
+      ],
+      [
+        24,
+        39
+      ]
+    ],
+    "held_out_set_identical_to_base": false,
+    "seeds": {
+      "left_right_seam_hold_out_extension": 2322480296,
+      "hold_out_level_ordering": 790193525,
+      "training_distribution_validation_walks": 3782144032,
+      "training_distribution_validation_observation": 2713856450
+    },
+    "num_training_distribution_validation_walks": 2000,
+    "validation_walks": "uniform random walks on the training graph (the walks-only generator), in every cell"
+  },
+  "sparse_observation": {
+    "observation_probability": 0.5,
+    "padding_token_id": 68,
+    "seeds": {
+      "train_observation": 3112422837,
+      "validation_observation": 2543531098,
+      "test_observation": 62818196,
+      "mid_path_test_walks": 109501320,
+      "mid_path_test_observation": 1780620601
+    },
+    "mid_path_num_moves_after_held_out_move": 1,
+    "num_mid_path_test_walks": 768,
+    "mean_shown_squares_per_train_walk": 17.489955
+  }
+}

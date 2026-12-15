@@ -1,0 +1,400 @@
+{
+  "experiment_name": "board_distance_supervision_8x8",
+  "smoke_test": false,
+  "preregistered": true,
+  "preregistration_status": "Pre-registration 14 (docs/preregistration/14_board_distance_supervision_flat_and_curved.md); FROZEN 2026-12-02 under David's approval of 2026-12-02",
+  "allow_dirty_tree": false,
+  "allow_unregistered_run": false,
+  "primary_site": "blocks.0.hook_resid_pre",
+  "topology": "cylinder",
+  "seed": 1,
+  "run_seeds": {
+    "data": 1,
+    "validation_walks": 3734005922,
+    "model_init": 480482724,
+    "batch_order": 1227430691
+  },
+  "device": "cuda",
+  "torch_version": "2.15.0+cu132",
+  "git_commit": "db7c3603e5868a6e3d9157b065556fe1bff10f19",
+  "git_dirty": false,
+  "git_status_porcelain": [
+    "?? results/board_distance_supervision_8x8/",
+    "?? results/manifold_trajectories/pythia_160m_pretraining_calendar_circles_SMOKE_TEST/"
+  ],
+  "config_path": "/root/configs/board_distance_supervision_8x8.yaml",
+  "resolved_config": {
+    "experiment_name": "board_distance_supervision_8x8",
+    "preregistered": true,
+    "preregistration_status": "Pre-registration 14 (docs/preregistration/14_board_distance_supervision_flat_and_curved.md); FROZEN 2026-12-02 under David's approval of 2026-12-02",
+    "data": {
+      "board_size": 8,
+      "topologies": [
+        "flat_grid",
+        "cylinder",
+        "mobius",
+        "torus",
+        "klein_bottle"
+      ],
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "walk_length_in_moves": 32,
+      "num_train_walks": 200000,
+      "num_validation_walks": 2000,
+      "num_held_out_edges": 8,
+      "seam_edge_fraction": 0.5,
+      "num_test_walks_per_held_out_directed_edge": 64,
+      "sequence_format": "sparse_observation",
+      "observation_probability": 0.5,
+      "mid_path_num_moves_after_held_out_move": 1
+    },
+    "distance_supervision": {
+      "arms": [
+        "leak_free",
+        "all_pairs"
+      ],
+      "stages": {
+        "stage_1_uniform_boards": [
+          [
+            "flat_grid",
+            "uniform"
+          ],
+          [
+            "cylinder",
+            "uniform"
+          ],
+          [
+            "mobius",
+            "uniform"
+          ],
+          [
+            "torus",
+            "uniform"
+          ],
+          [
+            "klein_bottle",
+            "uniform"
+          ]
+        ],
+        "stage_2_curved_boards": [
+          [
+            "cylinder",
+            "curved"
+          ],
+          [
+            "mobius",
+            "curved"
+          ],
+          [
+            "torus",
+            "curved"
+          ],
+          [
+            "klein_bottle",
+            "curved"
+          ]
+        ]
+      },
+      "bin_width": 0.5,
+      "num_bins": 32,
+      "num_queries_per_step": 32,
+      "query_loss_weight": 1.0,
+      "ordinary_held_out_fraction": 0.1,
+      "held_out_dependence_tolerance": 1e-09,
+      "paired_walk_only_experiment": "board_map_forcing_8x8",
+      "model_initialisation": "walk_only_weights_plus_new_token_rows"
+    },
+    "model": {
+      "n_layers": 2,
+      "d_model": 128,
+      "n_heads": 4,
+      "d_mlp": 512
+    },
+    "training": {
+      "num_steps": 20000,
+      "batch_size": 128,
+      "learning_rate": 0.001,
+      "weight_decay": 0.1,
+      "adam_betas": [
+        0.9,
+        0.98
+      ],
+      "warmup_steps": 500,
+      "learning_rate_schedule": "cosine",
+      "final_learning_rate_fraction": 0.1,
+      "gradient_clip_norm": 1.0,
+      "loss_target_positions": "destination_nodes",
+      "log_spaced_checkpoint_steps": [
+        0,
+        10,
+        20,
+        30,
+        50,
+        75,
+        100,
+        150,
+        200,
+        300,
+        400,
+        500,
+        750,
+        1000,
+        1250,
+        1500,
+        1750,
+        2000
+      ],
+      "linear_checkpoint_interval": 500,
+      "training_log_interval": 50,
+      "evaluation_batch_size": 512,
+      "device": "cuda"
+    },
+    "geometry": {
+      "sites": "all",
+      "primary_site": "blocks.0.hook_resid_pre",
+      "representation_walks": "validation",
+      "first_position_to_include": 1,
+      "candidate_topologies": [
+        "flat_grid",
+        "cylinder",
+        "mobius",
+        "torus",
+        "klein_bottle"
+      ],
+      "seam_pair_comparisons": [
+        [
+          "cylinder",
+          "mobius"
+        ],
+        [
+          "torus",
+          "klein_bottle"
+        ],
+        [
+          "flat_grid",
+          "cylinder"
+        ],
+        [
+          "cylinder",
+          "torus"
+        ],
+        [
+          "mobius",
+          "klein_bottle"
+        ]
+      ],
+      "save_node_representations": true,
+      "persistent_homology": {
+        "coefficient_fields": [
+          2,
+          3
+        ],
+        "maxdim": 2,
+        "persistence_threshold_fraction": 0.43,
+        "checkpoint_steps": [
+          0,
+          500,
+          2000,
+          5000,
+          10000
+        ]
+      }
+    }
+  },
+  "architecture": {
+    "vocab_size": 102,
+    "n_ctx": 66,
+    "n_layers": 2,
+    "d_model": 128,
+    "n_heads": 4,
+    "d_mlp": 512
+  },
+  "num_trainable_parameters": 431462,
+  "training_config": {
+    "num_steps": 20000,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "weight_decay": 0.1,
+    "adam_betas": [
+      0.9,
+      0.98
+    ],
+    "warmup_steps": 500,
+    "learning_rate_schedule": "cosine",
+    "final_learning_rate_fraction": 0.1,
+    "gradient_clip_norm": 1.0,
+    "loss_target_positions": "destination_nodes",
+    "log_spaced_checkpoint_steps": [
+      0,
+      10,
+      20,
+      30,
+      50,
+      75,
+      100,
+      150,
+      200,
+      300,
+      400,
+      500,
+      750,
+      1000,
+      1250,
+      1500,
+      1750,
+      2000
+    ],
+    "linear_checkpoint_interval": 500,
+    "training_log_interval": 50,
+    "evaluation_batch_size": 512,
+    "batch_order_seed": 1227430691,
+    "device": "cuda"
+  },
+  "checkpoint_steps": [
+    0,
+    10,
+    20,
+    30,
+    50,
+    75,
+    100,
+    150,
+    200,
+    300,
+    400,
+    500,
+    750,
+    1000,
+    1250,
+    1500,
+    1750,
+    2000,
+    2500,
+    3000,
+    3500,
+    4000,
+    4500,
+    5000,
+    5500,
+    6000,
+    6500,
+    7000,
+    7500,
+    8000,
+    8500,
+    9000,
+    9500,
+    10000,
+    10500,
+    11000,
+    11500,
+    12000,
+    12500,
+    13000,
+    13500,
+    14000,
+    14500,
+    15000,
+    15500,
+    16000,
+    16500,
+    17000,
+    17500,
+    18000,
+    18500,
+    19000,
+    19500,
+    20000
+  ],
+  "persistent_homology_steps": [
+    0,
+    500,
+    2000,
+    5000,
+    10000,
+    20000
+  ],
+  "num_train_walks": 200000,
+  "num_validation_walks": 2000,
+  "num_test_walks": 1024,
+  "num_held_out_directed_edges": 16,
+  "num_held_out_seam_directed_edges": 8,
+  "training_runtime_seconds": 369.6536545753479,
+  "geometry_runtime_seconds": 71.19976162910461,
+  "total_runtime_seconds": 442.2353529930115,
+  "files": {
+    "dataset_metadata": "dataset_metadata.json",
+    "training_log": "training_log.jsonl",
+    "evaluation_records": "evaluation_records.jsonl",
+    "geometry_metrics": "geometry_metrics.jsonl",
+    "checkpoints": "checkpoints/",
+    "distance_predictions": "distance_predictions/"
+  },
+  "run_name": "cylinder__uniform__leak_free__seed1",
+  "metric": "uniform",
+  "arm": "leak_free",
+  "edge_length_profile": "uniform",
+  "distance_supervision": {
+    "seeds": {
+      "ordinary_held_out_pair_selection": 2540533722,
+      "query_sampling": 2906733372,
+      "appended_token_initialisation": 944647869
+    },
+    "vocabulary": {
+      "dist_token_id": 69,
+      "distance_bin_token_ids": [
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101
+      ],
+      "padding_token_id": 68,
+      "bin_width": 0.5,
+      "num_bins": 32,
+      "vocab_size": 102,
+      "walk_vocab_size": 69
+    },
+    "num_queries_per_step": 32,
+    "query_loss_weight": 1.0,
+    "num_trained_ordered_pairs": 3460,
+    "num_unordered_pairs_by_class": {
+      "held_out_dependent": 94,
+      "ordinary_held_out": 192,
+      "trained_ordinary": 1730
+    },
+    "model_initialisation": "walk_only_weights_plus_new_token_rows",
+    "paired_walk_only_experiment": "board_map_forcing_8x8"
+  },
+  "git_state_source": "recorded by the launcher (--recorded-git-state)"
+}

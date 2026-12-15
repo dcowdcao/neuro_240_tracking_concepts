@@ -1,0 +1,123 @@
+{
+ "preregistration": "docs/preregistration/16_month_token_activation_patching_on_the_counterfactual_calendar.md",
+ "definition": {
+  "raw": "normalise(mean(August) - mean(April)) over the 24 Step-0 month templates, base GPT-2, TL-centred, per site",
+  "centre": "mean month activation (12 months x 24 templates), base GPT-2, TL-centred, per site",
+  "sae_l7": "results/intervention_concept_directions/sae.pt direction (pre-registration 12, L7)",
+  "bsf_l7": "results/intervention_concept_directions/bsf.pt direction (pre-registration 12, L7)",
+  "random": "numpy default_rng(20261214).standard_normal((13, 20, 768)), centred over d_model, unit norm, float32",
+  "months": {
+   "april": 3,
+   "august": 7
+  }
+ },
+ "output": {
+  "path": "results/month_token_activation_patching_directions/april_august_directions_by_site.pt",
+  "sha256": "7f5131010a64df10ca58a6aa86c0dff490adb3dcbd438bf10556e5a4b86af46e"
+ },
+ "site_names": [
+  "L0_embed",
+  "L1",
+  "L2",
+  "L3",
+  "L4",
+  "L5",
+  "L6",
+  "L7",
+  "L8",
+  "L9",
+  "L10",
+  "L11",
+  "L12"
+ ],
+ "hook_names": [
+  "blocks.0.hook_resid_pre",
+  "blocks.0.hook_resid_post",
+  "blocks.1.hook_resid_post",
+  "blocks.2.hook_resid_post",
+  "blocks.3.hook_resid_post",
+  "blocks.4.hook_resid_post",
+  "blocks.5.hook_resid_post",
+  "blocks.6.hook_resid_post",
+  "blocks.7.hook_resid_post",
+  "blocks.8.hook_resid_post",
+  "blocks.9.hook_resid_post",
+  "blocks.10.hook_resid_post",
+  "blocks.11.hook_resid_post"
+ ],
+ "v3": {
+  "raw_l7_cosine_with_committed": 1.0,
+  "threshold": 0.999,
+  "passed": true,
+  "centre_l7_max_abs_difference_with_committed": 3.814697265625e-06
+ },
+ "checks": {
+  "raw_norms": [
+   1.0,
+   0.9999999,
+   1.0,
+   1.0000001,
+   1.0,
+   1.0000001,
+   0.9999999,
+   0.9999999,
+   0.9999999,
+   1.0000001,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "raw_max_abs_mean_over_d_model": 2.890980566050416e-09,
+  "raw_cosine_between_adjacent_sites": [
+   0.1732,
+   0.9385,
+   0.9593,
+   0.9708,
+   0.98,
+   0.973,
+   0.9696,
+   0.9624,
+   0.9718,
+   0.9577,
+   0.9361,
+   0.8798
+  ],
+  "raw_l7_cosine_with_sae_l7": 0.9124,
+  "raw_l7_cosine_with_bsf_l7": 0.9094,
+  "random_max_abs_norm_minus_one": 1.1920928955078125e-07,
+  "random_max_abs_mean_over_d_model": 3.8805106350459084e-10,
+  "random_max_abs_cosine_with_raw_same_site": 0.09443335235118866
+ },
+ "provenance": {
+  "git_commit": "223ad4b267f2fcd1776a234f3e73a9ca909fb1be",
+  "git_branch": null,
+  "git_tree_dirty": false,
+  "git_dirty_paths": [],
+  "git_untracked_paths": [
+   "results/month_token_activation_patching_directions/"
+  ],
+  "utc_timestamp": "2026-12-14T21:18:15+00:00",
+  "python_version": "3.11.14",
+  "platform": "macOS-15.3.1-arm64-arm-64bit",
+  "device": "cpu",
+  "torch_version": "2.15.0",
+  "inputs": {
+   "raw_pt": {
+    "path": "results/intervention_concept_directions/raw.pt",
+    "sha256": "d36a92146f66a42ac2a789609c173b4add87fce2c5de2a8ccb49608ceb4de531"
+   },
+   "sae_pt": {
+    "path": "results/intervention_concept_directions/sae.pt",
+    "sha256": "14df9248eb5e976753efdb4b151f8b21f809cde06789478e137cdf5a544e16ee"
+   },
+   "bsf_pt": {
+    "path": "results/intervention_concept_directions/bsf.pt",
+    "sha256": "1994288f834261d269a0006c481bef7a34aacc853d2779aa8115b3330d4c661f"
+   },
+   "intervention_concept_directions_summary": {
+    "path": "results/intervention_concept_directions/summary.json",
+    "sha256": "df13a3a503defc50a60d6b38d4c498e5f3a30e4d7e55bc3c5dc0643d6f1cf12b"
+   }
+  }
+ }
+}

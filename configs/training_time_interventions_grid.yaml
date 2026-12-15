@@ -1,0 +1,205 @@
+# Pre-registration 12 (DRAFT): training-time interventions on the counterfactual calendar (April <-> August), as data
+# for modal_apps/run_gate_on_modal.py (--grid configs/training_time_interventions_grid.yaml).
+#
+# inherit_from: the main gate grid supplies `conditions` (T-lora16), `selected_learning_rates` (T-lora16's months LR),
+# `shared_run_config` and `protocol: amendment7` (answer-only loss + 1.0 x WikiText CE, 24 relation + 8 WikiText rows
+# per batch, 50 warm-up steps then constant LR, dataset v3), so they cannot drift.
+#
+# What pre-registration 12 changes (intervention_settings: true lets a block set these, and only these, on top of the
+# gate's schedule fields):
+#   * the support-majority mix: a fraction `critical_fraction` (p) of the calendar rows are critical statements (answer
+#     differs from the real calendar); the rest are support (same answer in both calendars);
+#   * 800 fixed steps, no early stopping; checkpoints every 10 steps to 200, then every 50 to 800 (32 + step 0), with
+#     behaviour, the month / day activations at all 13 sites, the LoRA weights and the training state at EVERY one;
+#   * GPT-2's dropout off.
+#
+# Stage 0b: the p pilot (done 2026-11-30: SELECTED p = 0.05, results/intervention_critical_fraction_pilot/). Baselines (no intervention) at p in {0.05, 0.10, 0.20},
+# seed 0. p = the smallest whose baseline EM_cf (critical swapped-calendar TEST exact match) is >= 0.6 at step 800
+# (src/analysis/intervention_critical_fraction_pilot.py, committed before any pilot result). `allowed_before_freeze`
+# lets this phase (and only it) launch while the pre-registration is a draft: the pilot fixes p, which the freeze needs.
+# Stages 1-3 (2026-12-06, David: run E1 and D3 only; pre-registration 12 section 10):
+#   stage 1  baseline (3 seeds), e1_calibration (raw / sae / bsf x DualRate target 0.1 / 0.01 / 0.001, seed 0),
+#            d3 (burst at the online formation step, and the step-300 control; 3 seeds each)       -> 18 runs
+#   stage 2  e1_seeds: each source's calibrated target (src/analysis/training_time_interventions_decisions.py,
+#            validation items only), seeds 1-2                                                       -> <= 6 runs
+#   stage 3  e1_timing: the Q3 source at its target, branched from the baseline's step-50 / step-200 checkpoint
+#            (resume_from_checkpoint), seeds 0-2                                                       -> 6 runs
+# The concept directions are on the Volume at /results/intervention_concept_directions/<source>.pt, copies of the
+# committed results/intervention_concept_directions/<source>.pt (sha256 raw d36a9214..., sae 14df9248...,
+# bsf 1994288f...; uploaded 2026-12-06).
+# E1 minutes: the baseline's ~10 min plus E1's extra no-grad base forward and second backward pass (DualRate) per
+# training step; measured on the 2026-12-06 smoke test (see the smoke block below).
+#
+# Minutes per run: the dense-timing gate runs' measured A100 rates (results/gate_dense_timing_cost_estimate:
+# NC-true-lora64, 700 steps and 37 checkpoints, 9.06 min typical) scaled to 800 steps and 33 checkpoints, plus the
+# training-state save: about 10 min typical; worst case 13 min (x 1.3).
+#
+#   .venv/bin/python -c "from modal_apps.run_gate_on_modal import dry_estimate; dry_estimate('p_pilot__*', 'configs/training_time_interventions_grid.yaml')"
+#   .venv/bin/modal run --detach modal_apps/run_gate_on_modal.py --grid configs/training_time_interventions_grid.yaml --only 'p_pilot__*' --confirm-estimate-usd <worst case>
+
+experiment_name: training_time_interventions
+preregistration: docs/preregistration/12_training_time_interventions_on_the_counterfactual_calendar.md (FROZEN for E1 + D3, section 10, 2026-12-06)
+preregistered: true
+allowed_before_freeze: [p_pilot]
+inherit_from: configs/gate_run_grid.yaml
+intervention_settings: true
+budget_item: interventions      # COMPUTE_LEDGER.md: hard cap $40 (pre-registration 12 section 5)
+expected_minutes_per_run: 10.0
+worst_case_minutes_per_run: 13.0
+
+prereg12_schedule: &prereg12_schedule
+  num_steps: 800
+  early_stopping: false
+  checkpoint_segments: [[200, 10], [null, 50]]
+  geometry_every_steps: null
+  save_weights_every_evaluation: true
+  save_training_state: true
+  disable_dropout: true
+
+# p = 0.05, the pilot's selection (results/intervention_critical_fraction_pilot/decision.json)
+selected_mix: &selected_mix {<<: *prereg12_schedule, critical_fraction: 0.05}
+
+phases:
+  p_pilot:
+    - {conditions: [T-lora16], concept: months, swap_arm: april_august, arm_label: april_august_p005,
+       learning_rate: SELECTED_FROM_SWEEP, seeds: [0], config_overrides: {<<: *prereg12_schedule, critical_fraction: 0.05}}
+    - {conditions: [T-lora16], concept: months, swap_arm: april_august, arm_label: april_august_p010,
+       learning_rate: SELECTED_FROM_SWEEP, seeds: [0], config_overrides: {<<: *prereg12_schedule, critical_fraction: 0.10}}
+    - {conditions: [T-lora16], concept: months, swap_arm: april_august, arm_label: april_august_p020,
+       learning_rate: SELECTED_FROM_SWEEP, seeds: [0], config_overrides: {<<: *prereg12_schedule, critical_fraction: 0.20}}
+
+  # ---- stage 1 --------------------------------------------------------------------------------------------------
+  # The baseline: the selected mix, no intervention. Its checkpoints (with training state) are stage 3's branch points.
+  baseline:
+    - {conditions: [T-lora16], concept: months, swap_arm: april_august, arm_label: april_august_p005,
+       learning_rate: SELECTED_FROM_SWEEP, seeds: [0, 1, 2], config_overrides: *selected_mix}
+
+  # E1 expression shaping (erase), from step 0: concept source x DualRate target (smaller = stronger), seed 0.
+  e1_calibration:
+    - {conditions: [T-lora16], concept: months, swap_arm: april_august,
+       arm_label: april_august_p005__E1_expression_raw_target0p1,
+       learning_rate: SELECTED_FROM_SWEEP, seeds: [0], expected_minutes: 12.0, worst_case_minutes: 16.0,
+       config_overrides: {<<: *selected_mix, concept_direction_path: /results/intervention_concept_directions/raw.pt,
+                          intervention: {kind: expression_shaping, concept_source: raw, target: 0.1}}}
+    - {conditions: [T-lora16], concept: months, swap_arm: april_august,
+       arm_label: april_august_p005__E1_expression_raw_target0p01,
+       learning_rate: SELECTED_FROM_SWEEP, seeds: [0], expected_minutes: 12.0, worst_case_minutes: 16.0,
+       config_overrides: {<<: *selected_mix, concept_direction_path: /results/intervention_concept_directions/raw.pt,
+                          intervention: {kind: expression_shaping, concept_source: raw, target: 0.01}}}
+    - {conditions: [T-lora16], concept: months, swap_arm: april_august,
+       arm_label: april_august_p005__E1_expression_raw_target0p001,
+       learning_rate: SELECTED_FROM_SWEEP, seeds: [0], expected_minutes: 12.0, worst_case_minutes: 16.0,
+       config_overrides: {<<: *selected_mix, concept_direction_path: /results/intervention_concept_directions/raw.pt,
+                          intervention: {kind: expression_shaping, concept_source: raw, target: 0.001}}}
+    - {conditions: [T-lora16], concept: months, swap_arm: april_august,
+       arm_label: april_august_p005__E1_expression_sae_target0p1,
+       learning_rate: SELECTED_FROM_SWEEP, seeds: [0], expected_minutes: 12.0, worst_case_minutes: 16.0,
+       config_overrides: {<<: *selected_mix, concept_direction_path: /results/intervention_concept_directions/sae.pt,
+                          intervention: {kind: expression_shaping, concept_source: sae, target: 0.1}}}
+    - {conditions: [T-lora16], concept: months, swap_arm: april_august,
+       arm_label: april_august_p005__E1_expression_sae_target0p01,
+       learning_rate: SELECTED_FROM_SWEEP, seeds: [0], expected_minutes: 12.0, worst_case_minutes: 16.0,
+       config_overrides: {<<: *selected_mix, concept_direction_path: /results/intervention_concept_directions/sae.pt,
+                          intervention: {kind: expression_shaping, concept_source: sae, target: 0.01}}}
+    - {conditions: [T-lora16], concept: months, swap_arm: april_august,
+       arm_label: april_august_p005__E1_expression_sae_target0p001,
+       learning_rate: SELECTED_FROM_SWEEP, seeds: [0], expected_minutes: 12.0, worst_case_minutes: 16.0,
+       config_overrides: {<<: *selected_mix, concept_direction_path: /results/intervention_concept_directions/sae.pt,
+                          intervention: {kind: expression_shaping, concept_source: sae, target: 0.001}}}
+    - {conditions: [T-lora16], concept: months, swap_arm: april_august,
+       arm_label: april_august_p005__E1_expression_bsf_target0p1,
+       learning_rate: SELECTED_FROM_SWEEP, seeds: [0], expected_minutes: 12.0, worst_case_minutes: 16.0,
+       config_overrides: {<<: *selected_mix, concept_direction_path: /results/intervention_concept_directions/bsf.pt,
+                          intervention: {kind: expression_shaping, concept_source: bsf, target: 0.1}}}
+    - {conditions: [T-lora16], concept: months, swap_arm: april_august,
+       arm_label: april_august_p005__E1_expression_bsf_target0p01,
+       learning_rate: SELECTED_FROM_SWEEP, seeds: [0], expected_minutes: 12.0, worst_case_minutes: 16.0,
+       config_overrides: {<<: *selected_mix, concept_direction_path: /results/intervention_concept_directions/bsf.pt,
+                          intervention: {kind: expression_shaping, concept_source: bsf, target: 0.01}}}
+    - {conditions: [T-lora16], concept: months, swap_arm: april_august,
+       arm_label: april_august_p005__E1_expression_bsf_target0p001,
+       learning_rate: SELECTED_FROM_SWEEP, seeds: [0], expected_minutes: 12.0, worst_case_minutes: 16.0,
+       config_overrides: {<<: *selected_mix, concept_direction_path: /results/intervention_concept_directions/bsf.pt,
+                          intervention: {kind: expression_shaping, concept_source: bsf, target: 0.001}}}
+
+  # D3 geometry-aware data injection (enhance): +4 critical rows per batch for 50 steps from the first checkpoint whose
+  # online raw S (L7, April-August) exceeds pre-registration 09's band 0.041; control: the same burst from step 300.
+  d3:
+    - {conditions: [T-lora16], concept: months, swap_arm: april_august,
+       arm_label: april_august_p005__D3_injection_at_formation,
+       learning_rate: SELECTED_FROM_SWEEP, seeds: [0, 1, 2],
+       config_overrides: {<<: *selected_mix, intervention: {kind: geometry_aware_injection, injection_trigger: formation}}}
+    - {conditions: [T-lora16], concept: months, swap_arm: april_august,
+       arm_label: april_august_p005__D3_injection_at_step300_control,
+       learning_rate: SELECTED_FROM_SWEEP, seeds: [0, 1, 2],
+       config_overrides: {<<: *selected_mix, intervention: {kind: geometry_aware_injection, injection_trigger: fixed,
+                                                            injection_fixed_step: 300}}}
+
+  # stage 2 (2026-12-06): each source's calibrated target (results/training_time_interventions_decision/calibration_selection.json), seeds 1-2
+  e1_seeds:
+    - {conditions: [T-lora16], concept: months, swap_arm: april_august,
+       arm_label: april_august_p005__E1_expression_raw_target0p001,
+       learning_rate: SELECTED_FROM_SWEEP, seeds: [1, 2], expected_minutes: 12.0, worst_case_minutes: 16.0,
+       config_overrides: {<<: *selected_mix, concept_direction_path: /results/intervention_concept_directions/raw.pt,
+                          intervention: {kind: expression_shaping, concept_source: raw, target: 0.001}}}
+    - {conditions: [T-lora16], concept: months, swap_arm: april_august,
+       arm_label: april_august_p005__E1_expression_sae_target0p001,
+       learning_rate: SELECTED_FROM_SWEEP, seeds: [1, 2], expected_minutes: 12.0, worst_case_minutes: 16.0,
+       config_overrides: {<<: *selected_mix, concept_direction_path: /results/intervention_concept_directions/sae.pt,
+                          intervention: {kind: expression_shaping, concept_source: sae, target: 0.001}}}
+    - {conditions: [T-lora16], concept: months, swap_arm: april_august,
+       arm_label: april_august_p005__E1_expression_bsf_target0p001,
+       learning_rate: SELECTED_FROM_SWEEP, seeds: [1, 2], expected_minutes: 12.0, worst_case_minutes: 16.0,
+       config_overrides: {<<: *selected_mix, concept_direction_path: /results/intervention_concept_directions/bsf.pt,
+                          intervention: {kind: expression_shaping, concept_source: bsf, target: 0.001}}}
+
+  # stage 3 (2026-12-06): Q2 timing, source bsf (no WORKS / PARTIAL source: the most negative mean Delta (descriptive)) at its target 0.001, branched from the baseline's checkpoint of the same seed
+  e1_timing:
+    - {conditions: [T-lora16], concept: months, swap_arm: april_august,
+       arm_label: april_august_p005__E1_expression_bsf_target0p001_from050,
+       learning_rate: SELECTED_FROM_SWEEP, seeds: [0], expected_minutes: 12.0, worst_case_minutes: 16.0,
+       config_overrides: {<<: *selected_mix, concept_direction_path: /results/intervention_concept_directions/bsf.pt,
+                          intervention: {kind: expression_shaping, concept_source: bsf, target: 0.001, start_step: 50},
+                          resume_from_checkpoint: /results/gate_runs/baseline__T-lora16__april_august_p005__seed0/checkpoint_weights/step00050}}
+    - {conditions: [T-lora16], concept: months, swap_arm: april_august,
+       arm_label: april_august_p005__E1_expression_bsf_target0p001_from050,
+       learning_rate: SELECTED_FROM_SWEEP, seeds: [1], expected_minutes: 12.0, worst_case_minutes: 16.0,
+       config_overrides: {<<: *selected_mix, concept_direction_path: /results/intervention_concept_directions/bsf.pt,
+                          intervention: {kind: expression_shaping, concept_source: bsf, target: 0.001, start_step: 50},
+                          resume_from_checkpoint: /results/gate_runs/baseline__T-lora16__april_august_p005__seed1/checkpoint_weights/step00050}}
+    - {conditions: [T-lora16], concept: months, swap_arm: april_august,
+       arm_label: april_august_p005__E1_expression_bsf_target0p001_from050,
+       learning_rate: SELECTED_FROM_SWEEP, seeds: [2], expected_minutes: 12.0, worst_case_minutes: 16.0,
+       config_overrides: {<<: *selected_mix, concept_direction_path: /results/intervention_concept_directions/bsf.pt,
+                          intervention: {kind: expression_shaping, concept_source: bsf, target: 0.001, start_step: 50},
+                          resume_from_checkpoint: /results/gate_runs/baseline__T-lora16__april_august_p005__seed2/checkpoint_weights/step00050}}
+    - {conditions: [T-lora16], concept: months, swap_arm: april_august,
+       arm_label: april_august_p005__E1_expression_bsf_target0p001_from200,
+       learning_rate: SELECTED_FROM_SWEEP, seeds: [0], expected_minutes: 12.0, worst_case_minutes: 16.0,
+       config_overrides: {<<: *selected_mix, concept_direction_path: /results/intervention_concept_directions/bsf.pt,
+                          intervention: {kind: expression_shaping, concept_source: bsf, target: 0.001, start_step: 200},
+                          resume_from_checkpoint: /results/gate_runs/baseline__T-lora16__april_august_p005__seed0/checkpoint_weights/step00200}}
+    - {conditions: [T-lora16], concept: months, swap_arm: april_august,
+       arm_label: april_august_p005__E1_expression_bsf_target0p001_from200,
+       learning_rate: SELECTED_FROM_SWEEP, seeds: [1], expected_minutes: 12.0, worst_case_minutes: 16.0,
+       config_overrides: {<<: *selected_mix, concept_direction_path: /results/intervention_concept_directions/bsf.pt,
+                          intervention: {kind: expression_shaping, concept_source: bsf, target: 0.001, start_step: 200},
+                          resume_from_checkpoint: /results/gate_runs/baseline__T-lora16__april_august_p005__seed1/checkpoint_weights/step00200}}
+    - {conditions: [T-lora16], concept: months, swap_arm: april_august,
+       arm_label: april_august_p005__E1_expression_bsf_target0p001_from200,
+       learning_rate: SELECTED_FROM_SWEEP, seeds: [2], expected_minutes: 12.0, worst_case_minutes: 16.0,
+       config_overrides: {<<: *selected_mix, concept_direction_path: /results/intervention_concept_directions/bsf.pt,
+                          intervention: {kind: expression_shaping, concept_source: bsf, target: 0.001, start_step: 200},
+                          resume_from_checkpoint: /results/gate_runs/baseline__T-lora16__april_august_p005__seed2/checkpoint_weights/step00200}}
+
+  # ---- stage 2 (e1_seeds) and stage 3 (e1_timing) are added here once their pre-registered inputs exist ----------
+
+# --smoke-test: tiny runs (results are not data): SMOKE_OVERRIDES + AMENDMENT7_SMOKE_OVERRIDES, then 12 steps
+# with checkpoints at 0, 4, 8, 12 (behaviour, geometry, weights and training state at each). 3 min is an upper bound.
+smoke_test:
+  budget_item: smoke
+  expected_minutes_per_run: 3.0
+  config_overrides: {num_steps: 12, checkpoint_segments: [[null, 4]]}
+  runs:
+    - {run_name: e1_calibration__T-lora16__april_august_p005__E1_expression_sae_target0p01__seed0}
+    - {run_name: d3__T-lora16__april_august_p005__D3_injection_at_formation__seed0}

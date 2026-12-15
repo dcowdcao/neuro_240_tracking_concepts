@@ -1,0 +1,79 @@
+# Pre-registration 13 (DRAFT): the mod-13 rerun - longer training, 85% of the facts trained, a learning-rate sweep -
+# as data for modal_apps/run_modular_arithmetic_on_modal.py (--grid configs/modular_arithmetic_rerun_grid.yaml).
+# Everything not set here is pre-registration 04's protocol (src/utils/modular_arithmetic_run_settings.py, cost option
+# C2): the gate's Amendment 7c/9/11 recipe (answer-only loss + 1.0 x WikiText CE, 24 relation + 8 WikiText rows per
+# batch, 50 warm-up steps then constant LR), AdamW weight decay 0.1, a FIXED step budget, behaviour, predictions,
+# number-token geometry (13 sites) and weights at EVERY checkpoint, metrics in the container.
+#
+# Changes (David, 2026-11-30: "train for more steps, increase fraction of facts, choose a better learning rate"):
+#   held_out_set prereg13_85pct_trained: 26 of the 169 ordered pairs held out (a seeded subset of pre-registration
+#     04's held-out pairs, 15% per stratum: 12 that wrap, 14 that do not), 143 trained (85%).
+#   phase lr_sweep: seed 0, 5,000 steps, LoRA-16 at {3e-4, 1e-3, 3e-3} and full at {1e-5, 3e-5, 1e-4}. The selected
+#     learning rate per method (pre-registration 13 section 3: best held-out exact match in the VALIDATION frames at
+#     step 5,000 among learning rates with trained-fact validation exact match >= 0.90; ties -> the smaller) is written
+#     into selected_learning_rates below and committed; until then the main runs refuse to launch. The sweep may run
+#     before the freeze (allowed_before_freeze); the main and line-control runs may not.
+#   phase main: LoRA-16 and full, seeds 0-2, 20,000 steps; phase line_control: plain addition, seed 0, same settings.
+#
+# Minutes per run = pre-registration 04's measured A100 rates (LoRA 0.098 s/step, 6.86 s/checkpoint; full 0.130 s/step,
+# 7.8 s/checkpoint with the fp32 weight save; 36 s container overhead; in-container metrics 1.6 min per 46 checkpoints)
+# for the phase's steps and checkpoints (this formula gives pre-registration 04's 12.4 / 14.7 min); worst = 1.5 x.
+#   lr_sweep: 5,000 steps, 50 checkpoints  -> LoRA 16.2, full 19.7 min
+#   main / line_control: 20,000 steps, 83 checkpoints -> LoRA 45.6, full 57.6 min
+experiment_name: modular_arithmetic_rerun
+preregistration: docs/preregistration/13_modular_arithmetic_rerun_longer_training_more_facts.md (DRAFT)
+preregistered: false   # set true at the freeze (tag prereg-13-frozen); non-smoke launches refuse until then
+allowed_before_freeze: [lr_sweep]   # the sweep only selects the LR, by the committed rule; main runs need the freeze
+gpu: A100
+budget_item: counterfactual     # COMPUTE_LEDGER.md, hard cap $40 (where pre-registration 04 was charged)
+cost_option: C2
+config_overrides:
+  held_out_set: prereg13_85pct_trained
+
+phase_settings:
+  lr_sweep:
+    overrides: {num_steps: 5000, checkpoint_segments: [[200, 10], [500, 25], [null, 250]]}
+    expected_minutes: {lora: 16.2, full: 19.7}
+    worst_case_minutes: {lora: 24.3, full: 29.6}
+  main:
+    overrides: {num_steps: 20000, checkpoint_segments: [[200, 10], [500, 25], [2000, 100], [null, 500]]}
+    expected_minutes: {lora: 45.6, full: 57.6}
+    worst_case_minutes: {lora: 68.4, full: 86.4}
+  line_control:
+    overrides: {num_steps: 20000, checkpoint_segments: [[200, 10], [500, 25], [2000, 100], [null, 500]]}
+    expected_minutes: {lora: 45.6, full: 57.6}
+    worst_case_minutes: {lora: 68.4, full: 86.4}
+
+expected_minutes_per_run:   # pre-registration 04's (unused here: every phase sets its own)
+  C2: {lora: 12.38, full: 14.66}
+worst_case_minutes_per_run:
+  C2: {lora: 18.57, full: 22.0}
+
+methods:
+  lora16_lr3e-4: {method: lora, lora_rank: 16, learning_rate: 3.0e-4}
+  lora16_lr1e-3: {method: lora, lora_rank: 16, learning_rate: 1.0e-3}
+  lora16_lr3e-3: {method: lora, lora_rank: 16, learning_rate: 3.0e-3}
+  full_lr1e-5:   {method: full, lora_rank: null, learning_rate: 1.0e-5}
+  full_lr3e-5:   {method: full, lora_rank: null, learning_rate: 3.0e-5}
+  full_lr1e-4:   {method: full, lora_rank: null, learning_rate: 1.0e-4}
+  lora16:        {method: lora, lora_rank: 16, learning_rate: selected}
+  full:          {method: full, lora_rank: null, learning_rate: selected}
+
+selected_learning_rates:   # filled from the lr_sweep by scripts/select_modular_rerun_learning_rates.py, then committed
+  lora16: 3.0e-4   # SELECTED 2026-12-01: trained val EM 1.000, held-out val EM 0.308 at step 5,000
+  full: 3.0e-5     # SELECTED 2026-12-01: trained val EM 1.000, held-out val EM 0.383 at step 5,000
+
+phases:
+  lr_sweep:
+    - {arm: mod13, methods: [lora16_lr3e-4, lora16_lr1e-3, lora16_lr3e-3, full_lr1e-5, full_lr3e-5, full_lr1e-4], seeds: [0]}
+  main:
+    - {arm: mod13, methods: [lora16, full], seeds: [0, 1, 2]}
+  line_control:
+    - {arm: plain_addition, methods: [lora16, full], seeds: [0]}
+
+smoke_test:
+  budget_item: smoke
+  expected_minutes_per_run: 3.0
+  runs:
+    - {run_name: lr_sweep__mod13__lora16_lr1e-3__seed0}
+    - {run_name: lr_sweep__mod13__full_lr3e-5__seed0}

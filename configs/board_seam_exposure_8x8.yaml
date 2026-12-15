@@ -1,0 +1,109 @@
+# =====================================================================================================
+#  Seam exposure board experiment, 8x8 (pre-registration 15). STATUS: FROZEN 2026-12-03 (tag prereg-15-frozen).
+#  With `preregistered: false` only --smoke-test runs are allowed (run script and Modal launcher both refuse the
+#  campaign). The lead flips the flag at the freeze.
+#
+#  Question: do the walks-only models fail to infer held-out flipped-seam moves because they see too little of the
+#  seam (too small a share of seam-crossing moves, or too few distinct seam connections)?
+#
+#  The walk task is exactly configs/board_map_forcing_8x8.yaml (pre-registration 07): same seeds and seed streams,
+#  model, optimizer, 20,000 steps, 54-checkpoint schedule, observation probability 0.5, geometry saving. Walks only:
+#  no distance queries. Two factors (src/data/board_seam_exposure_walks.py):
+#    * seam share: `uniform` (the unmodified walk generator) or `seam_biased_w8` (training walks in which a move
+#      crossing the left-right seam has the FIXED weight w = 8, every other move weight 1, and a move that reverses
+#      the previous move always weight 1; the same w in every biased cell, no calibration; the realised share of
+#      seam-crossing moves, about 9% at level 4 to 16% at level 0, is recorded per cell). Validation, held-out-edge test and mid-path test walks are uniform in every cell; a second
+#      validation set from the cell's own training distribution is saved and evaluated as well.
+#    * hold-out level k = number of left-right (flipped) seam edges held out of the 8: 4, 2, 1, 0 (nested sets built
+#      from the pre-registration 07 held-out set of the same seed; klein_bottle's level-4 set extends it to 4;
+#      seam edges with the adjacent-partner flag come last in the nested order).
+#  51 runs = (mobius uniform 3 levels + mobius biased 4 + klein uniform 4 + klein biased 4 + 2 biased controls) x 3
+#  seeds. Run directories: results/board_seam_exposure_8x8/<topology>__<seam share>__heldout<k>__seed<s>/ and
+#  results/board_seam_exposure_8x8/<topology>__seam_biased_w8__control__seed<s>/.
+#
+#  Pipeline check (CPU):
+#    .venv/bin/python scripts/run_board_walk_experiment.py --config configs/board_seam_exposure_8x8.yaml \
+#        --smoke-test --topology klein_bottle --seam-share seam_biased_w8 --hold-out-level 4
+#  Modal (each launch only after David's "go"; see modal_apps/run_board_seam_exposure_on_modal.py):
+#    .venv/bin/python -c "from modal_apps.run_board_seam_exposure_on_modal import dry_estimate; dry_estimate()"
+#    .venv/bin/modal run --detach modal_apps/run_board_seam_exposure_on_modal.py --spawn-only --confirm-estimate-usd <worst case>
+#  Download:
+#    .venv/bin/python scripts/download_board_seam_exposure_from_modal_volume.py
+# =====================================================================================================
+experiment_name: board_seam_exposure_8x8
+preregistered: true   # frozen with docs/preregistration/15_board_seam_exposure_share_and_hold_out.md (tag prereg-15-frozen)
+preregistration_status: "Pre-registration 15 (docs/preregistration/15_board_seam_exposure_share_and_hold_out.md); FROZEN 2026-12-03 under David's approval of 2026-12-03"
+
+data:                                        # identical to configs/board_map_forcing_8x8.yaml
+  board_size: 8
+  topologies: [flat_grid, cylinder, mobius, torus, klein_bottle]   # the runs are seam_exposure.cells below
+  seeds: [0, 1, 2]
+  walk_length_in_moves: 32
+  num_train_walks: 200000
+  num_validation_walks: 2000
+  num_held_out_edges: 8                      # of the pre-registration 07 set each cell's held-out set is built from
+  seam_edge_fraction: 0.5
+  num_test_walks_per_held_out_directed_edge: 64
+  sequence_format: sparse_observation
+  observation_probability: 0.5
+  mid_path_num_moves_after_held_out_move: 1
+
+seam_exposure:
+  base_experiment: board_map_forcing_8x8     # walks-only models (A0); its held-out sets are the starting point
+  seam_share_conditions:                     # name -> weight w of a TRAINING move that crosses the left-right seam
+    uniform: {left_right_seam_crossing_weight: null}      # the unmodified pre-registration 07 walk generator
+    seam_biased_w8: {left_right_seam_crossing_weight: 8.0}  # fixed, the same in every biased cell (David, 2026-12-03,
+                                             # Revision 1: 20% is not reachable under the no-reversal rule); no calibration
+  cells:                                     # (topology, seam share) x hold-out levels; x seeds 0, 1, 2 = 51 runs
+    - {topology: mobius, seam_share: uniform, hold_out_levels: [2, 1, 0]}          # level 4 = the 07 models (below)
+    - {topology: mobius, seam_share: seam_biased_w8, hold_out_levels: [4, 2, 1, 0]}
+    - {topology: klein_bottle, seam_share: uniform, hold_out_levels: [4, 2, 1, 0]}
+    - {topology: klein_bottle, seam_share: seam_biased_w8, hold_out_levels: [4, 2, 1, 0]}
+    - {topology: cylinder, seam_share: seam_biased_w8, hold_out_levels: [control]}  # the 07 held-out set unchanged
+    - {topology: torus, seam_share: seam_biased_w8, hold_out_levels: [control]}
+  reused_walks_only_cells:                   # cells that are existing runs of base_experiment (<topology>_seed<s>); not rerun
+    - {topology: mobius, seam_share: uniform, hold_out_level: 4}
+    - {topology: cylinder, seam_share: uniform, hold_out_level: control}
+    - {topology: torus, seam_share: uniform, hold_out_level: control}
+
+model:                                       # identical to configs/board_map_forcing_8x8.yaml
+  n_layers: 2
+  d_model: 128
+  n_heads: 4
+  d_mlp: 512
+
+training:                                    # identical to configs/board_map_forcing_8x8.yaml
+  num_steps: 20000
+  batch_size: 128
+  learning_rate: 0.001
+  weight_decay: 0.1
+  adam_betas: [0.9, 0.98]
+  warmup_steps: 500
+  learning_rate_schedule: cosine
+  final_learning_rate_fraction: 0.1
+  gradient_clip_norm: 1.0
+  loss_target_positions: destination_nodes
+  log_spaced_checkpoint_steps: [0, 10, 20, 30, 50, 75, 100, 150, 200, 300, 400, 500, 750, 1000, 1250, 1500, 1750, 2000]
+  linear_checkpoint_interval: 500
+  training_log_interval: 50
+  evaluation_batch_size: 512
+  device: cuda                               # Modal A100s; smoke runs use CPU
+
+geometry:                                    # identical to configs/board_map_forcing_8x8.yaml
+  sites: all
+  primary_site: blocks.0.hook_resid_pre
+  representation_walks: validation           # the UNIFORM validation walks, in every cell
+  first_position_to_include: 1
+  candidate_topologies: [flat_grid, cylinder, mobius, torus, klein_bottle]
+  seam_pair_comparisons:
+    - [cylinder, mobius]
+    - [torus, klein_bottle]
+    - [flat_grid, cylinder]
+    - [cylinder, torus]
+    - [mobius, klein_bottle]
+  save_node_representations: true
+  persistent_homology:
+    coefficient_fields: [2, 3]
+    maxdim: 2
+    persistence_threshold_fraction: 0.43
+    checkpoint_steps: [0, 500, 2000, 5000, 10000]

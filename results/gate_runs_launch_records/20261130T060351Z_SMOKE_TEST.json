@@ -1,0 +1,266 @@
+{
+  "app": "neuro240-gate",
+  "smoke_test": true,
+  "grid": "configs/gate_dense_timing_grid.yaml",
+  "only": "",
+  "gpu": "A100",
+  "usd_per_gpu_second": 0.000583,
+  "budget_item": "smoke",
+  "estimated_total_usd": 0.21,
+  "estimated_worst_case_total_usd": 0.21,
+  "estimated_typical_total_usd": 0.21,
+  "confirm_estimate_usd": 0.21,
+  "budget_before_launch": {
+    "item": "smoke",
+    "estimated_cost_usd": 0.21,
+    "item_cap_usd": 5.0,
+    "spent_on_item_usd": 0.874,
+    "total_spent_usd": 107.29400000000001,
+    "total_budget_usd": 250.0,
+    "reserve_usd": 125.0,
+    "num_pending_rows": 3,
+    "violations": []
+  },
+  "git_commit": "501e0208e17129cd2aef4446b9ddcdb0090e1820",
+  "provenance": {
+    "git_commit": "501e0208e17129cd2aef4446b9ddcdb0090e1820",
+    "git_branch": "HEAD",
+    "git_tree_dirty": false,
+    "git_dirty_paths": [],
+    "git_untracked_paths": [],
+    "utc_timestamp": "2026-11-30T06:03:51+00:00",
+    "python_version": "3.11.14",
+    "platform": "macOS-15.3.1-arm64-arm-64bit"
+  },
+  "results_volume": "neuro240-results",
+  "runs": [
+    {
+      "run_name": "dense_timing__T-lora16__april_august__seed0_SMOKE_TEST",
+      "expected_minutes": 3.0,
+      "worst_case_minutes": 3.0,
+      "estimated_usd": 0.1049,
+      "estimated_worst_case_usd": 0.1049,
+      "config": {
+        "num_steps": 12,
+        "relation_examples_per_batch": 6,
+        "wikitext_chunks_per_batch": 2,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 2,
+        "num_wikitext_validation_chunks": 10,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": true,
+        "early_stopping_patience_evaluations": 2,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 2,
+        "warmup_steps": 2,
+        "geometry_every_steps": null,
+        "save_weights_every_evaluation": true,
+        "run_name": "dense_timing__T-lora16__april_august__seed0_SMOKE_TEST",
+        "method": "lora",
+        "data_condition": "counterfactual",
+        "swap_arm": "april_august",
+        "lora_rank": 16,
+        "learning_rate": 0.001,
+        "seed": 0,
+        "extra": {
+          "phase": "dense_timing",
+          "condition": "T-lora16",
+          "concept": "months",
+          "arm_label": "april_august",
+          "learning_rate_from": "T-lora16",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7"
+        },
+        "checkpoint_segments": [
+          [
+            4,
+            2
+          ],
+          [
+            null,
+            4
+          ]
+        ],
+        "early_stopping_eval_every_steps": 4,
+        "save_full_weights_with_tied_storage_once": true
+      }
+    },
+    {
+      "run_name": "dense_timing__NC-true-full__months__seed0_SMOKE_TEST",
+      "expected_minutes": 3.0,
+      "worst_case_minutes": 3.0,
+      "estimated_usd": 0.1049,
+      "estimated_worst_case_usd": 0.1049,
+      "config": {
+        "num_steps": 12,
+        "relation_examples_per_batch": 6,
+        "wikitext_chunks_per_batch": 2,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 2,
+        "num_wikitext_validation_chunks": 10,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": false,
+        "early_stopping_patience_evaluations": 2,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 2,
+        "warmup_steps": 2,
+        "geometry_every_steps": null,
+        "save_weights_every_evaluation": true,
+        "run_name": "dense_timing__NC-true-full__months__seed0_SMOKE_TEST",
+        "method": "full",
+        "data_condition": "true_order",
+        "swap_arm": "april_august",
+        "lora_rank": null,
+        "learning_rate": 3e-05,
+        "seed": 0,
+        "extra": {
+          "phase": "dense_timing",
+          "condition": "NC-true-full",
+          "concept": "months",
+          "arm_label": "months",
+          "learning_rate_from": "T-full",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7",
+          "num_steps_from": "smoke test overrides"
+        },
+        "checkpoint_segments": [
+          [
+            4,
+            2
+          ],
+          [
+            null,
+            4
+          ]
+        ],
+        "early_stopping_eval_every_steps": 4,
+        "save_full_weights_with_tied_storage_once": true
+      }
+    }
+  ],
+  "status": "finished",
+  "results": [
+    {
+      "run_name": "dense_timing__T-lora16__april_august__seed0_SMOKE_TEST",
+      "output_dir_on_volume": "gate_runs/dense_timing__T-lora16__april_august__seed0_SMOKE_TEST",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "total_seconds": 45.452033042907715,
+      "final_step": 12,
+      "stop_reason": "reached num_steps",
+      "early_stopping_metric": "exact_match__cf_validation__april_august__answer_differs_from_true_order",
+      "best_step": 12,
+      "best_value": 0.11979166666666667,
+      "metric_history": [
+        [
+          0,
+          0.0
+        ],
+        [
+          4,
+          0.0
+        ],
+        [
+          8,
+          0.015625
+        ],
+        [
+          12,
+          0.11979166666666667
+        ]
+      ],
+      "primary_analysis_step": 12,
+      "geometry_steps_saved": [
+        0,
+        2,
+        4,
+        8,
+        12
+      ],
+      "weight_steps_saved": [
+        2,
+        4,
+        8,
+        12
+      ],
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          2,
+          8.56
+        ],
+        [
+          4,
+          18.35
+        ],
+        [
+          8,
+          27.48
+        ],
+        [
+          12,
+          36.55
+        ]
+      ],
+      "wall_clock_seconds": 57.080246686935425
+    },
+    {
+      "run_name": "dense_timing__NC-true-full__months__seed0_SMOKE_TEST",
+      "output_dir_on_volume": "gate_runs/dense_timing__NC-true-full__months__seed0_SMOKE_TEST",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "total_seconds": 80.89083981513977,
+      "final_step": 12,
+      "stop_reason": "reached num_steps",
+      "geometry_steps_saved": [
+        0,
+        2,
+        4,
+        8,
+        12
+      ],
+      "weight_steps_saved": [
+        2,
+        4,
+        8,
+        12
+      ],
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          2,
+          9.01
+        ],
+        [
+          4,
+          26.4
+        ],
+        [
+          8,
+          44.36
+        ],
+        [
+          12,
+          62.22
+        ]
+      ],
+      "wall_clock_seconds": 103.26544237136841
+    }
+  ],
+  "launch_wall_clock_seconds": 119.35189294815063,
+  "finished_utc": "2026-11-30T06:05:50+00:00"
+}

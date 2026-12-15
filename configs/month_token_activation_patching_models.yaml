@@ -1,0 +1,26 @@
+# Pre-registration 16: the 18 models that month-token activation patching runs on (one entry per model).
+# Checkpoints live on the Modal Volume `neuro240-results` at gate_runs/<run_name>/checkpoint_weights/step<NNNNN>/.
+# Best steps of the pre-registration 09 runs: results/gate_dense_timing_decision/decision.json. Pre-registration 12
+# runs have no early stopping; their readout step is 800.
+preregistration: docs/preregistration/16_month_token_activation_patching_on_the_counterfactual_calendar.md
+preregistered: true  # frozen 2026-12-14 (tag prereg-16-frozen)
+volume_runs_root: gate_runs
+models:
+  - {label: prereg09__T-lora16__seed0__step00200, group: prereg09_lora16, seed: 0, e1_source: null, run_name: dense_timing__T-lora16__april_august__seed0, step: 200}
+  - {label: prereg09__T-lora16__seed1__step00700, group: prereg09_lora16, seed: 1, e1_source: null, run_name: dense_timing__T-lora16__april_august__seed1, step: 700}
+  - {label: prereg09__T-lora16__seed2__step00300, group: prereg09_lora16, seed: 2, e1_source: null, run_name: dense_timing__T-lora16__april_august__seed2, step: 300}
+  - {label: prereg09__T-full__seed0__step00700, group: prereg09_full, seed: 0, e1_source: null, run_name: dense_timing__T-full__april_august__seed0, step: 700}
+  - {label: prereg09__T-full__seed1__step00400, group: prereg09_full, seed: 1, e1_source: null, run_name: dense_timing__T-full__april_august__seed1, step: 400}
+  - {label: prereg09__T-full__seed2__step00700, group: prereg09_full, seed: 2, e1_source: null, run_name: dense_timing__T-full__april_august__seed2, step: 700}
+  - {label: prereg12_baseline__seed0__step00800, group: prereg12_baseline, seed: 0, e1_source: null, run_name: baseline__T-lora16__april_august_p005__seed0, step: 800}
+  - {label: prereg12_baseline__seed1__step00800, group: prereg12_baseline, seed: 1, e1_source: null, run_name: baseline__T-lora16__april_august_p005__seed1, step: 800}
+  - {label: prereg12_baseline__seed2__step00800, group: prereg12_baseline, seed: 2, e1_source: null, run_name: baseline__T-lora16__april_august_p005__seed2, step: 800}
+  - {label: prereg12_e1_raw__seed0__step00800, group: prereg12_e1_raw, seed: 0, e1_source: raw, run_name: e1_calibration__T-lora16__april_august_p005__E1_expression_raw_target0p001__seed0, step: 800}
+  - {label: prereg12_e1_raw__seed1__step00800, group: prereg12_e1_raw, seed: 1, e1_source: raw, run_name: e1_seeds__T-lora16__april_august_p005__E1_expression_raw_target0p001__seed1, step: 800}
+  - {label: prereg12_e1_raw__seed2__step00800, group: prereg12_e1_raw, seed: 2, e1_source: raw, run_name: e1_seeds__T-lora16__april_august_p005__E1_expression_raw_target0p001__seed2, step: 800}
+  - {label: prereg12_e1_sae__seed0__step00800, group: prereg12_e1_sae, seed: 0, e1_source: sae, run_name: e1_calibration__T-lora16__april_august_p005__E1_expression_sae_target0p001__seed0, step: 800}
+  - {label: prereg12_e1_sae__seed1__step00800, group: prereg12_e1_sae, seed: 1, e1_source: sae, run_name: e1_seeds__T-lora16__april_august_p005__E1_expression_sae_target0p001__seed1, step: 800}
+  - {label: prereg12_e1_sae__seed2__step00800, group: prereg12_e1_sae, seed: 2, e1_source: sae, run_name: e1_seeds__T-lora16__april_august_p005__E1_expression_sae_target0p001__seed2, step: 800}
+  - {label: prereg12_e1_bsf__seed0__step00800, group: prereg12_e1_bsf, seed: 0, e1_source: bsf, run_name: e1_calibration__T-lora16__april_august_p005__E1_expression_bsf_target0p001__seed0, step: 800}
+  - {label: prereg12_e1_bsf__seed1__step00800, group: prereg12_e1_bsf, seed: 1, e1_source: bsf, run_name: e1_seeds__T-lora16__april_august_p005__E1_expression_bsf_target0p001__seed1, step: 800}
+  - {label: prereg12_e1_bsf__seed2__step00800, group: prereg12_e1_bsf, seed: 2, e1_source: bsf, run_name: e1_seeds__T-lora16__april_august_p005__E1_expression_bsf_target0p001__seed2, step: 800}

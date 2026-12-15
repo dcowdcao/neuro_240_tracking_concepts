@@ -1,0 +1,37 @@
+# =====================================================================================================
+#  Pre-registration 10 (DRAFT): board maps with LoRA on GPT-2 small
+#  (docs/preregistration/10_board_maps_with_lora_on_gpt2.md). Launcher: modal_apps/run_board_lora_on_modal.py.
+#  `preregistered: false` until the lead freezes pre-registration 10; until then only --smoke-test launches.
+#  Training settings and the cost model: src/utils/board_lora_run_settings.py (shared with the local runner).
+#  Default launch (no --only) = the LEAN phase: 5 boards x {LoRA-16 + trainable new-token rows, full} x seed 0 = 10 runs.
+#  The optional phases are priced in the pre-registration and launch only when selected with --only and approved.
+# =====================================================================================================
+preregistration: "10 (docs/preregistration/10_board_maps_with_lora_on_gpt2.md)"
+preregistered: true  # frozen 2026-11-30 (tag prereg-10-frozen)
+gpu: A100
+budget_item: board_lora          # COMPUTE_LEDGER.md, hard cap $20 (David, 2026-11-30)
+max_containers: 8                # the Modal account allows 10 GPUs at once, all apps together
+default_phase: lean
+
+methods:                         # learning rates: the gate's months selection (pre-registration 04 reused them)
+  lora16: {method: lora, lora_rank: 16, learning_rate: 1.0e-3}
+  full: {method: full, lora_rank: null, learning_rate: 3.0e-5}
+  lora4: {method: lora, lora_rank: 4, learning_rate: 1.0e-3}
+  lora64: {method: lora, lora_rank: 64, learning_rate: 3.0e-4}
+  lora16_real_words: {method: lora, lora_rank: 16, learning_rate: 1.0e-3, label_mode: real_words}
+
+phases:
+  lean:                          # PRIMARY design (approved by David to run overnight)
+    - {topologies: [flat_grid, cylinder, mobius, torus, klein_bottle], methods: [lora16, full], seeds: [0]}
+  optional_lora_ranks:           # priced separately; not launched without a separate "go"
+    - {topologies: [flat_grid, cylinder, mobius, torus, klein_bottle], methods: [lora4, lora64], seeds: [0]}
+  optional_real_word_labels:     # option (c): real English word labels instead of new tokens
+    - {topologies: [flat_grid, cylinder, mobius, torus, klein_bottle], methods: [lora16_real_words], seeds: [0]}
+  optional_more_seeds:           # seeds 1 and 2 (paired with pre-registration 07's seeds 1 and 2)
+    - {topologies: [flat_grid, cylinder, mobius, torus, klein_bottle], methods: [lora16, full], seeds: [1, 2]}
+
+smoke_test:                      # a TIMING run on Modal: full-size batches, 20 steps, 3 checkpoints (not data)
+  budget_item: smoke
+  expected_minutes_per_run: 3.0
+  worst_case_minutes_per_run: 5.0
+  runs: [lean__torus__lora16__seed0, lean__mobius__full__seed0]

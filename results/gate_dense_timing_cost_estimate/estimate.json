@@ -1,0 +1,869 @@
+{
+  "options": {
+    "P1 (proposed): cap 1200; month controls x 2 seeds x 700 steps": {
+      "blocks": [
+        {
+          "block": "april_august treatments",
+          "conditions": {
+            "T-lora4": {
+              "expected_lengths": [
+                800,
+                1200,
+                800
+              ],
+              "max_length": 1200,
+              "expected_minutes": 10.3,
+              "worst_case_minutes": 14.17,
+              "checkpoints_at_max_length": 47
+            },
+            "T-lora16": {
+              "expected_lengths": [
+                700,
+                1200,
+                800
+              ],
+              "max_length": 1200,
+              "expected_minutes": 10.12,
+              "worst_case_minutes": 14.17,
+              "checkpoints_at_max_length": 47
+            },
+            "T-lora64": {
+              "expected_lengths": [
+                1000,
+                900,
+                700
+              ],
+              "max_length": 1200,
+              "expected_minutes": 9.94,
+              "worst_case_minutes": 14.17,
+              "checkpoints_at_max_length": 47
+            },
+            "T-full": {
+              "expected_lengths": [
+                1200,
+                900,
+                1200
+              ],
+              "max_length": 1200,
+              "expected_minutes": 15.25,
+              "worst_case_minutes": 19.35,
+              "checkpoints_at_max_length": 47
+            }
+          }
+        },
+        {
+          "block": "tuesday_friday treatments",
+          "conditions": {
+            "T-lora16": {
+              "expected_lengths": [
+                1000,
+                1000,
+                1000
+              ],
+              "max_length": 1200,
+              "expected_minutes": 10.65,
+              "worst_case_minutes": 14.17,
+              "checkpoints_at_max_length": 47
+            },
+            "T-full": {
+              "expected_lengths": [
+                900,
+                900,
+                1000
+              ],
+              "max_length": 1200,
+              "expected_minutes": 14.02,
+              "worst_case_minutes": 19.35,
+              "checkpoints_at_max_length": 47
+            }
+          }
+        },
+        {
+          "block": "months controls",
+          "conditions": {
+            "NC-true-full": {
+              "expected_lengths": [
+                700,
+                700
+              ],
+              "max_length": 700,
+              "expected_minutes": 12.3,
+              "worst_case_minutes": 14.88,
+              "checkpoints_at_max_length": 37
+            },
+            "NC-true-lora64": {
+              "expected_lengths": [
+                700,
+                700
+              ],
+              "max_length": 700,
+              "expected_minutes": 9.06,
+              "worst_case_minutes": 10.96,
+              "checkpoints_at_max_length": 37
+            }
+          }
+        }
+      ],
+      "totals": {
+        "typical_usd": 8.87,
+        "worst_case_usd": 11.82,
+        "runs": 22
+      },
+      "metric_seconds_fit": {
+        "intercept_s": 49.80570942211611,
+        "per_checkpoint_s": 0.7571004111951197
+      },
+      "gate_a100_timings": {
+        "lora": {
+          "num_runs": {
+            "lr_sweep_v2": 18,
+            "seeds": 36
+          },
+          "interval_100_steps_plus_checkpoint_no_weights_s": 17.558427611986797,
+          "interval_100_steps_plus_checkpoint_with_weights_s": 19.780781269073486,
+          "checkpoint_behaviour_plus_geometry_s": 8.376198755370247,
+          "training_step_s": 0.0918222885661655,
+          "weight_save_per_checkpoint_s": 2.222353657086689,
+          "container_overhead_s": 11.360737378508956
+        },
+        "full": {
+          "num_runs": {
+            "lr_sweep_v2": 6,
+            "seeds": 18
+          },
+          "interval_100_steps_plus_checkpoint_no_weights_s": 19.587831795215607,
+          "interval_100_steps_plus_checkpoint_with_weights_s": 27.404707478152382,
+          "checkpoint_behaviour_plus_geometry_s": 7.5491916735967,
+          "training_step_s": 0.12038640121618908,
+          "weight_save_per_checkpoint_s": 7.816875682936775,
+          "container_overhead_s": 15.198404879570006
+        },
+        "billing_multiplier_dashboard_over_wall_clock_list_price": 1.0953045914712523
+      },
+      "dense_segments": [
+        [
+          200,
+          10
+        ],
+        [
+          500,
+          25
+        ],
+        [
+          null,
+          50
+        ]
+      ],
+      "step_cap": 1200,
+      "billing_margin": 1.21,
+      "billing_ratios_by_launch": {
+        "20261129T055354Z.json": 1.1538613321394144,
+        "20261129T073346Z.json": 1.0953045914712523,
+        "20261129T080358Z.json": 1.2086193594470644
+      }
+    },
+    "P2: as P1 + day controls x 1 seed": {
+      "blocks": [
+        {
+          "block": "april_august treatments",
+          "conditions": {
+            "T-lora4": {
+              "expected_lengths": [
+                800,
+                1200,
+                800
+              ],
+              "max_length": 1200,
+              "expected_minutes": 10.3,
+              "worst_case_minutes": 14.17,
+              "checkpoints_at_max_length": 47
+            },
+            "T-lora16": {
+              "expected_lengths": [
+                700,
+                1200,
+                800
+              ],
+              "max_length": 1200,
+              "expected_minutes": 10.12,
+              "worst_case_minutes": 14.17,
+              "checkpoints_at_max_length": 47
+            },
+            "T-lora64": {
+              "expected_lengths": [
+                1000,
+                900,
+                700
+              ],
+              "max_length": 1200,
+              "expected_minutes": 9.94,
+              "worst_case_minutes": 14.17,
+              "checkpoints_at_max_length": 47
+            },
+            "T-full": {
+              "expected_lengths": [
+                1200,
+                900,
+                1200
+              ],
+              "max_length": 1200,
+              "expected_minutes": 15.25,
+              "worst_case_minutes": 19.35,
+              "checkpoints_at_max_length": 47
+            }
+          }
+        },
+        {
+          "block": "tuesday_friday treatments",
+          "conditions": {
+            "T-lora16": {
+              "expected_lengths": [
+                1000,
+                1000,
+                1000
+              ],
+              "max_length": 1200,
+              "expected_minutes": 10.65,
+              "worst_case_minutes": 14.17,
+              "checkpoints_at_max_length": 47
+            },
+            "T-full": {
+              "expected_lengths": [
+                900,
+                900,
+                1000
+              ],
+              "max_length": 1200,
+              "expected_minutes": 14.02,
+              "worst_case_minutes": 19.35,
+              "checkpoints_at_max_length": 47
+            }
+          }
+        },
+        {
+          "block": "months controls",
+          "conditions": {
+            "NC-true-full": {
+              "expected_lengths": [
+                700,
+                700
+              ],
+              "max_length": 700,
+              "expected_minutes": 12.3,
+              "worst_case_minutes": 14.88,
+              "checkpoints_at_max_length": 37
+            },
+            "NC-true-lora64": {
+              "expected_lengths": [
+                700,
+                700
+              ],
+              "max_length": 700,
+              "expected_minutes": 9.06,
+              "worst_case_minutes": 10.96,
+              "checkpoints_at_max_length": 37
+            }
+          }
+        },
+        {
+          "block": "days_of_week controls",
+          "conditions": {
+            "NC-true-full": {
+              "expected_lengths": [
+                700
+              ],
+              "max_length": 700,
+              "expected_minutes": 12.3,
+              "worst_case_minutes": 14.88,
+              "checkpoints_at_max_length": 37
+            },
+            "NC-true-lora64": {
+              "expected_lengths": [
+                700
+              ],
+              "max_length": 700,
+              "expected_minutes": 9.06,
+              "worst_case_minutes": 10.96,
+              "checkpoints_at_max_length": 37
+            }
+          }
+        }
+      ],
+      "totals": {
+        "typical_usd": 9.62,
+        "worst_case_usd": 12.72,
+        "runs": 24
+      },
+      "metric_seconds_fit": {
+        "intercept_s": 49.80570942211611,
+        "per_checkpoint_s": 0.7571004111951197
+      },
+      "gate_a100_timings": {
+        "lora": {
+          "num_runs": {
+            "lr_sweep_v2": 18,
+            "seeds": 36
+          },
+          "interval_100_steps_plus_checkpoint_no_weights_s": 17.558427611986797,
+          "interval_100_steps_plus_checkpoint_with_weights_s": 19.780781269073486,
+          "checkpoint_behaviour_plus_geometry_s": 8.376198755370247,
+          "training_step_s": 0.0918222885661655,
+          "weight_save_per_checkpoint_s": 2.222353657086689,
+          "container_overhead_s": 11.360737378508956
+        },
+        "full": {
+          "num_runs": {
+            "lr_sweep_v2": 6,
+            "seeds": 18
+          },
+          "interval_100_steps_plus_checkpoint_no_weights_s": 19.587831795215607,
+          "interval_100_steps_plus_checkpoint_with_weights_s": 27.404707478152382,
+          "checkpoint_behaviour_plus_geometry_s": 7.5491916735967,
+          "training_step_s": 0.12038640121618908,
+          "weight_save_per_checkpoint_s": 7.816875682936775,
+          "container_overhead_s": 15.198404879570006
+        },
+        "billing_multiplier_dashboard_over_wall_clock_list_price": 1.0953045914712523
+      },
+      "dense_segments": [
+        [
+          200,
+          10
+        ],
+        [
+          500,
+          25
+        ],
+        [
+          null,
+          50
+        ]
+      ],
+      "step_cap": 1200,
+      "billing_margin": 1.21,
+      "billing_ratios_by_launch": {
+        "20261129T055354Z.json": 1.1538613321394144,
+        "20261129T073346Z.json": 1.0953045914712523,
+        "20261129T080358Z.json": 1.2086193594470644
+      }
+    },
+    "P3: as P1 + day controls x 2 seeds (the brief's 8 controls)": {
+      "blocks": [
+        {
+          "block": "april_august treatments",
+          "conditions": {
+            "T-lora4": {
+              "expected_lengths": [
+                800,
+                1200,
+                800
+              ],
+              "max_length": 1200,
+              "expected_minutes": 10.3,
+              "worst_case_minutes": 14.17,
+              "checkpoints_at_max_length": 47
+            },
+            "T-lora16": {
+              "expected_lengths": [
+                700,
+                1200,
+                800
+              ],
+              "max_length": 1200,
+              "expected_minutes": 10.12,
+              "worst_case_minutes": 14.17,
+              "checkpoints_at_max_length": 47
+            },
+            "T-lora64": {
+              "expected_lengths": [
+                1000,
+                900,
+                700
+              ],
+              "max_length": 1200,
+              "expected_minutes": 9.94,
+              "worst_case_minutes": 14.17,
+              "checkpoints_at_max_length": 47
+            },
+            "T-full": {
+              "expected_lengths": [
+                1200,
+                900,
+                1200
+              ],
+              "max_length": 1200,
+              "expected_minutes": 15.25,
+              "worst_case_minutes": 19.35,
+              "checkpoints_at_max_length": 47
+            }
+          }
+        },
+        {
+          "block": "tuesday_friday treatments",
+          "conditions": {
+            "T-lora16": {
+              "expected_lengths": [
+                1000,
+                1000,
+                1000
+              ],
+              "max_length": 1200,
+              "expected_minutes": 10.65,
+              "worst_case_minutes": 14.17,
+              "checkpoints_at_max_length": 47
+            },
+            "T-full": {
+              "expected_lengths": [
+                900,
+                900,
+                1000
+              ],
+              "max_length": 1200,
+              "expected_minutes": 14.02,
+              "worst_case_minutes": 19.35,
+              "checkpoints_at_max_length": 47
+            }
+          }
+        },
+        {
+          "block": "months controls",
+          "conditions": {
+            "NC-true-full": {
+              "expected_lengths": [
+                700,
+                700
+              ],
+              "max_length": 700,
+              "expected_minutes": 12.3,
+              "worst_case_minutes": 14.88,
+              "checkpoints_at_max_length": 37
+            },
+            "NC-true-lora64": {
+              "expected_lengths": [
+                700,
+                700
+              ],
+              "max_length": 700,
+              "expected_minutes": 9.06,
+              "worst_case_minutes": 10.96,
+              "checkpoints_at_max_length": 37
+            }
+          }
+        },
+        {
+          "block": "days_of_week controls",
+          "conditions": {
+            "NC-true-full": {
+              "expected_lengths": [
+                700,
+                700
+              ],
+              "max_length": 700,
+              "expected_minutes": 12.3,
+              "worst_case_minutes": 14.88,
+              "checkpoints_at_max_length": 37
+            },
+            "NC-true-lora64": {
+              "expected_lengths": [
+                700,
+                700
+              ],
+              "max_length": 700,
+              "expected_minutes": 9.06,
+              "worst_case_minutes": 10.96,
+              "checkpoints_at_max_length": 37
+            }
+          }
+        }
+      ],
+      "totals": {
+        "typical_usd": 10.36,
+        "worst_case_usd": 13.63,
+        "runs": 26
+      },
+      "metric_seconds_fit": {
+        "intercept_s": 49.80570942211611,
+        "per_checkpoint_s": 0.7571004111951197
+      },
+      "gate_a100_timings": {
+        "lora": {
+          "num_runs": {
+            "lr_sweep_v2": 18,
+            "seeds": 36
+          },
+          "interval_100_steps_plus_checkpoint_no_weights_s": 17.558427611986797,
+          "interval_100_steps_plus_checkpoint_with_weights_s": 19.780781269073486,
+          "checkpoint_behaviour_plus_geometry_s": 8.376198755370247,
+          "training_step_s": 0.0918222885661655,
+          "weight_save_per_checkpoint_s": 2.222353657086689,
+          "container_overhead_s": 11.360737378508956
+        },
+        "full": {
+          "num_runs": {
+            "lr_sweep_v2": 6,
+            "seeds": 18
+          },
+          "interval_100_steps_plus_checkpoint_no_weights_s": 19.587831795215607,
+          "interval_100_steps_plus_checkpoint_with_weights_s": 27.404707478152382,
+          "checkpoint_behaviour_plus_geometry_s": 7.5491916735967,
+          "training_step_s": 0.12038640121618908,
+          "weight_save_per_checkpoint_s": 7.816875682936775,
+          "container_overhead_s": 15.198404879570006
+        },
+        "billing_multiplier_dashboard_over_wall_clock_list_price": 1.0953045914712523
+      },
+      "dense_segments": [
+        [
+          200,
+          10
+        ],
+        [
+          500,
+          25
+        ],
+        [
+          null,
+          50
+        ]
+      ],
+      "step_cap": 1200,
+      "billing_margin": 1.21,
+      "billing_ratios_by_launch": {
+        "20261129T055354Z.json": 1.1538613321394144,
+        "20261129T073346Z.json": 1.0953045914712523,
+        "20261129T080358Z.json": 1.2086193594470644
+      }
+    },
+    "P4: as P1 with month controls x 500 steps": {
+      "blocks": [
+        {
+          "block": "april_august treatments",
+          "conditions": {
+            "T-lora4": {
+              "expected_lengths": [
+                800,
+                1200,
+                800
+              ],
+              "max_length": 1200,
+              "expected_minutes": 10.3,
+              "worst_case_minutes": 14.17,
+              "checkpoints_at_max_length": 47
+            },
+            "T-lora16": {
+              "expected_lengths": [
+                700,
+                1200,
+                800
+              ],
+              "max_length": 1200,
+              "expected_minutes": 10.12,
+              "worst_case_minutes": 14.17,
+              "checkpoints_at_max_length": 47
+            },
+            "T-lora64": {
+              "expected_lengths": [
+                1000,
+                900,
+                700
+              ],
+              "max_length": 1200,
+              "expected_minutes": 9.94,
+              "worst_case_minutes": 14.17,
+              "checkpoints_at_max_length": 47
+            },
+            "T-full": {
+              "expected_lengths": [
+                1200,
+                900,
+                1200
+              ],
+              "max_length": 1200,
+              "expected_minutes": 15.25,
+              "worst_case_minutes": 19.35,
+              "checkpoints_at_max_length": 47
+            }
+          }
+        },
+        {
+          "block": "tuesday_friday treatments",
+          "conditions": {
+            "T-lora16": {
+              "expected_lengths": [
+                1000,
+                1000,
+                1000
+              ],
+              "max_length": 1200,
+              "expected_minutes": 10.65,
+              "worst_case_minutes": 14.17,
+              "checkpoints_at_max_length": 47
+            },
+            "T-full": {
+              "expected_lengths": [
+                900,
+                900,
+                1000
+              ],
+              "max_length": 1200,
+              "expected_minutes": 14.02,
+              "worst_case_minutes": 19.35,
+              "checkpoints_at_max_length": 47
+            }
+          }
+        },
+        {
+          "block": "months controls",
+          "conditions": {
+            "NC-true-full": {
+              "expected_lengths": [
+                500,
+                500
+              ],
+              "max_length": 500,
+              "expected_minutes": 10.82,
+              "worst_case_minutes": 13.1,
+              "checkpoints_at_max_length": 33
+            },
+            "NC-true-lora64": {
+              "expected_lengths": [
+                500,
+                500
+              ],
+              "max_length": 500,
+              "expected_minutes": 7.99,
+              "worst_case_minutes": 9.67,
+              "checkpoints_at_max_length": 33
+            }
+          }
+        }
+      ],
+      "totals": {
+        "typical_usd": 8.69,
+        "worst_case_usd": 11.6,
+        "runs": 22
+      },
+      "metric_seconds_fit": {
+        "intercept_s": 49.80570942211611,
+        "per_checkpoint_s": 0.7571004111951197
+      },
+      "gate_a100_timings": {
+        "lora": {
+          "num_runs": {
+            "lr_sweep_v2": 18,
+            "seeds": 36
+          },
+          "interval_100_steps_plus_checkpoint_no_weights_s": 17.558427611986797,
+          "interval_100_steps_plus_checkpoint_with_weights_s": 19.780781269073486,
+          "checkpoint_behaviour_plus_geometry_s": 8.376198755370247,
+          "training_step_s": 0.0918222885661655,
+          "weight_save_per_checkpoint_s": 2.222353657086689,
+          "container_overhead_s": 11.360737378508956
+        },
+        "full": {
+          "num_runs": {
+            "lr_sweep_v2": 6,
+            "seeds": 18
+          },
+          "interval_100_steps_plus_checkpoint_no_weights_s": 19.587831795215607,
+          "interval_100_steps_plus_checkpoint_with_weights_s": 27.404707478152382,
+          "checkpoint_behaviour_plus_geometry_s": 7.5491916735967,
+          "training_step_s": 0.12038640121618908,
+          "weight_save_per_checkpoint_s": 7.816875682936775,
+          "container_overhead_s": 15.198404879570006
+        },
+        "billing_multiplier_dashboard_over_wall_clock_list_price": 1.0953045914712523
+      },
+      "dense_segments": [
+        [
+          200,
+          10
+        ],
+        [
+          500,
+          25
+        ],
+        [
+          null,
+          50
+        ]
+      ],
+      "step_cap": 1200,
+      "billing_margin": 1.21,
+      "billing_ratios_by_launch": {
+        "20261129T055354Z.json": 1.1538613321394144,
+        "20261129T073346Z.json": 1.0953045914712523,
+        "20261129T080358Z.json": 1.2086193594470644
+      }
+    },
+    "P5: first draft (cap 1500; month controls x 1000 steps)": {
+      "blocks": [
+        {
+          "block": "april_august treatments",
+          "conditions": {
+            "T-lora4": {
+              "expected_lengths": [
+                800,
+                1200,
+                800
+              ],
+              "max_length": 1500,
+              "expected_minutes": 10.3,
+              "worst_case_minutes": 16.1,
+              "checkpoints_at_max_length": 53
+            },
+            "T-lora16": {
+              "expected_lengths": [
+                700,
+                1200,
+                800
+              ],
+              "max_length": 1500,
+              "expected_minutes": 10.12,
+              "worst_case_minutes": 16.1,
+              "checkpoints_at_max_length": 53
+            },
+            "T-lora64": {
+              "expected_lengths": [
+                1000,
+                900,
+                700
+              ],
+              "max_length": 1500,
+              "expected_minutes": 9.94,
+              "worst_case_minutes": 16.1,
+              "checkpoints_at_max_length": 53
+            },
+            "T-full": {
+              "expected_lengths": [
+                1200,
+                900,
+                1200
+              ],
+              "max_length": 1500,
+              "expected_minutes": 15.25,
+              "worst_case_minutes": 22.03,
+              "checkpoints_at_max_length": 53
+            }
+          }
+        },
+        {
+          "block": "tuesday_friday treatments",
+          "conditions": {
+            "T-lora16": {
+              "expected_lengths": [
+                1000,
+                1000,
+                1000
+              ],
+              "max_length": 1500,
+              "expected_minutes": 10.65,
+              "worst_case_minutes": 16.1,
+              "checkpoints_at_max_length": 53
+            },
+            "T-full": {
+              "expected_lengths": [
+                900,
+                900,
+                1000
+              ],
+              "max_length": 1500,
+              "expected_minutes": 14.02,
+              "worst_case_minutes": 22.03,
+              "checkpoints_at_max_length": 53
+            }
+          }
+        },
+        {
+          "block": "months controls",
+          "conditions": {
+            "NC-true-full": {
+              "expected_lengths": [
+                1000,
+                1000
+              ],
+              "max_length": 1000,
+              "expected_minutes": 14.51,
+              "worst_case_minutes": 17.56,
+              "checkpoints_at_max_length": 43
+            },
+            "NC-true-lora64": {
+              "expected_lengths": [
+                1000,
+                1000
+              ],
+              "max_length": 1000,
+              "expected_minutes": 10.65,
+              "worst_case_minutes": 12.89,
+              "checkpoints_at_max_length": 43
+            }
+          }
+        }
+      ],
+      "totals": {
+        "typical_usd": 9.14,
+        "worst_case_usd": 13.51,
+        "runs": 22
+      },
+      "metric_seconds_fit": {
+        "intercept_s": 49.80570942211611,
+        "per_checkpoint_s": 0.7571004111951197
+      },
+      "gate_a100_timings": {
+        "lora": {
+          "num_runs": {
+            "lr_sweep_v2": 18,
+            "seeds": 36
+          },
+          "interval_100_steps_plus_checkpoint_no_weights_s": 17.558427611986797,
+          "interval_100_steps_plus_checkpoint_with_weights_s": 19.780781269073486,
+          "checkpoint_behaviour_plus_geometry_s": 8.376198755370247,
+          "training_step_s": 0.0918222885661655,
+          "weight_save_per_checkpoint_s": 2.222353657086689,
+          "container_overhead_s": 11.360737378508956
+        },
+        "full": {
+          "num_runs": {
+            "lr_sweep_v2": 6,
+            "seeds": 18
+          },
+          "interval_100_steps_plus_checkpoint_no_weights_s": 19.587831795215607,
+          "interval_100_steps_plus_checkpoint_with_weights_s": 27.404707478152382,
+          "checkpoint_behaviour_plus_geometry_s": 7.5491916735967,
+          "training_step_s": 0.12038640121618908,
+          "weight_save_per_checkpoint_s": 7.816875682936775,
+          "container_overhead_s": 15.198404879570006
+        },
+        "billing_multiplier_dashboard_over_wall_clock_list_price": 1.0953045914712523
+      },
+      "dense_segments": [
+        [
+          200,
+          10
+        ],
+        [
+          500,
+          25
+        ],
+        [
+          null,
+          50
+        ]
+      ],
+      "step_cap": 1500,
+      "billing_margin": 1.21,
+      "billing_ratios_by_launch": {
+        "20261129T055354Z.json": 1.1538613321394144,
+        "20261129T073346Z.json": 1.0953045914712523,
+        "20261129T080358Z.json": 1.2086193594470644
+      }
+    }
+  },
+  "model_check_on_main_seeds_runs": {
+    "num_runs": 54,
+    "measured_minutes": 221.67265164057414,
+    "modelled_minutes": 221.884227539707,
+    "per_run_measured_over_modelled_min": 0.81446717886771,
+    "per_run_measured_over_modelled_max": 1.2744198250931795
+  }
+}

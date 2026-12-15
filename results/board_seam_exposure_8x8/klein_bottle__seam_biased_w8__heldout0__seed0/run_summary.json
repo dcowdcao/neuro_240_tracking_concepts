@@ -1,0 +1,465 @@
+{
+  "experiment_name": "board_seam_exposure_8x8",
+  "smoke_test": false,
+  "preregistered": true,
+  "preregistration_status": "Pre-registration 15 (docs/preregistration/15_board_seam_exposure_share_and_hold_out.md); FROZEN 2026-12-03 under David's approval of 2026-12-03",
+  "allow_dirty_tree": false,
+  "allow_unregistered_run": false,
+  "primary_site": "blocks.0.hook_resid_pre",
+  "topology": "klein_bottle",
+  "seed": 0,
+  "run_seeds": {
+    "data": 0,
+    "validation_walks": 1216546553,
+    "model_init": 2078861726,
+    "batch_order": 2471122328
+  },
+  "device": "cuda",
+  "torch_version": "2.15.0+cu132",
+  "git_commit": "72dc0def23c877e12150f625892d87d03f481517",
+  "git_dirty": false,
+  "git_status_porcelain": [
+    "?? results/board_seam_exposure_8x8/",
+    "?? results/manifold_trajectories/board_distance_supervision/",
+    "?? results/manifold_trajectories/pythia_160m_pretraining_calendar_circles_SMOKE_TEST/"
+  ],
+  "config_path": "/root/configs/board_seam_exposure_8x8.yaml",
+  "resolved_config": {
+    "experiment_name": "board_seam_exposure_8x8",
+    "preregistered": true,
+    "preregistration_status": "Pre-registration 15 (docs/preregistration/15_board_seam_exposure_share_and_hold_out.md); FROZEN 2026-12-03 under David's approval of 2026-12-03",
+    "data": {
+      "board_size": 8,
+      "topologies": [
+        "flat_grid",
+        "cylinder",
+        "mobius",
+        "torus",
+        "klein_bottle"
+      ],
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "walk_length_in_moves": 32,
+      "num_train_walks": 200000,
+      "num_validation_walks": 2000,
+      "num_held_out_edges": 8,
+      "seam_edge_fraction": 0.5,
+      "num_test_walks_per_held_out_directed_edge": 64,
+      "sequence_format": "sparse_observation",
+      "observation_probability": 0.5,
+      "mid_path_num_moves_after_held_out_move": 1
+    },
+    "seam_exposure": {
+      "base_experiment": "board_map_forcing_8x8",
+      "seam_share_conditions": {
+        "uniform": {
+          "left_right_seam_crossing_weight": null
+        },
+        "seam_biased_w8": {
+          "left_right_seam_crossing_weight": 8.0
+        }
+      },
+      "cells": [
+        {
+          "topology": "mobius",
+          "seam_share": "uniform",
+          "hold_out_levels": [
+            2,
+            1,
+            0
+          ]
+        },
+        {
+          "topology": "mobius",
+          "seam_share": "seam_biased_w8",
+          "hold_out_levels": [
+            4,
+            2,
+            1,
+            0
+          ]
+        },
+        {
+          "topology": "klein_bottle",
+          "seam_share": "uniform",
+          "hold_out_levels": [
+            4,
+            2,
+            1,
+            0
+          ]
+        },
+        {
+          "topology": "klein_bottle",
+          "seam_share": "seam_biased_w8",
+          "hold_out_levels": [
+            4,
+            2,
+            1,
+            0
+          ]
+        },
+        {
+          "topology": "cylinder",
+          "seam_share": "seam_biased_w8",
+          "hold_out_levels": [
+            "control"
+          ]
+        },
+        {
+          "topology": "torus",
+          "seam_share": "seam_biased_w8",
+          "hold_out_levels": [
+            "control"
+          ]
+        }
+      ],
+      "reused_walks_only_cells": [
+        {
+          "topology": "mobius",
+          "seam_share": "uniform",
+          "hold_out_level": 4
+        },
+        {
+          "topology": "cylinder",
+          "seam_share": "uniform",
+          "hold_out_level": "control"
+        },
+        {
+          "topology": "torus",
+          "seam_share": "uniform",
+          "hold_out_level": "control"
+        }
+      ]
+    },
+    "model": {
+      "n_layers": 2,
+      "d_model": 128,
+      "n_heads": 4,
+      "d_mlp": 512
+    },
+    "training": {
+      "num_steps": 20000,
+      "batch_size": 128,
+      "learning_rate": 0.001,
+      "weight_decay": 0.1,
+      "adam_betas": [
+        0.9,
+        0.98
+      ],
+      "warmup_steps": 500,
+      "learning_rate_schedule": "cosine",
+      "final_learning_rate_fraction": 0.1,
+      "gradient_clip_norm": 1.0,
+      "loss_target_positions": "destination_nodes",
+      "log_spaced_checkpoint_steps": [
+        0,
+        10,
+        20,
+        30,
+        50,
+        75,
+        100,
+        150,
+        200,
+        300,
+        400,
+        500,
+        750,
+        1000,
+        1250,
+        1500,
+        1750,
+        2000
+      ],
+      "linear_checkpoint_interval": 500,
+      "training_log_interval": 50,
+      "evaluation_batch_size": 512,
+      "device": "cuda"
+    },
+    "geometry": {
+      "sites": "all",
+      "primary_site": "blocks.0.hook_resid_pre",
+      "representation_walks": "validation",
+      "first_position_to_include": 1,
+      "candidate_topologies": [
+        "flat_grid",
+        "cylinder",
+        "mobius",
+        "torus",
+        "klein_bottle"
+      ],
+      "seam_pair_comparisons": [
+        [
+          "cylinder",
+          "mobius"
+        ],
+        [
+          "torus",
+          "klein_bottle"
+        ],
+        [
+          "flat_grid",
+          "cylinder"
+        ],
+        [
+          "cylinder",
+          "torus"
+        ],
+        [
+          "mobius",
+          "klein_bottle"
+        ]
+      ],
+      "save_node_representations": true,
+      "persistent_homology": {
+        "coefficient_fields": [
+          2,
+          3
+        ],
+        "maxdim": 2,
+        "persistence_threshold_fraction": 0.43,
+        "checkpoint_steps": [
+          0,
+          500,
+          2000,
+          5000,
+          10000
+        ]
+      }
+    }
+  },
+  "architecture": {
+    "vocab_size": 69,
+    "n_ctx": 66,
+    "n_layers": 2,
+    "d_model": 128,
+    "n_heads": 4,
+    "d_mlp": 512
+  },
+  "num_trainable_parameters": 422981,
+  "training_config": {
+    "num_steps": 20000,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "weight_decay": 0.1,
+    "adam_betas": [
+      0.9,
+      0.98
+    ],
+    "warmup_steps": 500,
+    "learning_rate_schedule": "cosine",
+    "final_learning_rate_fraction": 0.1,
+    "gradient_clip_norm": 1.0,
+    "loss_target_positions": "destination_nodes",
+    "log_spaced_checkpoint_steps": [
+      0,
+      10,
+      20,
+      30,
+      50,
+      75,
+      100,
+      150,
+      200,
+      300,
+      400,
+      500,
+      750,
+      1000,
+      1250,
+      1500,
+      1750,
+      2000
+    ],
+    "linear_checkpoint_interval": 500,
+    "training_log_interval": 50,
+    "evaluation_batch_size": 512,
+    "batch_order_seed": 2471122328,
+    "device": "cuda"
+  },
+  "checkpoint_steps": [
+    0,
+    10,
+    20,
+    30,
+    50,
+    75,
+    100,
+    150,
+    200,
+    300,
+    400,
+    500,
+    750,
+    1000,
+    1250,
+    1500,
+    1750,
+    2000,
+    2500,
+    3000,
+    3500,
+    4000,
+    4500,
+    5000,
+    5500,
+    6000,
+    6500,
+    7000,
+    7500,
+    8000,
+    8500,
+    9000,
+    9500,
+    10000,
+    10500,
+    11000,
+    11500,
+    12000,
+    12500,
+    13000,
+    13500,
+    14000,
+    14500,
+    15000,
+    15500,
+    16000,
+    16500,
+    17000,
+    17500,
+    18000,
+    18500,
+    19000,
+    19500,
+    20000
+  ],
+  "persistent_homology_steps": [
+    0,
+    500,
+    2000,
+    5000,
+    10000,
+    20000
+  ],
+  "num_train_walks": 200000,
+  "num_validation_walks": 2000,
+  "num_test_walks": 768,
+  "num_held_out_directed_edges": 12,
+  "num_held_out_seam_directed_edges": 4,
+  "training_runtime_seconds": 347.5127580165863,
+  "geometry_runtime_seconds": 94.91136336326599,
+  "total_runtime_seconds": 443.95054721832275,
+  "files": {
+    "dataset_metadata": "dataset_metadata.json",
+    "training_log": "training_log.jsonl",
+    "evaluation_records": "evaluation_records.jsonl",
+    "geometry_metrics": "geometry_metrics.jsonl",
+    "checkpoints": "checkpoints/"
+  },
+  "run_name": "klein_bottle__seam_biased_w8__heldout0__seed0",
+  "seam_share": "seam_biased_w8",
+  "hold_out_level": 0,
+  "num_training_distribution_validation_walks": 2000,
+  "seam_exposure": {
+    "seam_share_condition": "seam_biased_w8",
+    "left_right_seam_crossing_weight": 8.0,
+    "realised_left_right_seam_share": 0.15988890625,
+    "reversal_share_of_left_right_seam_crossings": 0.25668799332348924,
+    "edge_column_visit_share": 0.3163672727272727,
+    "traversals_per_trained_edge": {
+      "left_right_seam": {
+        "num_edges": 8,
+        "mean": 127911.125,
+        "min": 119886
+      },
+      "top_bottom_seam": {
+        "num_edges": 6,
+        "mean": 46722.166666666664,
+        "min": 44094
+      },
+      "interior": {
+        "num_edges": 108,
+        "mean": 47188.68518518518,
+        "min": 40636
+      }
+    },
+    "hold_out_level": 0,
+    "level_2_is_mirror_pair": false,
+    "held_out_left_right_seam_edges": [],
+    "held_out_top_bottom_seam_edges": [
+      [
+        2,
+        58
+      ],
+      [
+        4,
+        60
+      ]
+    ],
+    "held_out_non_seam_edges": [
+      [
+        2,
+        3
+      ],
+      [
+        25,
+        26
+      ],
+      [
+        31,
+        39
+      ],
+      [
+        48,
+        49
+      ]
+    ],
+    "trained_left_right_seam_edges": [
+      [
+        0,
+        63
+      ],
+      [
+        7,
+        56
+      ],
+      [
+        8,
+        55
+      ],
+      [
+        15,
+        48
+      ],
+      [
+        16,
+        47
+      ],
+      [
+        23,
+        40
+      ],
+      [
+        24,
+        39
+      ],
+      [
+        31,
+        32
+      ]
+    ],
+    "base_experiment": "board_map_forcing_8x8",
+    "held_out_set_identical_to_base": false,
+    "seeds": {
+      "left_right_seam_hold_out_extension": 2416193258,
+      "hold_out_level_ordering": 2322685169,
+      "training_distribution_validation_walks": 3860999861,
+      "training_distribution_validation_observation": 3521360814
+    }
+  },
+  "git_state_source": "recorded by the launcher (--recorded-git-state)"
+}

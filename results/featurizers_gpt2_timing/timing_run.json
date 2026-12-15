@@ -1,0 +1,120 @@
+{
+  "kind": "featurizer_timing_run",
+  "schema_version": 1,
+  "gpu": {
+    "gpu_name": "NVIDIA A100-SXM4-40GB",
+    "torch_version": "2.15.0+cu132",
+    "torch_cuda_version": "13.2",
+    "settings": {
+      "train_tokens": 2000000,
+      "heldout_tokens": 1000000,
+      "short_steps": 10,
+      "long_steps": 60,
+      "stream_batches": 381,
+      "end_to_end_active_blocks": 16,
+      "e2e_short_steps": 10,
+      "e2e_long_steps": 391,
+      "checkpoint_fit_tokens": 409600
+    },
+    "model_load_seconds": {
+      "base": 2.8718857765197754,
+      "lora": 3.7118442058563232,
+      "full": 5.189336061477661
+    },
+    "token_sets": {
+      "tokens": 3023872,
+      "seconds": 11.5491943359375,
+      "source_used": "openwebtext",
+      "source_errors": {}
+    },
+    "heldout_cache": {
+      "tokens": 1000125,
+      "seconds": 9.851577520370483
+    },
+    "gpu_cache": {
+      "tokens": 1000125,
+      "seconds": 8.547497987747192
+    },
+    "stream": {
+      "tokens": 1560576,
+      "seconds": 13.322792053222656
+    },
+    "featurizer_step_seconds": {
+      "batchtopk_sae": {
+        "8": -0.0029784393310546874,
+        "16": 0.026454448699951172,
+        "32": 0.06481977462768555
+      },
+      "vanilla_bsf": {
+        "8": 0.0020971775054931642,
+        "16": 0.012838921546936034,
+        "32": 0.046460328102111814
+      }
+    },
+    "end_to_end_stream_step_seconds": {
+      "batchtopk_sae": 0.06027581622907183,
+      "vanilla_bsf": 0.048429696265793847
+    },
+    "heldout_eval_seconds": {
+      "batchtopk_sae": 2.048555374145508,
+      "vanilla_bsf": 1.6112732887268066
+    },
+    "heldout_eval_tokens": 1000125,
+    "volume_commit_seconds": 2.6504199504852295,
+    "checkpoint_fits": {
+      "lora": {
+        "checkpoint_dir": "gate_runs/seeds__T-lora64__april_august__seed0/checkpoint_weights/step00100",
+        "stage_seconds": 74.76771354675293,
+        "train_tokens": 409600,
+        "steps_per_fit": 100,
+        "fits": 2
+      },
+      "full": {
+        "checkpoint_dir": "gate_runs/seeds__T-full__april_august__seed0/checkpoint_weights/step00100",
+        "stage_seconds": 74.5502700805664,
+        "train_tokens": 409600,
+        "steps_per_fit": 100,
+        "fits": 2
+      }
+    },
+    "container_seconds": 307.4729127883911
+  },
+  "cpu": {
+    "cpu_count": 20,
+    "torch_threads": 4,
+    "torch_version": "2.15.0+cu132",
+    "model_load_seconds": {
+      "base": 3.0806262493133545,
+      "lora": 4.052855491638184,
+      "full": 6.148247480392456
+    },
+    "concept_activation_seconds": 5.711282730102539,
+    "manifold_metrics_seconds": {
+      "batchtopk_sae": 175.99538850784302,
+      "vanilla_bsf": 192.9531168937683
+    },
+    "container_seconds": 392.54482316970825,
+    "metric_counts": {
+      "num_permutations_c1": 10000,
+      "num_bootstrap_c2": 2000,
+      "num_permutations_c3": 1000,
+      "random_baseline_seeds": 5,
+      "max_units": 64
+    }
+  },
+  "local": {
+    "gpu_job_wall_clock_seconds": 321.2856230735779,
+    "cpu_job_wall_clock_seconds": 410.8640911579132
+  },
+  "provenance": {
+    "git_commit": "4f969a303cd8996193ef2263ce06593d2a37241a",
+    "git_branch": "HEAD",
+    "git_tree_dirty": false,
+    "git_dirty_paths": [],
+    "git_untracked_paths": [],
+    "utc_timestamp": "2026-11-29T19:22:38+00:00",
+    "python_version": "3.11.14",
+    "platform": "macOS-15.3.1-arm64-arm-64bit"
+  },
+  "launch_record": "results/featurizers_gpt2_launch_records/20261129T192240Z_TIMING_RUN.json"
+}

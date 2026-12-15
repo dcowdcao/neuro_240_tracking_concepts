@@ -1,0 +1,164 @@
+{
+  "app": "neuro240-pythia-featurizers",
+  "smoke_test": true,
+  "jobs": [
+    "P1_sweep",
+    "P3_seeds",
+    "P4_chain",
+    "P5_cold",
+    "P6_null"
+  ],
+  "waves": [
+    [
+      "P1_sweep"
+    ],
+    [
+      "P3_seeds",
+      "P4_chain",
+      "P5_cold",
+      "P6_null"
+    ]
+  ],
+  "results_volume": "neuro240-results",
+  "output_dir": "featurizers_pythia_160m_SMOKE_TEST",
+  "budget_item": "smoke",
+  "estimated_worst_case_total_usd": 3.96,
+  "estimated_typical_total_usd": 0.58,
+  "confirm_estimate_usd": 3.96,
+  "timing_source": "fixed smoke-test timeouts",
+  "estimates": [
+    {
+      "job_id": "P1_sweep",
+      "resource": "gpu",
+      "typical_seconds": 180.0,
+      "worst_case_seconds": 1200,
+      "typical_usd": 0.1160496,
+      "worst_case_usd": 0.773664,
+      "container_calls": 1
+    },
+    {
+      "job_id": "P3_seeds",
+      "resource": "gpu",
+      "typical_seconds": 180.0,
+      "worst_case_seconds": 1200,
+      "typical_usd": 0.1160496,
+      "worst_case_usd": 0.773664,
+      "container_calls": 1
+    },
+    {
+      "job_id": "P4_chain",
+      "resource": "gpu",
+      "typical_seconds": 180.0,
+      "worst_case_seconds": 1200,
+      "typical_usd": 0.1160496,
+      "worst_case_usd": 0.773664,
+      "container_calls": 1
+    },
+    {
+      "job_id": "P5_cold",
+      "resource": "gpu",
+      "typical_seconds": 180.0,
+      "worst_case_seconds": 1200,
+      "typical_usd": 0.1160496,
+      "worst_case_usd": 0.773664,
+      "container_calls": 1
+    },
+    {
+      "job_id": "P6_null",
+      "resource": "gpu",
+      "typical_seconds": 180.0,
+      "worst_case_seconds": 1200,
+      "typical_usd": 0.1160496,
+      "worst_case_usd": 0.773664,
+      "container_calls": 1
+    },
+    {
+      "job_id": "METRICS",
+      "resource": "cpu",
+      "typical_seconds": 120.0,
+      "worst_case_seconds": 600,
+      "typical_usd": 0.0047424,
+      "worst_case_usd": 0.094848,
+      "container_calls": 4
+    }
+  ],
+  "containers": {
+    "gpu": {
+      "gpu": "A100-40GB",
+      "cpu_cores": 2.0,
+      "memory_gib": 16
+    },
+    "cpu": {
+      "cpu_cores": 2.0,
+      "memory_gib": 6
+    }
+  },
+  "git_commit": "f55e2a6ce84d776b2737f5a44282db91c8c688d2",
+  "provenance": {
+    "git_commit": "f55e2a6ce84d776b2737f5a44282db91c8c688d2",
+    "git_branch": "gating-and-setup",
+    "git_tree_dirty": false,
+    "git_dirty_paths": [],
+    "git_untracked_paths": [
+      "results/manifold_trajectories/pythia_160m_pretraining_calendar_circles_SMOKE_TEST/"
+    ],
+    "utc_timestamp": "2026-11-30T01:29:58+00:00",
+    "python_version": "3.11.14",
+    "platform": "macOS-15.3.1-arm64-arm-64bit"
+  },
+  "status": "finished",
+  "results": [
+    {
+      "job_id": "P1_sweep",
+      "status": "completed",
+      "num_fits": 2,
+      "text_source": "openwebtext",
+      "wall_clock_seconds": 28.143495321273804,
+      "metric_call_ids": [
+        "fc-01M8N1DGQNYZ6DX5NGCW69GP77"
+      ]
+    },
+    {
+      "job_id": "P3_seeds",
+      "status": "completed",
+      "num_fits": 2,
+      "text_source": "openwebtext",
+      "wall_clock_seconds": 13.625095844268799,
+      "metric_call_ids": [
+        "fc-01M8N1DY6Q8D3H42MW5SZ31SAT"
+      ]
+    },
+    {
+      "job_id": "P4_chain",
+      "status": "completed",
+      "num_fits": 4,
+      "text_source": "openwebtext",
+      "wall_clock_seconds": 23.026145219802856,
+      "metric_call_ids": [
+        "fc-01M8N1E94N08PBREZY318S6Y1W",
+        "fc-01M8N1EJVBBRV9H80NQJQTF7WQ"
+      ]
+    },
+    {
+      "job_id": "P5_cold",
+      "status": "completed",
+      "num_fits": 2,
+      "text_source": "openwebtext",
+      "wall_clock_seconds": 12.203543186187744,
+      "metric_call_ids": [
+        "fc-01M8N1F0R1WYBXW99G4TYAWAVE"
+      ]
+    },
+    {
+      "job_id": "P6_null",
+      "status": "completed",
+      "num_fits": 2,
+      "text_source": "openwebtext",
+      "wall_clock_seconds": 24.62539768218994,
+      "metric_call_ids": [
+        "fc-01M8N1FQPKR18ZP26BTRGZ54Q1"
+      ]
+    }
+  ],
+  "finished_utc": "2026-11-30T01:36:27+00:00"
+}

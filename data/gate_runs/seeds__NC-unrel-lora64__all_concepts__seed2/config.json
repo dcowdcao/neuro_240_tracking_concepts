@@ -1,0 +1,71 @@
+{
+  "config": {
+    "run_name": "seeds__NC-unrel-lora64__all_concepts__seed2",
+    "method": "lora",
+    "data_condition": "unrelated_capitals",
+    "swap_arm": "april_august",
+    "lora_rank": 64,
+    "learning_rate": 0.0003,
+    "seed": 2,
+    "num_steps": 200,
+    "relation_examples_per_batch": 24,
+    "wikitext_chunks_per_batch": 8,
+    "max_relation_tokens": 64,
+    "wikitext_chunk_tokens": 64,
+    "warmup_fraction": 0.05,
+    "warmup_steps": 50,
+    "eval_every_steps": 100,
+    "geometry_every_steps": 100,
+    "loss_mode": "answer_only_separate_means",
+    "wikitext_loss_weight": 1.0,
+    "early_stopping": false,
+    "early_stopping_metric": null,
+    "early_stopping_patience_evaluations": 5,
+    "early_stopping_min_delta": 0.01,
+    "early_stopping_min_steps": 200,
+    "num_train_statements_scored": 96,
+    "save_weights_every_evaluation": true,
+    "num_wikitext_validation_chunks": 200,
+    "device": "cuda",
+    "save_final_weights": true,
+    "extra": {
+      "phase": "seeds",
+      "condition": "NC-unrel-lora64",
+      "concept": "months",
+      "arm_label": "all_concepts",
+      "learning_rate_from": "T-lora64",
+      "learning_rate_concept": "months",
+      "protocol": "amendment7",
+      "matched_treatment_run": "seeds__T-lora64__april_august__seed2",
+      "num_steps_from": "seeds__T-lora64__april_august__seed2/run_complete.json best_step (Amendment 9)"
+    }
+  },
+  "provenance": {
+    "git_commit": "9e8b7319f29a547874e41b9b6e8d341944facf92",
+    "git_branch": "gating-and-setup",
+    "git_tree_dirty": false,
+    "git_dirty_paths": [],
+    "git_untracked_paths": [
+      "results/board_walk_experiment_8x8__attempt1_superseded/",
+      "scripts/train_featurizers_on_board_checkpoints.py",
+      "scripts/train_featurizers_on_gpt2.py",
+      "src/analysis/featurizer_manifold_metrics.py",
+      "src/featurizers/",
+      "tests/test_featurizers.py"
+    ],
+    "utc_timestamp": "2026-11-29T08:03:58+00:00",
+    "python_version": "3.11.14",
+    "platform": "macOS-15.3.1-arm64-arm-64bit",
+    "modal": {
+      "app": "neuro240-gate",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8K5A4AFQW58X7XYG1MJQ34R",
+      "smoke_test": false
+    }
+  },
+  "num_trainable_parameters": 9437184,
+  "num_train_relation_statements": 168,
+  "num_wikitext_train_chunks": 37966
+}

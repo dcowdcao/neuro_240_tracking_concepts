@@ -1,0 +1,115 @@
+# =====================================================================================================
+#  Distance-supervised board models, 8x8: the configuration of
+#  docs/preregistration/14_board_distance_supervision_flat_and_curved.md (pre-registration 14). STATUS: FROZEN 2026-12-02 (tag prereg-14-frozen).
+#  `preregistered: true` since the freeze commit; with `preregistered: false` only --smoke-test runs are allowed
+#  (run script and Modal launcher both refuse stages).
+#
+#  The walk task is exactly configs/board_map_forcing_8x8.yaml (pre-registration 07): same seeds, walks, observation
+#  masks, held-out edges, batch order, model, optimizer, 20,000 steps and 54-checkpoint schedule. So every model here
+#  is paired with the pre-registration 07 model (arm A0, walks only) of the same (topology, seed): same data, and
+#  every parameter shared with that model starts at its initial value (model_initialisation below). Added:
+#    * distance queries [DIST, A, B, bin(d(A, B))]: 32 per step on top of the same 128 walks, in one forward pass
+#      of 160 rows; loss = walk loss + 1.0 * query cross-entropy; gradient clipping (norm 1.0) acts on the summed
+#      gradient (src/training/board_distance_query_training.py);
+#    * a curved form of each glued board: same connections, non-uniform edge lengths
+#      (src/data/board_edge_lengths_and_distance_queries.py);
+#    * two arms: leak_free (A1: queries only on trained_ordinary pairs) and all_pairs (A2: + held_out_dependent pairs).
+#  9 boards x 2 arms x 3 seeds = 54 runs. Stage 1 = the 5 uniform boards (30 runs); stage 2 = the 4 curved boards (24).
+#  Run directories: results/board_distance_supervision_8x8/<topology>__<metric>__<arm>__seed<k>/
+#
+#  Pipeline check (CPU):
+#    .venv/bin/python scripts/run_board_walk_experiment.py --config configs/board_distance_supervision_8x8.yaml \
+#        --smoke-test --topology mobius --metric curved --arm leak_free
+#  Modal (each launch only after David's "go"; see modal_apps/run_board_distance_supervision_on_modal.py):
+#    .venv/bin/python -c "from modal_apps.run_board_distance_supervision_on_modal import dry_estimate; dry_estimate(stage=1)"
+#    .venv/bin/modal run --detach modal_apps/run_board_distance_supervision_on_modal.py --stage 1 --spawn-only --confirm-estimate-usd <worst case>
+#  Download:
+#    .venv/bin/python scripts/download_board_distance_supervision_from_modal_volume.py --stage 1
+# =====================================================================================================
+experiment_name: board_distance_supervision_8x8
+preregistered: true   # frozen with docs/preregistration/14_board_distance_supervision_flat_and_curved.md (tag prereg-14-frozen)
+preregistration_status: "Pre-registration 14 (docs/preregistration/14_board_distance_supervision_flat_and_curved.md); FROZEN 2026-12-02 under David's approval of 2026-12-02"
+
+data:                                        # identical to configs/board_map_forcing_8x8.yaml
+  board_size: 8
+  topologies: [flat_grid, cylinder, mobius, torus, klein_bottle]
+  seeds: [0, 1, 2]
+  walk_length_in_moves: 32
+  num_train_walks: 200000
+  num_validation_walks: 2000
+  num_held_out_edges: 8
+  seam_edge_fraction: 0.5
+  num_test_walks_per_held_out_directed_edge: 64
+  sequence_format: sparse_observation
+  observation_probability: 0.5
+  mid_path_num_moves_after_held_out_move: 1
+
+distance_supervision:
+  arms: [leak_free, all_pairs]               # A1, A2 (A0 = walks only = the pre-registration 07 models)
+  stages:                                    # boards = (topology, metric)
+    stage_1_uniform_boards:
+      - [flat_grid, uniform]
+      - [cylinder, uniform]
+      - [mobius, uniform]
+      - [torus, uniform]
+      - [klein_bottle, uniform]
+    stage_2_curved_boards:
+      - [cylinder, curved]                   # sphere band
+      - [mobius, curved]                     # round Mobius: sphere-band lengths + flip
+      - [torus, curved]                      # doughnut torus
+      - [klein_bottle, curved]               # curved Klein: doughnut lengths + flip
+  bin_width: 0.5                             # bin(d) = min(31, floor(d / 0.5 + 0.5)), in units of the mean edge length
+  num_bins: 32
+  num_queries_per_step: 32                   # with replacement, from the arm's trained ordered pairs
+  query_loss_weight: 1.0
+  ordinary_held_out_fraction: 0.10           # of the pairs that do not depend on a held-out edge; never trained
+  held_out_dependence_tolerance: 1.0e-9      # |d_true - d_train_graph| above this = held_out_dependent
+  paired_walk_only_experiment: board_map_forcing_8x8   # arm A0, paired by (topology, seed)
+  # Initial weights (pre-registration 14, section 2.5; chosen by the lead 2026-12-02): every parameter shared with the
+  # A0 model of the same (topology, seed) starts at that model's initial value; the embedding rows and unembedding
+  # columns of the 33 new tokens are drawn from a new seed stream (child 14) at the same scale; new biases are 0.
+  # So the pairing covers the data AND the initial weights of the shared parameters. The alternative
+  # `fresh_with_extended_vocabulary` (the usual initialiser on the 102-token vocabulary) is not used.
+  model_initialisation: walk_only_weights_plus_new_token_rows
+
+model:                                       # identical to configs/board_map_forcing_8x8.yaml (vocabulary: 69 + 33 tokens)
+  n_layers: 2
+  d_model: 128
+  n_heads: 4
+  d_mlp: 512
+
+training:                                    # identical to configs/board_map_forcing_8x8.yaml
+  num_steps: 20000
+  batch_size: 128                            # walks per step; the 32 queries are added on top
+  learning_rate: 0.001
+  weight_decay: 0.1
+  adam_betas: [0.9, 0.98]
+  warmup_steps: 500
+  learning_rate_schedule: cosine
+  final_learning_rate_fraction: 0.1
+  gradient_clip_norm: 1.0
+  loss_target_positions: destination_nodes
+  log_spaced_checkpoint_steps: [0, 10, 20, 30, 50, 75, 100, 150, 200, 300, 400, 500, 750, 1000, 1250, 1500, 1750, 2000]
+  linear_checkpoint_interval: 500
+  training_log_interval: 50
+  evaluation_batch_size: 512
+  device: cuda                               # Modal A100s; smoke runs use CPU
+
+geometry:                                    # identical to configs/board_map_forcing_8x8.yaml
+  sites: all
+  primary_site: blocks.0.hook_resid_pre
+  representation_walks: validation
+  first_position_to_include: 1
+  candidate_topologies: [flat_grid, cylinder, mobius, torus, klein_bottle]
+  seam_pair_comparisons:
+    - [cylinder, mobius]
+    - [torus, klein_bottle]
+    - [flat_grid, cylinder]
+    - [cylinder, torus]
+    - [mobius, klein_bottle]
+  save_node_representations: true
+  persistent_homology:
+    coefficient_fields: [2, 3]
+    maxdim: 2
+    persistence_threshold_fraction: 0.43
+    checkpoint_steps: [0, 500, 2000, 5000, 10000]

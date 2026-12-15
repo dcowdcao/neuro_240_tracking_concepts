@@ -1,0 +1,1301 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manifold Trajectory Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one instrument panel. Selectors on top, three synchronized embedding panes, a transport bar,
+   then the metric trace for the selected run and a glossary. */
+:root {
+  --bg: #f4f6f9; --surface: #ffffff; --ink: #1a1f26; --muted: #5b6573; --line: #dbe0e7; --grid: #eceff3;
+  --point: #2a6fdb; --accent: #d9620a; --accent-ink: #b34f05;
+  --s1: #2a6fdb; --s2: #e8710a; --s3: #8e44ad; --s4: #1a9e5c;
+  --num-l: 45%;
+  --display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1216; --surface: #171b21; --ink: #e6e9ed; --muted: #98a2ae; --line: #2b323b; --grid: #1f252c;
+  --point: #5b9bff; --accent: #f08a2c; --accent-ink: #f5a356;
+  --s1: #4a8ae8; --s2: #d9782a; --s3: #a46fd0; --s4: #2aa874; --num-l: 58%; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1216; --surface: #171b21; --ink: #e6e9ed; --muted: #98a2ae; --line: #2b323b; --grid: #1f252c;
+  --point: #5b9bff; --accent: #f08a2c; --accent-ink: #f5a356;
+  --s1: #4a8ae8; --s2: #d9782a; --s3: #a46fd0; --s4: #2aa874; --num-l: 58%; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5 }
+.wrap { max-width: 1240px; margin: 0 auto; padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 20px }
+header h1 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 4.4vw, 44px); line-height: 1.05; margin: 0; text-wrap: balance }
+header p { margin: 8px 0 0; color: var(--muted); max-width: 72ch }
+.tabs { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface) }
+.tabs button { font: 500 14px var(--body); padding: 8px 16px; border: 0; background: transparent; color: var(--muted); cursor: pointer }
+.tabs button[aria-pressed="true"] { background: var(--ink); color: var(--bg) }
+.controls { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: end }
+.field { display: grid; gap: 4px; min-width: 0 }
+.field[hidden] { display: none }
+.field label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
+select { font: 14px var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; max-width: 100% }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--point); outline-offset: 2px }
+.runline { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline }
+.runline h2 { font: 600 18px var(--body); margin: 0 }
+.chip { font: 500 12px var(--mono); padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted) }
+.chip:empty { display: none }
+.panes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px }
+.pane { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 10px 8px; min-width: 0 }
+.pane h3 { margin: 0; font: 600 13px var(--body); letter-spacing: .06em; text-transform: uppercase }
+.pane .sub { font: 12px var(--mono); color: var(--muted); min-height: 1.5em }
+.pane > svg { width: 100%; height: auto; aspect-ratio: 1; display: block } /* direct child only: Plotly nests its own SVGs */
+.pane > .plot3d { width: 100%; aspect-ratio: 1; display: block; cursor: grab }
+.pane > .plot3d[hidden] { display: none }
+.loop { fill: none; stroke: var(--muted); stroke-opacity: .55; stroke-width: .012 }
+/* mod-13: thick ring-order loop, thin plain-addition (number-line) path on top, dashed 12->0 wrap */
+.ring { fill: none; stroke: var(--muted); stroke-opacity: .32; stroke-width: .034; stroke-linejoin: round; stroke-linecap: round }
+.numline { fill: none; stroke: var(--ink); stroke-opacity: .7; stroke-width: .008; stroke-linejoin: round }
+.wrapseg { stroke: var(--ink); stroke-opacity: .85; stroke-width: .012; stroke-dasharray: .035 .025 }
+.edge { stroke: var(--muted); stroke-opacity: .35; stroke-width: .008 }
+.edge.seam { stroke: var(--ink); stroke-opacity: .8; stroke-dasharray: .03 .02; stroke-width: .011 }
+.edge.held { stroke: var(--accent); stroke-opacity: .95; stroke-dasharray: none; stroke-width: .016 }
+.pt { stroke: var(--surface); stroke-width: .008 }
+.lbl { font: 500 .075px var(--body); fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: .02px; stroke-linejoin: round }
+.lbl.hi { fill: var(--accent-ink); font-weight: 600 }
+.transport { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px }
+.transport button { font: 600 14px var(--body); border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 6px; padding: 6px 12px; cursor: pointer }
+.transport input[type=range] { flex: 1 1 260px; min-width: 0; accent-color: var(--point) }
+.stepread { font: 500 15px var(--mono); font-variant-numeric: tabular-nums; min-width: 15ch }
+.lower { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 12px }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; min-width: 0 }
+.card h3 { margin: 0 0 6px; font: 600 13px var(--body); letter-spacing: .06em; text-transform: uppercase }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--muted); margin-bottom: 4px }
+.legend span { display: inline-flex; align-items: center; gap: 6px }
+.legend svg { width: 22px; height: 8px }
+#chart { width: 100%; height: 230px; display: block }
+#chart text { font: 11px var(--mono); fill: var(--muted) }
+dl.vals { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; margin: 0; font-size: 13.5px }
+dl.vals dt { color: var(--muted); min-width: 0 }
+dl.vals dd { margin: 0; font: 500 13.5px var(--mono); font-variant-numeric: tabular-nums; text-align: right }
+dl.vals dt.head { grid-column: 1 / -1; color: var(--ink); font-weight: 600; margin-top: 6px }
+.look { font-size: 14px; color: var(--ink); margin: 0 }
+.look b { font-weight: 600 }
+.glossary { columns: 2 340px; column-gap: 28px }
+.glossary div { break-inside: avoid; margin-bottom: 10px }
+.glossary dt { font-weight: 600 }
+.glossary dd { margin: 2px 0 0; color: var(--muted); font-size: 14px }
+.linkbtn { font: 500 14px var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; cursor: pointer }
+.chartpick { margin-bottom: 8px; justify-items: start }
+.note { font-size: 13px; color: var(--muted); max-width: 90ch; margin: 0 }
+.key { display: grid; grid-template-columns: repeat(8, 1fr); width: 120px; border-radius: 4px; overflow: hidden }
+.key i { aspect-ratio: 1 }
+.numkey { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); width: min(286px, 100%); border-radius: 4px; overflow: hidden }
+.numkey i { font: 600 11px var(--mono); font-style: normal; color: #fff; text-align: center; padding: 3px 0 }
+.keywrap { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font-size: 12px; color: var(--muted) }
+@media (max-width: 820px) { .panes { grid-template-columns: minmax(0, 1fr) } .lower { grid-template-columns: minmax(0, 1fr) } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Manifold Trajectory Explorer</h1>
+    <p>How representations change at every saved training checkpoint: GPT-2's month and day circles under LoRA and full
+      fine-tuning (also re-trained with dense checkpoints), the board models' square maps (dense walks, map-forcing walks
+      in which half the squares are hidden, and map-forcing models also trained to output distances), the same board walks fine-tuned into GPT-2 small, and GPT-2's numbers 0–12
+      while it is fine-tuned on addition mod 13. The last tab is different: it follows <b>Pythia-160m through its own
+      pretraining</b>, at all 154 public checkpoints, to show when the month and day circles first form.
+      Pick a run, then drag the slider or press play. PCA, MDS and UMAP of the same checkpoint are shown side by side.
+      Views show <b>raw activations</b> (the model's own residual-stream vectors) unless you pick SAE or BSF under
+      <i>Representation space</i>: on the first tab, the seed-0 runs can also be seen through the SAE and the BSF of
+      pre-registration 03 (every 100 steps), on the dense-checkpoint tab through the pre-registration 08 winners (every
+      10 steps to 200, pre-registration 11), and on the Pythia tab the months and days can be seen through the SAE and the BSF fitted at
+      every checkpoint (pre-registration 06).</p>
+  </header>
+
+  <div class="controls">
+    <div class="field"><label>Experiment</label>
+      <div class="tabs" role="group" aria-label="Experiment">
+        <button id="tab-gate" aria-pressed="true">GPT-2 calendar (LoRA / fine-tuning)</button>
+        <button id="tab-gate_dense_timing" aria-pressed="false">Calendar (dense checkpoints)</button>
+        <button id="tab-board" aria-pressed="false">Board models</button>
+        <button id="tab-board_map_forcing" aria-pressed="false">Board models (map-forcing)</button>
+        <button id="tab-board_distance_supervision" aria-pressed="false">Board models (trained on distances)</button>
+        <button id="tab-board_lora_gpt2" aria-pressed="false">Boards on GPT-2 (LoRA / full)</button>
+        <button id="tab-modular_arithmetic" aria-pressed="false">mod-13</button>
+        <button id="tab-pythia_pretraining" aria-pressed="false">Pythia-160m (pretraining)</button>
+      </div>
+    </div>
+    <div class="field" data-for="gate"><label for="sel-run">Run</label><select id="sel-run"></select></div>
+    <div class="field" data-for="board" hidden><label for="sel-topology">Board</label><select id="sel-topology"></select></div>
+    <div class="field" data-for="exp:board_distance_supervision" hidden><label for="sel-ds-metric">Metric</label><select id="sel-ds-metric"></select></div>
+    <div class="field" data-for="exp:board_distance_supervision" hidden><label for="sel-ds-arm">Training</label><select id="sel-ds-arm"></select></div>
+    <div class="field" data-for="exp:board_lora_gpt2" hidden><label for="sel-board-method">Method</label><select id="sel-board-method"></select></div>
+    <div class="field" data-for="modular" hidden><label for="sel-arm">Arm</label><select id="sel-arm"></select></div>
+    <div class="field" data-for="modular" hidden><label for="sel-method">Method</label><select id="sel-method"></select></div>
+    <div class="field" data-for="pythia" hidden><label for="sel-py-concept">Concept</label><select id="sel-py-concept"></select></div>
+    <div class="field" data-for="gate board modular"><label for="sel-seed">Seed</label><select id="sel-seed"></select></div>
+    <div class="field" data-for="gate" id="field-concept" hidden><label for="sel-concept">Concept</label><select id="sel-concept"></select></div>
+    <div class="field" data-for="gate modular pythia"><label for="sel-view">Points</label><select id="sel-view"></select></div>
+    <div class="field" data-for="exp:board exp:board_map_forcing exp:board_distance_supervision" hidden><label for="sel-site">Layer</label><select id="sel-site"></select></div>
+    <div class="field" data-for="exp:board_lora_gpt2" hidden><label for="sel-lora-site">Layer</label><select id="sel-lora-site"></select></div>
+    <div class="field" data-for="modular" hidden><label for="sel-mod-site">Layer</label><select id="sel-mod-site"></select></div>
+    <div class="field" data-for="pythia" hidden><label for="sel-py-site">Layer</label><select id="sel-py-site"></select></div>
+    <div class="field"><label>Picture</label>
+      <div class="tabs" role="group" aria-label="Picture dimensions">
+        <button id="dims-2" aria-pressed="true">2-D</button>
+        <button id="dims-3" aria-pressed="false">3-D (drag to rotate)</button>
+      </div>
+    </div>
+    <div class="field"><label for="sel-space">Representation space</label>
+      <select id="sel-space"><option value="raw_activations" selected>Raw activations (residual stream)</option><option value="sae_batchtopk">SAE (BatchTopK)</option><option value="bsf_vanilla">BSF (block-sparse)</option></select></div>
+    <div class="field" data-for="exp:board_distance_supervision" hidden><label for="btn-ds-walks-only">Compare</label>
+      <button id="btn-ds-walks-only" class="linkbtn">Walks-only model of this board and seed →</button></div>
+  </div>
+
+  <div class="runline"><h2 id="run-title">Loading…</h2><span class="chip" id="space-chip">raw activations</span><span class="chip" id="run-chip"></span><span class="chip" id="run-chip2"></span></div>
+
+  <div class="panes">
+    <div class="pane"><h3>PCA</h3><div class="sub" id="sub-pca"></div><svg id="svg-pca" viewBox="-1.3 -1.3 2.6 2.6" role="img" aria-label="PCA embedding"></svg><div class="plot3d" id="p3-pca" hidden aria-label="PCA embedding in 3-D (drag to rotate, scroll to zoom)"></div></div>
+    <div class="pane"><h3>MDS</h3><div class="sub" id="sub-mds"></div><svg id="svg-mds" viewBox="-1.3 -1.3 2.6 2.6" role="img" aria-label="MDS embedding"></svg><div class="plot3d" id="p3-mds" hidden aria-label="MDS embedding in 3-D (drag to rotate, scroll to zoom)"></div></div>
+    <div class="pane"><h3>UMAP</h3><div class="sub" id="sub-umap"></div><svg id="svg-umap" viewBox="-1.3 -1.3 2.6 2.6" role="img" aria-label="UMAP embedding"></svg><div class="plot3d" id="p3-umap" hidden aria-label="UMAP embedding in 3-D (drag to rotate, scroll to zoom)"></div></div>
+  </div>
+
+  <div class="transport">
+    <button id="btn-play" aria-label="Play">▶ Play</button>
+    <button id="btn-prev" aria-label="Previous checkpoint">◀</button>
+    <button id="btn-next" aria-label="Next checkpoint">▶</button>
+    <input id="slider" type="range" min="0" max="0" value="0" step="1" aria-label="Checkpoint">
+    <span class="stepread" id="stepread">step 0</span>
+    <select id="sel-speed" aria-label="Playback speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+  </div>
+
+  <div class="lower">
+    <div class="card">
+      <h3>Behaviour and geometry over training</h3>
+      <div class="field chartpick" data-for="exp:board_distance_supervision" hidden><label for="sel-ds-chart">Chart</label><select id="sel-ds-chart"></select></div>
+      <div class="legend" id="legend"></div>
+      <svg id="chart" role="img" aria-label="Metrics over training steps"></svg>
+    </div>
+    <div class="card">
+      <h3>At this checkpoint</h3>
+      <dl class="vals" id="vals"></dl>
+    </div>
+  </div>
+
+  <div class="card"><h3>What to look for</h3><p class="look" id="look"></p><div id="boardkey" hidden style="margin-top:10px"></div></div>
+
+  <div class="card">
+    <h3>Glossary</h3>
+    <dl class="glossary">
+      <div><dt>PCA</dt><dd>Projects the points onto the two directions in which they vary most. Linear, so straight-line structure survives; curved structure can fold over itself.</dd></div>
+      <div><dt>MDS</dt><dd>Places the points in 2-D so that their pairwise distances match the original 768-dimensional distances as closely as possible.</dd></div>
+      <div><dt>UMAP</dt><dd>Keeps each point's nearest neighbours next to it. Good for local structure; distances between far-apart groups and cluster sizes are not meaningful.</dd></div>
+      <div><dt>Trustworthiness</dt><dd>How well the 2-D (or 3-D) picture keeps true nearest neighbours as neighbours (1 = no false neighbours). Shown under each pane.</dd></div>
+      <div><dt>Stress-1</dt><dd>How much the picture's distances distort the original distances (0 = perfect; above about 0.2 the picture is a rough sketch). Not computed for UMAP.</dd></div>
+      <div><dt>2-D / 3-D picture RSA, full-dim RSA</dt><dd>Under each pane: Spearman ρ between the distances in the picture and the reference distance (calendar distance for months and days, board distance for squares, ring distance 0→1→…→12→0 for the numbers in the mod-13 tab), next to the same ρ for the full-dimensional representation. When the picture's ρ is well below the full-dimensional ρ, the picture is hiding structure the representation has; 3-D usually keeps more of it than 2-D.</dd></div>
+      <div><dt>RSA (representational similarity analysis)</dt><dd>Correlates the pattern of distances between representations with the pattern a model predicts, for example calendar distance (Jan is next to Feb and Dec) or board distance (number of moves). Spearman ρ: 1 = the same ordering of distances, 0 = unrelated.</dd></div>
+      <div><dt>Cyclic fit</dt><dd>RSA against circular calendar distance. High = the months (or days) sit in calendar order around a loop.</dd></div>
+      <div><dt>Swap score S</dt><dd>How far the two swapped values (e.g. April and August) moved toward each other's original positions on the circle, averaged over the two: 0 = no movement, 1 = fully traded places. The two per-value fractions are listed separately.</dd></div>
+      <div><dt>SAE / BSF space (first tab)</dt><dd>The same layer-7 activations, rebuilt from only the units a sparse autoencoder (BatchTopK SAE) or a block-sparse featurizer (BSF) selected for the concept (pre-registration 03, seed-0 runs). One featurizer per checkpoint, each warm-started from the previous one. The swap score here uses a circle plane fitted once on the base model's rebuilt points.</dd></div>
+      <div><dt>Selected units (90% capture)</dt><dd>The featurizer units, added greedily, that together explain 90% of the variance of the concept's prompts (the statistical support of pre-registration 03). Capped at 64; "90% capture not reached" means 64 units still explain less than 90%.</dd></div>
+      <div><dt>Order flipped</dt><dd>Whether the two swapped values passed each other on the circle, i.e. a complete swap.</dd></div>
+      <div><dt>CKA vs base</dt><dd>Similarity of the whole month (or day) geometry to untrained GPT-2, ignoring rotation and scale (1 = unchanged).</dd></div>
+      <div><dt>Swapped-calendar accuracy</dt><dd>Exact-match accuracy on held-out test sentences whose answer differs between the swapped and the real calendar (the critical items).</dd></div>
+      <div><dt>Dense checkpoints (calendar, dense tab)</dt><dd>The calendar runs re-trained to time the geometry against the accuracy (pre-registration 09): a checkpoint every 10 steps up to step 200, every 25 up to 500, then every 50 until early stopping (at most 1,200). The slider and playback move one checkpoint at a time, so equal distances are not equal training time: read the step printed with every frame.</dd></div>
+      <div><dt>Own-board ρ, margin, selected</dt><dd>RSA of the 64 square representations with the model's own board distance; margin = own ρ minus the best of the other four boards; "selected" = the margin is positive with its 95% bootstrap lower bound above 0 and permutation p ≤ 0.01 (pre-registered). In the GPT-2 boards tab, ρ and the margin are shown at the chosen layer at every checkpoint; the selection test was run at L7 and the embedding at every checkpoint, and at the other layers only at steps 0 and 3,000.</dd></div>
+      <div><dt>Boards on GPT-2 (pre-registration 10)</dt><dd>Pretrained GPT-2 small fine-tuned for 3,000 steps on the map-forcing walks of the "Board models (map-forcing)" tab, with LoRA rank 16 or full fine-tuning (one seed each). The 64 squares are 64 brand-new tokens with no pretrained meaning; LoRA also trains their 64 embedding rows, so the embedding can change. A square's point is its mean residual vector over every occurrence of its token in the validation walks. Held-out moves are tested as the final move of a walk (the pre-registered test) and in the middle of a walk. 20% of training rows were WikiText, to prevent forgetting. L7 is the pre-registered layer; L11 is shown as a late layer.</dd></div>
+      <div><dt>Distance-trained boards (pre-registration 14)</dt><dd>The map-forcing board model, also trained to answer <i>[DIST, square A, square B] → distance</i> in bins of half an edge (32 queries beside the 128 walks of every step). Arm A1 trains only pairs whose distance does not depend on a held-out edge; arm A2 trains all pairs. A random 10% of the ordinary pairs is never trained in either arm. Each model is paired with the walks-only model of the same board and seed (same walks, held-out edges, batch order and starting weights), shown on the map-forcing tab.</dd></div>
+      <div><dt>Uniform and curved boards (distance-trained tab)</dt><dd>Uniform: every edge has length 1, so distance is the number of moves. Curved: the same connections and the same walks, but each row's left-right edges have their own length: sphere-band lengths (longest in the middle rows) on the cylinder and Möbius band, doughnut lengths (longest in the outer rows) on the torus and Klein bottle. Distance is then the shortest weighted path. The flat grid has no curved form.</dd></div>
+      <div><dt>Pair classes (distance-trained tab)</dt><dd><b>Held-out-dependent</b>: the pair's true distance needs one of the 8 held-out edges (never trained in A1, trained in A2). <b>Ordinary pairs never trained</b>: the random 10% left out in both arms; answering them within one bin at least 90% of the time is the validity test. <b>Trained ordinary</b>: the rest.</dd></div>
+      <div><dt>Seam ratio (distance-trained tab)</dt><dd>For each held-out left-right seam edge: the embedding distance between its two squares, divided by the mean distance between left-right neighbours inside the same rows. 1 = as close as ordinary neighbours. The ratio "if glued the other way" uses the squares the opposite gluing (straight instead of flipped, or the reverse) would join. Pre-registered at step 20,000: the seam is <b>closed</b> when the mean ratio is at most 1.5 and below the other-gluing ratio. At earlier checkpoints the ratio is exploratory.</dd></div>
+      <div><dt>Q2, Q3, Q4 labels (distance-trained tab)</dt><dd><b>Q2</b> (A2, Möbius and Klein): HELD = seam closed and more than half of the held-out left-right seam edges inferred; GEOMETRY_ONLY = closed only; BEHAVIOUR_ONLY = inferred only; NOT_HELD = neither. <b>Q3</b> (A1): which distance the model gives for held-out-dependent pairs: TRUE (the full board), DETOUR (the board without the held-out edges), TWIN (the untwisted twin), OTHER, or MIXED when no class has more than half; at least 20 answers are needed. <b>Q4</b> (curved boards): METRIC_CARRIED when, compared with the paired uniform model, squares joined by longer edges sit further apart in the embedding (Spearman ρ at least 0.5 over the 56 interior left-right edges).</dd></div>
+      <div><dt>Seam difference</dt><dd>Own-board ρ minus the seam partner's ρ (cylinder vs Möbius, torus vs Klein bottle), on only the square pairs whose distance differs between the two gluings.</dd></div>
+      <div><dt>Held-out moves</dt><dd>Moves along board edges never seen in training but inferable by going around a square. Chance is 1/64.</dd></div>
+      <div><dt>Ring order (mod-13 tab)</dt><dd>The thick grey loop joins the numbers 0→1→…→12→0. In addition mod 13, 12 + 1 = 0, so on a mod-13 ring the closing segment 12→0 (dashed) is as short as the others. Each number has its own colour on a colour wheel, so 12 and 0 get neighbouring colours; the numbers are also written beside the points.</dd></div>
+      <div><dt>Plain-addition line (mod-13 tab)</dt><dd>The thin dark line joins 0→1→…→12 in the order of ordinary addition: the number line. Untrained GPT-2 holds 0–12 close to this line (ρ with the line 0.77 at L7, against 0.49 for the best ring), so 12 is far from 0. The <b>plain-addition arm</b> is the line control: the same prompts with "mod 100" instead of "mod 13" and answers a + b (0–24), so nothing ever wraps.</dd></div>
+      <div><dt>Scrambled control (mod-13 tab)</dt><dd>Exactly the mod-13 prompts (with "mod 13" and the 13-hour clock), but each answer comes from a fixed random symmetric table in which every answer appears equally often. No relabelling turns this table into addition mod 13, so a ring that appeared here would come from the wording, not from the arithmetic. Its held-out answers cannot be worked out (chance about 1 in 13).</dd></div>
+      <div><dt>Max ring ρ, ρ(line), ring − line (mod-13 tab)</dt><dd>RSA of the 13 number centroids with ring distance (the best of step sizes k = 1–6; every k is a valid mod-13 ring) and with number-line distance |i − j|. A line already correlates 0.69 with the k = 1 ring, so the pre-registered test asks whether the ring <i>beats</i> the line: ring − line above 0 with its 95% bootstrap interval above 0 (R2), and ring RSA permutation p ≤ 0.01 (R1). Both together = "ring present". The interval and the test exist at L7 only; the embedding shows point estimates.</dd></div>
+      <div><dt>Pythia-160m pretraining tab (pre-registrations 05 and 06)</dt><dd>EleutherAI's Pythia-160m, a 12-layer model trained from scratch on the Pile, loaded at each of its 154 public checkpoints (steps 0, 1, 2, 4, … 512, then every 1,000 to 143,000). Nothing is fine-tuned: the same 24 sentence templates per month, day or number word are run through every checkpoint, and the activation at the word is recorded. One training run, one seed.</dd></div>
+      <div><dt>Circle test, C1–C3 (Pythia tab)</dt><dd>The pre-registered test at L7. C1: the cyclic fit beats shuffled labels. C2: the cyclic fit is larger than the linear fit, with a bootstrap interval above 0. C3: a circular probe trained without one value places that value within 45°. "Circle" = all three pass. <b>Formation step</b> = the first of 5 consecutive checkpoints that pass.</dd></div>
+      <div><dt>Linear fit (Pythia tab)</dt><dd>RSA against distance along a line (January far from December). When the linear fit is as high as the cyclic fit, the values are in order but the ends do not join.</dd></div>
+      <div><dt>Sequence continuation (Pythia tab)</dt><dd>Exact-match accuracy at continuing a list, e.g. "January, February, March," → "April". <b>Behaviour step</b> = the first of 5 consecutive checkpoints at 90% or more.</dd></div>
+      <div><dt>SAE / BSF at L7 (Pythia tab)</dt><dd>A BatchTopK SAE (6,144 latents) and a block-sparse featurizer (2,048 blocks of 3) fitted to L7 at every checkpoint (pre-registration 06), each warm-started from the next-later checkpoint. Their numbers are for the activations rebuilt from only the 64 units selected for the concept. "Share of variance in the best 64 units" is how much of the concept's variance those units hold. A fit counts as valid when its error on ordinary text (held-out FVU) is at most 0.20. Pick SAE or BSF under <i>Representation space</i> to see the pictures of those rebuilt points (L7, months and days); the panel's numbers are the same in every space.</dd></div>
+      <div><dt>Trained vs held-out facts (mod-13 tab)</dt><dd>Trained: the 119 trained (a, b) facts, in sentence frames never used in training (exact match). Held-out: the 50 ordered pairs never trained in any wording, split into wrap pairs (a + b ≥ 13, where the mod-13 answer differs from the ordinary sum) and the rest. Pre-registered bars: trained ≥ 90% (a valid run); held-out ≥ 90% in both groups (generalized). For mod 13, ruling out answers already used in the same row or column of the table gets 58% of the held-out facts without any arithmetic.</dd></div>
+    </dl>
+  </div>
+
+  <p class="note">Each checkpoint is embedded on its own (seed 0) and aligned to the previous checkpoint by rotation or reflection; each frame is rescaled to the same size, so shrinking from weight decay is hidden. During playback, positions between saved checkpoints are interpolated. These pictures are descriptive: the pre-registered decisions use the full-dimensional metrics listed beside the chart. GPT-2 calendar runs: layer 7 (residual stream after block 6); checkpoints every 100 training steps until early stopping (dense tab: every 10 steps to 200, every 25 to 500, then every 50). Board runs: 54 checkpoints over 20,000 steps (pre-registration 02 on the laptop; map-forcing, pre-registration 07, on Modal A100s; trained on distances, pre-registration 14, on Modal A100s, with MDS and UMAP pictures at the embedding only and PCA at all three layers). Boards on GPT-2 (pre-registration 10): 20 checkpoints over 3,000 steps, on Modal A100s. mod-13 runs (pre-registration 04): 3,000 steps; pictures at the 19 checkpoints with saved activations (step 0, every 100 to 500, then every 200, and 3,000), metrics in the chart at all 46. Pythia-160m (pre-registrations 05 and 06): 154 checkpoints of one pretraining run; the checkpoints are unevenly spaced (powers of two up to 512, then every 1,000 steps), so the chart's step axis is logarithmic and playback moves one checkpoint at a time; 2-D pictures only; SAE / BSF pictures at L7 for months and days.</p>
+</div>
+
+<script>
+(() => {
+  const METHODS = ["pca", "mds", "umap"];
+  // tab ids are tab-<experiment>; data in data/<experiment>/. Tabs of one group share their controls and panes.
+  const EXPERIMENTS = ["gate", "gate_dense_timing", "board", "board_map_forcing", "board_distance_supervision", "board_lora_gpt2", "modular_arithmetic", "pythia_pretraining"];
+  const GROUP = { gate: "gate", gate_dense_timing: "gate", board: "board", board_map_forcing: "board", board_distance_supervision: "board", board_lora_gpt2: "board", modular_arithmetic: "modular", pythia_pretraining: "pythia" };
+  const RUN_PREFIX = { gate: "seeds", gate_dense_timing: "dense_timing" };
+  const COND = { "T-lora4": "LoRA rank 4", "T-lora16": "LoRA rank 16", "T-lora64": "LoRA rank 64", "T-full": "Full fine-tuning",
+    "NC-true-full": "Control: real calendar, full FT", "NC-true-lora64": "Control: real calendar, LoRA 64",
+    "NC-unrel-full": "Control: unrelated facts, full FT", "NC-unrel-lora64": "Control: unrelated facts, LoRA 64" };
+  const TARGET = { april_august: "April↔August swap", july_august: "July↔August swap", tuesday_friday: "Tuesday↔Friday swap",
+    months: "months", days_of_week: "days of the week", all_concepts: "capitals (both calendars measured)" };
+  const ARM_ROLE = { april_august: "primary arm", tuesday_friday: "replication arm", july_august: "descriptive only (pair too close on the circle)" };
+  const ARM_ROLE_DENSE = { april_august: "primary arm (pre-registration 09)", tuesday_friday: "descriptive arm (pre-registration 09)" };
+  const RUN_GROUPS = {
+    gate: { arms: [["April↔August (primary)", "april_august", ["T-lora4", "T-lora16", "T-lora64", "T-full"]],
+                   ["Tuesday↔Friday (replication)", "tuesday_friday", ["T-lora4", "T-lora16", "T-lora64", "T-full"]],
+                   ["July↔August (descriptive only)", "july_august", ["T-lora4", "T-lora16", "T-lora64", "T-full"]]],
+            controls: [["NC-true-full", "months"], ["NC-true-lora64", "months"], ["NC-true-full", "days_of_week"], ["NC-true-lora64", "days_of_week"], ["NC-unrel-full", "all_concepts"], ["NC-unrel-lora64", "all_concepts"]] },
+    gate_dense_timing: { arms: [["April↔August (primary)", "april_august", ["T-lora4", "T-lora16", "T-lora64", "T-full"]],
+                                ["Tuesday↔Friday (descriptive)", "tuesday_friday", ["T-lora16", "T-full"]]],
+                         controls: [["NC-true-full", "months"], ["NC-true-lora64", "months"]] },
+  };
+  const TOPO = { flat_grid: "Flat grid", cylinder: "Cylinder", mobius: "Möbius band", torus: "Torus", klein_bottle: "Klein bottle" };
+  const LORA_SITE = { "blocks.0.hook_resid_pre": "Embedding", "blocks.6.hook_resid_post": "L7 (pre-registered site)", "blocks.10.hook_resid_post": "L11 (late layer)" };
+  const LORA_METHOD = { lora16: "LoRA rank 16", full: "Full fine-tuning" };
+  const UNTWISTED_TWIN = { mobius: "cylinder", klein_bottle: "torus" };
+  // board models also trained to output distances (pre-registration 14): run = <topology>__<metric>__<arm>__seed<k>
+  const DS = "board_distance_supervision";
+  const DS_METRIC = { uniform: "Uniform (every edge has length 1)", curved: "Curved (sphere-band or doughnut edge lengths)" };
+  const DS_ARM = { leak_free: "A1: walks + distances, without the held-out-dependent pairs", all_pairs: "A2: walks + all distances" };
+  const DS_ARM_SHORT = { leak_free: "walks + distances, no held-out-dependent pairs", all_pairs: "walks + all distances" };
+  const DS_PROFILE = { uniform: "uniform edges", sphere_band: "curved: sphere-band edge lengths", doughnut: "curved: doughnut edge lengths" };
+  const DS_CHART = { walks: "Walks and the map", distances: "Distance answers by pair class", seam: "Held-out seam edges in the embedding" };
+  const DS_FINAL_STEP = 20000;  // the only checkpoint the pre-registered rules are applied at
+  const NO_PICTURE_AT_THIS_LAYER = "not published at this layer (MDS and UMAP: embedding only)";
+  const boardSite = () => state.exp === "board_lora_gpt2" ? $("sel-lora-site").value : $("sel-site").value;
+  const SITE = { "blocks.0.hook_resid_pre": "Embedding (pre-registered site)", "blocks.0.hook_resid_post": "After layer 1", "blocks.1.hook_resid_post": "After layer 2" };
+  const MOD_ARM = { mod13: "mod 13 (a + b mod 13)", plain_addition: "Line control: plain addition (a + b)", scrambled_table: "Control: scrambled table" };
+  const MOD_METHOD = { lora4: "LoRA rank 4", lora16: "LoRA rank 16", lora64: "LoRA rank 64", full: "Full fine-tuning" };
+  const MOD_METHODS_BY_ARM = { mod13: ["lora4", "lora16", "lora64", "full"], plain_addition: ["lora16", "full"], scrambled_table: ["lora16", "full"] };
+  const MOD_SITE = { "blocks.6.hook_resid_post": "L7 (pre-registered site)", "blocks.0.hook_resid_pre": "Embedding" };
+  const MOD_FAMILY = "task_context";  // the pre-registered PRIMARY prompt family (operand position in task prompts)
+  // held-out chance levels, pre-registration 04 section 2.3
+  const MOD_CHANCE = { mod13: ["guessing / by elimination", "8% / 58%"], plain_addition: ["guessing / by elimination", "4% / 9%"], scrambled_table: ["guessing", "8%"] };
+  const VIEW_OPTIONS = {
+    gate: [["centroids", "One point per month / day (mean of 24 prompts)"], ["prompts", "Every prompt (24 per month / day)"]],
+    modular: [["centroids", "One point per number (mean of 16 prompts)"], ["prompts", "Every prompt (16 per number)"]],
+    pythia: [["centroids", "One point per value (mean of 24 prompts)"], ["prompts", "Every prompt (24 per value; L7 only)"]],
+  };
+  // Pythia-160m pretraining tab: one data file per concept; pictures at five layers (per-prompt pictures at L7 only)
+  const PY_CONCEPT = { months: "Months (12)", days_of_week: "Days of the week (7)", number_words: "Number words one–twelve (line control)" };
+  const PY_SITE = { L0_embed: "Embedding", L4: "L4", L7: "L7 (pre-registered site)", L10: "L10", L12: "L12 (final layer)" };
+  const PY_PROMPT_SITE = "L7";
+  // per-prompt pictures and the SAE / BSF pictures exist at L7 only
+  const pythiaSiteLocked = () => $("sel-view").value === "prompts" || state.space !== "raw_activations";
+  const pythiaSite = () => pythiaSiteLocked() ? PY_PROMPT_SITE : $("sel-py-site").value;
+  // tabs whose points are the values of one concept, joined in order by a loop: the calendar tabs and the Pythia tab
+  const conceptTab = () => group() === "gate" || group() === "pythia";
+  function conceptSource(m, dims) {
+    const p = state.payload, suffix = dims === 3 ? "|3d" : "";
+    if (group() === "pythia") return { labels: p.labels, shortLabels: p.concept === "number_words" ? p.labels : p.labels.map((s) => s.slice(0, 3)),
+      highlight: [], closed: p.is_cyclic, emb: p.embeddings[`${$("sel-view").value}|${pythiaSite()}|${m}${suffix}`] };
+    const c = p.concepts[state.concept];
+    return { labels: c.labels, shortLabels: c.labels.map((s) => s.slice(0, 3)), highlight: c.highlight_pair, closed: true,
+      emb: c.embeddings[`${$("sel-view").value}|${m}${suffix}`] };
+  }
+  const $ = (id) => document.getElementById(id);
+  const NS = "http://www.w3.org/2000/svg";
+  const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const fmt = (v, d = 2) => (v === null || v === undefined || Number.isNaN(v)) ? "–" : (typeof v === "boolean" ? (v ? "yes" : "no") : Number(v).toFixed(d));
+  const pct = (v) => (v === null || v === undefined) ? "–" : `${Math.round(v * 100)}%`;
+  const ease = (t) => 0.5 - 0.5 * Math.cos(Math.PI * t);
+  const cache = new Map();
+  // representation spaces: raw activations everywhere; on the first tab, seed-0 runs also through the SAE / BSF of
+  // pre-registration 03 (data/gate_featurizer_space/<space>/<run>.json, listed in index.json under that name)
+  const SPACE = { raw_activations: "Raw activations (residual stream)", sae_batchtopk: "SAE (BatchTopK)", bsf_vanilla: "BSF (block-sparse)" };
+  const SPACE_SHORT = { raw_activations: "raw activations", sae_batchtopk: "SAE", bsf_vanilla: "BSF" };
+  const FEATURIZER_INDEX = "gate_featurizer_space";
+  // SAE / BSF data folder of each calendar tab: pre-registration 03 chains (first tab), pre-registration 11 links (dense tab)
+  const FEATURIZER_INDEX_BY_EXP = { gate: FEATURIZER_INDEX, gate_dense_timing: "gate_dense_timing_featurizer_space",
+    board_map_forcing: "board_map_forcing_featurizer_space" };  // + pre-registration 03 Amendment 2 (map-forcing boards)
+  const BOARD_EMBEDDING_SITE = "blocks.0.hook_resid_pre";
+  const PY_FEATURIZER_INDEX = "pythia_pretraining_featurizer_space";  // data/<this>/<space>/<concept>.json
+  const state = { exp: "gate", index: null, payload: null, concept: null, i: 0, t: 0, playing: false, raf: null, dims: 2, space: "raw_activations" };
+  const isFeaturizerSpace = () => state.space !== "raw_activations";
+  const group = () => GROUP[state.exp];
+  const runChoice = { gate: "T-lora16|april_august", gate_dense_timing: "T-lora16|april_august" };
+  // 3-D panes: plotly.js (pinned, cdnjs), loaded only the first time the 3-D picture is chosen.
+  const PLOTLY_URL = "https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.3/plotly.min.js";
+  let plotlyPromise = null;
+  function ensurePlotly() {
+    if (window.Plotly) return Promise.resolve();
+    if (!plotlyPromise) plotlyPromise = new Promise((resolve, reject) => {
+      const s = document.createElement("script"); s.src = PLOTLY_URL; s.async = true;
+      s.onload = resolve; s.onerror = () => { plotlyPromise = null; reject(new Error("could not load the 3-D plotting library")); };
+      document.head.appendChild(s);
+    });
+    return plotlyPromise;
+  }
+  // A tab click changes state.exp at once but loads the run asynchronously; draw only once the payload matches.
+  const payloadReady = () => !!state.payload && state.payload.experiment === state.exp
+    && (state.payload.activation_space || "raw_activations") === state.space;
+  function pictureCaption(fid, extra = "") {
+    if (!fid) return "";
+    const d = state.dims, pic = fid[`rsa_${d}d_vs_reference`];
+    return `trust ${fmt(fid.trustworthiness)}` + extra + (pic != null ? ` · ${d}-D picture RSA ${fmt(pic)} · full-dim RSA ${fmt(fid.rsa_full_vs_reference)}` : "");
+  }
+
+  async function getJSON(path) {
+    if (!cache.has(path)) cache.set(path, fetch(path).then((r) => { if (!r.ok) throw new Error(`${path}: ${r.status}`); return r.json(); }));
+    return cache.get(path);
+  }
+
+  // ------------------------------------------------------------------ geometry helpers
+  function unitSize(points) {
+    let mx = 0, my = 0; for (const [x, y] of points) { mx += x; my += y; }
+    mx /= points.length; my /= points.length;
+    let r = 0; const c = points.map(([x, y]) => { const a = x - mx, b = y - my; r += a * a + b * b; return [a, b]; });
+    r = Math.sqrt(r / points.length) || 1;
+    return c.map(([a, b]) => [a / r, -b / r]); // flip y so "up" matches the figures
+  }
+  function frameAt(frames, i, t) {
+    const a = frames[i]; if (!a) return null;
+    const A = unitSize(a);
+    if (!t || i + 1 >= frames.length || !frames[i + 1]) return A;
+    const B = unitSize(frames[i + 1]); const e = ease(t);
+    return A.map(([x, y], k) => [x + e * (B[k][0] - x), y + e * (B[k][1] - y)]);
+  }
+  const median = (a) => { const s = a.slice().sort((p, q) => p - q); const h = s.length >> 1; return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2; };
+  // per-prompt views: the labelled point of a value is the median of its prompts (any number of coordinates)
+  function valueCenters(pts, valueIndex, n) {
+    if (!valueIndex) return pts;
+    const dims = pts[0].length;
+    return Array.from({ length: n }, (_, v) => Array.from({ length: dims }, (_, d) => median(pts.filter((_, j) => valueIndex[j] === v).map((q) => q[d]))));
+  }
+  function el(tag, attrs, parent) { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; }
+  function boardColor(node, n) {
+    const row = Math.floor(node / n), col = node % n;
+    const h = col / n, s = 0.8, v = 0.35 + 0.6 * row / (n - 1);
+    const i = Math.floor(h * 6), f = h * 6 - i, p = v * (1 - s), q = v * (1 - f * s), u = v * (1 - (1 - f) * s);
+    const [r, g, b] = [[v, u, p], [q, v, p], [p, v, u], [p, q, v], [u, p, v], [v, p, q]][i % 6];
+    return `rgb(${Math.round(r * 255)},${Math.round(g * 255)},${Math.round(b * 255)})`;
+  }
+  // mod-13 numbers: a cyclic colour wheel by value (0 and 12 are neighbours), as in the videos
+  const numColor = (k, n, light) => `hsl(${(360 * k) / n} 70% ${light || css("--num-l")})`;
+  const translucent = (hex, alpha) => { const h = hex.replace("#", ""); if (h.length !== 6) return hex;
+    return `rgba(${parseInt(h.slice(0, 2), 16)},${parseInt(h.slice(2, 4), 16)},${parseInt(h.slice(4, 6), 16)},${alpha})`; };
+  const wrapEdges = (p) => { const line = new Set(p.line_order_edges.map((e) => e.join("-"))); return p.ring_order_edges.filter((e) => !line.has(e.join("-"))); };
+
+  // ------------------------------------------------------------------ 3-D panes
+  function unitSize3(points) {
+    let mx = 0, my = 0, mz = 0; for (const [x, y, z] of points) { mx += x; my += y; mz += z; }
+    const n = points.length; mx /= n; my /= n; mz /= n;
+    let r = 0; const c = points.map(([x, y, z]) => { const a = x - mx, b = y - my, e = z - mz; r += a * a + b * b + e * e; return [a, b, e]; });
+    r = Math.sqrt(r / n) || 1;
+    return c.map(([a, b, e]) => [a / r, b / r, e / r]);
+  }
+  function frame3At(frames, i, t) {
+    const a = frames[i]; if (!a) return null;
+    const A = unitSize3(a);
+    if (!t || i + 1 >= frames.length || !frames[i + 1]) return A;
+    const B = unitSize3(frames[i + 1]); const e = ease(t);
+    return A.map(([x, y, z], k) => [x + e * (B[k][0] - x), y + e * (B[k][1] - y), z + e * (B[k][2] - z)]);
+  }
+  function modularEmbeddingKey(m, dims) { return `${MOD_FAMILY}|${$("sel-mod-site").value}|${$("sel-view").value}|${m}` + (dims === 3 ? "|3d" : ""); }
+  function build3dPanes() {
+    const p = state.payload;
+    for (const m of METHODS) {
+      const pane = { three: true, div: $(`p3-${m}`) };
+      if (conceptTab()) {
+        const c = conceptSource(m, 3);
+        pane.emb = c.emb; pane.closed = c.closed;
+        pane.labels = c.shortLabels; pane.hover = c.labels; pane.n = c.labels.length; pane.hi = new Set(c.highlight);
+        pane.colors = c.labels.map((_, k) => pane.hi.has(k) ? css("--accent") : `hsl(${(360 * k) / pane.n} 70% 45%)`);
+      } else if (group() === "modular") {
+        pane.emb = p.embeddings[modularEmbeddingKey(m, 3)];
+        pane.labels = p.labels; pane.hover = p.labels.map((s) => `number ${s}`); pane.n = p.labels.length; pane.hi = new Set();
+        pane.colors = p.labels.map((_, k) => numColor(k, pane.n));
+      } else {
+        pane.emb = p.embeddings[`${boardSite()}|${m}|3d`];
+        const seam = new Set(p.seam_edges.map((e) => e.join("-")));
+        const held = new Set((p.held_out_left_right_seam_edges || []).map((e) => e.join("-")));  // distance-trained tab only
+        pane.normalEdges = p.edges.filter(([u, v]) => !seam.has(`${u}-${v}`));
+        pane.seamEdges = p.edges.filter(([u, v]) => seam.has(`${u}-${v}`) && !held.has(`${u}-${v}`));
+        pane.heldEdges = p.edges.filter(([u, v]) => held.has(`${u}-${v}`));
+        pane.colors = Array.from({ length: p.board_size * p.board_size }, (_, k) => boardColor(k, p.board_size));
+        pane.hover = Array.from({ length: p.board_size * p.board_size }, (_, k) => `row ${Math.floor(k / p.board_size)}, column ${k % p.board_size}`);
+      }
+      // one fixed cube per pane, so the picture does not jump in size during playback: the 99th percentile of the
+      // (unit-RMS) coordinates over all checkpoints, so one outlying frame does not shrink every other frame. The 13
+      // numbers use the maximum instead: their end points (0 and 12) are exactly the few largest coordinates.
+      const absolute = [];
+      if (pane.emb) for (const f of pane.emb.frames) if (f) for (const q of unitSize3(f)) absolute.push(Math.abs(q[0]), Math.abs(q[1]), Math.abs(q[2]));
+      absolute.sort((a, b) => a - b);
+      const quantile = group() === "modular" ? 1 : 0.99;
+      const extent = absolute.length ? Math.max(1.2, absolute[Math.floor(quantile * (absolute.length - 1))]) : 2;
+      pane.range = [-1.1 * extent, 1.1 * extent];
+      panes[m] = pane;
+    }
+  }
+  function draw3dPane(pane, m) {
+    if (!pane.emb) {
+      if (window.Plotly) Plotly.purge(pane.div);
+      $(`sub-${m}`).textContent = state.exp === DS ? NO_PICTURE_AT_THIS_LAYER : "no 3-D picture in this data file"; return;
+    }
+    if (!window.Plotly) { $(`sub-${m}`).textContent = "loading the 3-D view…"; return; }
+    const pts = frame3At(pane.emb.frames, state.i, state.t);
+    if (!pts) { $(`sub-${m}`).textContent = "no representation at this checkpoint"; return; }
+    const col = (k) => pts.map((q) => q[k]);
+    const lines = (edges, points, color, width, dash) => {
+      const x = [], y = [], z = [];
+      for (const [u, v] of edges) { x.push(points[u][0], points[v][0], null); y.push(points[u][1], points[v][1], null); z.push(points[u][2], points[v][2], null); }
+      return { type: "scatter3d", mode: "lines", x, y, z, line: { color, width, dash }, hoverinfo: "skip" };
+    };
+    const traces = [];
+    if (conceptTab() || group() === "modular") {
+      const valueIndex = pane.emb.value_index;
+      if (valueIndex) {
+        traces.push({ type: "scatter3d", mode: "markers", x: col(0), y: col(1), z: col(2), hoverinfo: "skip",
+          marker: { size: 2.2, opacity: 0.55, color: valueIndex.map((v) => group() === "modular" ? numColor(v, pane.n, "52%") : `hsl(${(360 * v) / pane.n} 70% 52%)`) } });
+      }
+      const centers = valueCenters(pts, valueIndex, pane.n);
+      if (conceptTab()) {
+        const loop = pane.closed ? [...centers, centers[0]] : centers;
+        traces.push({ type: "scatter3d", mode: "lines", x: loop.map((q) => q[0]), y: loop.map((q) => q[1]), z: loop.map((q) => q[2]),
+          line: { color: css("--muted"), width: 3 }, hoverinfo: "skip" });
+      } else {
+        const p = state.payload;
+        traces.push(lines(p.ring_order_edges, centers, translucent(css("--muted"), 0.4), 9, "solid"));  // ring order (thick)
+        traces.push(lines(p.line_order_edges, centers, css("--ink"), 2, "solid"));    // plain-addition order (thin)
+        traces.push(lines(wrapEdges(p), centers, css("--ink"), 3, "dash"));          // the 12 -> 0 wrap
+      }
+      traces.push({ type: "scatter3d", mode: "markers+text", x: centers.map((q) => q[0]), y: centers.map((q) => q[1]), z: centers.map((q) => q[2]),
+        text: pane.labels, textposition: "top center", textfont: { color: css("--ink"), size: 11, family: css("--body") },
+        hovertext: pane.hover, hoverinfo: "text",
+        marker: { size: pane.labels.map((_, k) => pane.hi.has(k) ? 11 : 7), color: pane.colors, line: { color: css("--surface"), width: 1 } } });
+    } else {
+      traces.push(lines(pane.normalEdges, pts, css("--muted"), 2, "solid"));
+      traces.push(lines(pane.seamEdges, pts, css("--ink"), 3, "dash"));
+      if (pane.heldEdges.length) traces.push(lines(pane.heldEdges, pts, css("--accent"), 6, "solid"));
+      traces.push({ type: "scatter3d", mode: "markers", x: col(0), y: col(1), z: col(2), hovertext: pane.hover, hoverinfo: "text",
+        marker: { size: 5, color: pane.colors, line: { color: css("--surface"), width: 0.5 } } });
+    }
+    const axis = { range: pane.range, showgrid: true, gridcolor: css("--grid"), zeroline: false, showticklabels: false, title: { text: "" },
+      showbackground: false, showspikes: false };
+    const layout = { uirevision: "keep-camera", margin: { l: 0, r: 0, t: 0, b: 0 }, paper_bgcolor: "rgba(0,0,0,0)", showlegend: false,
+      font: { family: css("--body"), color: css("--ink") },
+      scene: { uirevision: "keep-camera", xaxis: axis, yaxis: axis, zaxis: axis, aspectmode: "cube", bgcolor: "rgba(0,0,0,0)",
+        camera: { eye: { x: 1.05, y: 1.05, z: 0.75 } } } };  // starting view; a camera the viewer drags to is kept (uirevision)
+    Plotly.react(pane.div, traces, layout, { displayModeBar: false, responsive: true, scrollZoom: true });
+    const fid = pane.emb.fidelity[state.i];
+    $(`sub-${m}`).textContent = pictureCaption(fid, group() !== "board" && fid && fid.stress_1 != null ? ` · Stress-1 ${fmt(fid.stress_1)}` : "");
+  }
+
+  // ------------------------------------------------------------------ panes
+  const panes = {};
+  function buildPanes() {
+    if (!payloadReady()) return;
+    const p = state.payload;
+    const three = state.dims === 3;
+    // (an <svg> has no .hidden property, so its display style is switched; the 3-D pane is a <div>)
+    for (const m of METHODS) { $(`svg-${m}`).style.display = three ? "none" : ""; $(`p3-${m}`).hidden = !three; }
+    if (three) return build3dPanes();
+    for (const m of METHODS) {
+      const svg = $(`svg-${m}`); svg.replaceChildren();
+      const pane = { svg, items: {} };
+      if (conceptTab()) {
+        const c = conceptSource(m, 2);
+        const emb = c.emb;
+        const n = c.labels.length, hi = new Set(c.highlight);
+        pane.emb = emb; pane.n = n; pane.closed = c.closed;
+        pane.loop = el("path", { class: "loop" }, svg);
+        if (emb.value_index) {
+          pane.dots = emb.value_index.map((v) => el("circle", { r: 0.018, fill: `hsl(${(360 * v) / n} 70% 52%)`, "fill-opacity": 0.75 }, svg));
+        }
+        pane.pts = Array.from({ length: n }, (_, k) => el("circle", { class: "pt", r: hi.has(k) ? 0.055 : 0.038,
+          fill: hi.has(k) ? css("--accent") : (emb.value_index ? `hsl(${(360 * k) / n} 70% 40%)` : css("--point")) }, svg));
+        pane.lbls = c.shortLabels.map((name, k) => { const t = el("text", { class: hi.has(k) ? "lbl hi" : "lbl" }, svg); t.textContent = name; return t; });
+      } else if (group() === "modular") {
+        const emb = p.embeddings[modularEmbeddingKey(m, 2)];
+        const n = p.labels.length;
+        pane.emb = emb; pane.n = n;
+        // a line's end points lie well outside the unit-RMS circle: one fixed zoom per pane keeps every frame inside the box
+        let extent = 0;
+        for (const f of emb.frames) if (f) for (const q of unitSize(f)) extent = Math.max(extent, Math.abs(q[0]), Math.abs(q[1]));
+        pane.scale = extent > 0 ? Math.min(1, 1.12 / extent) : 1;
+        pane.ring = el("path", { class: "ring" }, svg);
+        pane.line = el("path", { class: "numline" }, svg);
+        pane.wraps = wrapEdges(p).map(([u, v]) => ({ u, v, line: el("line", { class: "wrapseg" }, svg) }));
+        if (emb.value_index) pane.dots = emb.value_index.map((v) => el("circle", { r: 0.018, fill: numColor(v, n, "52%"), "fill-opacity": 0.7 }, svg));
+        pane.pts = Array.from({ length: n }, (_, k) => el("circle", { class: "pt", r: 0.044, fill: numColor(k, n) }, svg));
+        pane.lbls = p.labels.map((name) => { const t = el("text", { class: "lbl" }, svg); t.textContent = name; return t; });
+      } else {
+        const site = boardSite(); const emb = p.embeddings[`${site}|${m}`];
+        pane.emb = emb; const seam = new Set(p.seam_edges.map((e) => e.join("-")));
+        const held = new Set((p.held_out_left_right_seam_edges || []).map((e) => e.join("-")));  // distance-trained tab only
+        if (emb) {  // the distance-trained tab publishes MDS and UMAP at the embedding only
+          const edgeClass = (key) => held.has(key) ? "edge seam held" : seam.has(key) ? "edge seam" : "edge";
+          pane.edges = [...p.edges].sort((a, b) => held.has(a.join("-")) - held.has(b.join("-")))  // held-out seam edges drawn last, on top
+            .map(([u, v]) => ({ u, v, line: el("line", { class: edgeClass(`${u}-${v}`) }, svg) }));
+          pane.pts = Array.from({ length: p.board_size * p.board_size }, (_, k) => el("circle", { class: "pt", r: 0.04, fill: boardColor(k, p.board_size) }, svg));
+        }
+      }
+      panes[m] = pane;
+    }
+  }
+  let last3dDraw = 0;
+  function drawPanes() {
+    const { i, t } = state;
+    if (state.dims === 3) {  // Plotly redraws are heavier: at most ~20 per second while tweening between checkpoints
+      const now = performance.now(); if (t && now - last3dDraw < 50) return; last3dDraw = now;
+      for (const m of METHODS) if (panes[m] && panes[m].three) draw3dPane(panes[m], m);
+      return;
+    }
+    const xy = ([x, y]) => `${x.toFixed(4)},${y.toFixed(4)}`;
+    for (const m of METHODS) {
+      const pane = panes[m]; if (!pane || pane.three) continue;
+      if (!pane.emb) { $(`sub-${m}`).textContent = NO_PICTURE_AT_THIS_LAYER; continue; }
+      const raw = frameAt(pane.emb.frames, i, t);
+      let pts = raw && pane.scale ? raw.map(([x, y]) => [x * pane.scale, y * pane.scale]) : raw;
+      if (pts && group() === "pythia") {  // 154 very different frames: shrink any frame that would leave the box
+        const reach = Math.max(...pts.map(([x, y]) => Math.max(Math.abs(x), Math.abs(y))));
+        if (reach > 1.1) pts = pts.map(([x, y]) => [x * 1.1 / reach, y * 1.1 / reach]);
+      }
+      const fid = pane.emb.fidelity[i];
+      if (!pts) { $(`sub-${m}`).textContent = "no representation at this checkpoint"; continue; }
+      if (conceptTab() || group() === "modular") {
+        if (pane.emb.value_index) pane.dots.forEach((d, k) => { d.setAttribute("cx", pts[k][0]); d.setAttribute("cy", pts[k][1]); });
+        const centers = valueCenters(pts, pane.emb.value_index, pane.n);
+        if (conceptTab()) pane.loop.setAttribute("d", "M" + centers.map(xy).join("L") + (pane.closed ? "Z" : ""));
+        else {
+          pane.ring.setAttribute("d", "M" + centers.map(xy).join("L") + "Z");  // ring order 0..12 and back to 0
+          pane.line.setAttribute("d", "M" + centers.map(xy).join("L"));        // plain-addition order 0..12
+          pane.wraps.forEach(({ u, v, line }) => { line.setAttribute("x1", centers[u][0]); line.setAttribute("y1", centers[u][1]); line.setAttribute("x2", centers[v][0]); line.setAttribute("y2", centers[v][1]); });
+        }
+        pane.pts.forEach((c, k) => { c.setAttribute("cx", centers[k][0]); c.setAttribute("cy", centers[k][1]); });
+        pane.lbls.forEach((txt, k) => { txt.setAttribute("x", centers[k][0] + 0.05); txt.setAttribute("y", centers[k][1] - 0.04); });
+        $(`sub-${m}`).textContent = pictureCaption(fid, fid && fid.stress_1 != null ? ` · Stress-1 ${fmt(fid.stress_1)}` : "");
+      } else {
+        pane.edges.forEach(({ u, v, line }) => { line.setAttribute("x1", pts[u][0]); line.setAttribute("y1", pts[u][1]); line.setAttribute("x2", pts[v][0]); line.setAttribute("y2", pts[v][1]); });
+        pane.pts.forEach((c, k) => { c.setAttribute("cx", pts[k][0]); c.setAttribute("cy", pts[k][1]); });
+        $(`sub-${m}`).textContent = pictureCaption(fid);
+      }
+    }
+  }
+
+  // ------------------------------------------------------------------ chart
+  function modularMetrics(p) {
+    const site = $("sel-mod-site").value, G = p.geometry[MOD_FAMILY][site];
+    return p.metric_steps.map((_, k) => ({ ...p.behaviour[k], ...G[k] }));
+  }
+  function chartSeries() {
+    const p = state.payload;
+    if (group() === "gate") {
+      const c = p.concepts[state.concept]; const M = c.metrics; const isControl = p.condition.startsWith("NC");
+      if (isFeaturizerSpace()) {
+        const name = SPACE_SHORT[state.space], pair = c.metrics_arm.replace("_", "–");
+        const s = [isControl ? { label: "real-calendar accuracy (test)", key: "real_calendar_test_exact_match", color: "--s1", dash: "" }
+                             : { label: "swapped-calendar accuracy (test)", key: "counterfactual_test_exact_match", color: "--s1", dash: "" },
+          { label: `swap score S in ${name} space (${pair})`, key: "featurizer_swap_score_S", color: "--s3", dash: "" },
+          { label: `swap score S in raw activations (${pair})`, key: "swap_score_S", color: "--s2", dash: "5 3" },
+          { label: `cyclic fit in ${name} space`, key: "featurizer_cyclic_fit_all", color: "--s4", dash: "8 3 2 3" }];
+        return { steps: p.steps, M, s, log: false, marks: p.condition.startsWith("T-") ? [["best checkpoint", p.best_step]] : [] };
+      }
+      const s = [{ label: "swapped-calendar accuracy (test)", key: "counterfactual_test_exact_match", color: "--s1", dash: "" }];
+      if (isControl) s.push({ label: "real-calendar accuracy (test)", key: "real_calendar_test_exact_match", color: "--s2", dash: "5 3" });
+      s.push({ label: `swap score S (${c.metrics_arm.replace("_", "–")})`, key: "swap_score_S", color: "--s3", dash: "1.5 2.5" });
+      s.push({ label: "cyclic fit (all values)", key: "cyclic_fit_all", color: "--s4", dash: "8 3 2 3" });
+      return { steps: p.steps, M, s, log: false, marks: p.condition.startsWith("T-") ? [["best checkpoint", p.best_step]] : [] };
+    }
+    if (group() === "pythia") {
+      const site = pythiaSite(), where = PY_SITE[site].split(" (")[0];
+      const withFeaturizers = site === "L7" && p.metrics[0].featurizers;
+      const M = p.metrics.map((m) => ({ continuation: m.continuation_exact_match, cyclic: m.by_site[site].rho_cyclic, linear: m.by_site[site].rho_linear,
+        sae: m.featurizers ? m.featurizers.sae.rho_cyclic : null, bsf: m.featurizers ? m.featurizers.bsf.rho_cyclic : null }));
+      const s = [{ label: "sequence continuation, exact match", key: "continuation", color: "--s1", dash: "" },
+        { label: `cyclic fit, raw activations (${where})`, key: "cyclic", color: "--s3", dash: "" }];
+      if (withFeaturizers) s.push({ label: "cyclic fit, SAE selected units (L7)", key: "sae", color: "--s2", dash: "5 3" },
+        { label: "cyclic fit, BSF selected units (L7)", key: "bsf", color: "--s4", dash: "8 3 2 3" });
+      else s.push({ label: `linear fit, raw activations (${where})`, key: "linear", color: "--s2", dash: "5 3" });
+      return { steps: p.steps, M, s, log: "symlog", dots: false, marks: [["circle forms (L7)", p.formation_step], ["sequence ≥ 90%", p.behaviour_step]] };
+    }
+    if (group() === "modular") {
+      const where = MOD_SITE[$("sel-mod-site").value].split(" (")[0];
+      const s = [{ label: "trained facts, exact match", key: "trained_exact", color: "--s1", dash: "" },
+        { label: "held-out facts, exact match", key: "held_out_exact", color: "--s2", dash: "5 3" },
+        { label: `max ring ρ (${where})`, key: "max_ring_rho", color: "--s3", dash: "1.5 2.5" },
+        { label: `ring − line (${where}; above 0 = ring wins)`, key: "ring_minus_line", color: "--s4", dash: "8 3 2 3" }];
+      const summary = p.summary || {};
+      return { steps: p.metric_steps, M: modularMetrics(p), s, log: false,
+        marks: [["trained ≥ 90%", summary.accuracy_step], ["ring formed", summary.formation_step]] };
+    }
+    if (state.exp === "board_lora_gpt2") {
+      const site = boardSite(), where = LORA_SITE[site].split(" (")[0], S = p.metrics_by_site[site];
+      const M = p.metrics.map((m, k) => ({ ...m, rho_at_layer: S[k].rho_own_board, margin_at_layer: S[k].margin }));
+      const s = [{ label: "accuracy, seen moves", key: "validation_accuracy", color: "--s1", dash: "" },
+        { label: "accuracy, held-out moves (final-move test)", key: "held_out_accuracy", color: "--s2", dash: "5 3" },
+        { label: `own-board ρ (${where})`, key: "rho_at_layer", color: "--s3", dash: "1.5 2.5" },
+        { label: `margin over the best other board (${where})`, key: "margin_at_layer", color: "--s4", dash: "8 3 2 3" }];
+      return { steps: p.steps, M, s, log: true, marks: [["90% accuracy", p.accuracy_step], ["map formed at L7", p.formation_step]] };
+    }
+    if (state.exp === DS) return distanceSupervisionChart(p);
+    const M = p.metrics;
+    if (isFeaturizerSpace()) {
+      const name = SPACE_SHORT[state.space];
+      const s = [{ label: "accuracy, seen moves", key: "validation_accuracy", color: "--s1", dash: "" },
+        { label: "accuracy, held-out moves", key: "held_out_accuracy", color: "--s2", dash: "5 3" },
+        { label: `own-board ρ in ${name} space (selected units)`, key: "rho_own_board", color: "--s3", dash: "" },
+        { label: "own-board ρ in raw activations", key: "raw_rho_own_board", color: "--s4", dash: "1.5 2.5" }];
+      return { steps: p.steps, M, log: true, marks: [["90% accuracy", p.accuracy_step], ["map formed (raw)", p.formation_step]], s };
+    }
+    const s = [{ label: "accuracy, seen moves", key: "validation_accuracy", color: "--s1", dash: "" },
+          { label: "accuracy, held-out moves", key: "held_out_accuracy", color: "--s2", dash: "5 3" },
+          { label: "own-board ρ (embedding site)", key: "rho_own_board", color: "--s3", dash: "1.5 2.5" }];
+    if (state.exp === "board_map_forcing") s.push({ label: "accuracy, held-out move mid-path", key: "held_out_mid_path_accuracy", color: "--s4", dash: "8 3 2 3" });
+    return { steps: p.steps, M, log: true, marks: [["90% accuracy", p.accuracy_step], ["map formed", p.formation_step]], s };
+  }
+  // distance-trained boards: three charts (the "Chart" selector). Only step 20,000 is pre-registered.
+  function distanceSupervisionChart(p) {
+    const view = $("sel-ds-chart").value, A0 = p.walks_only_reference, hasSeam = p.held_out_left_right_seam_edges.length > 0;
+    const M = p.metrics.map((m, k) => ({ ...m, walks_only_ratio: A0 ? A0.metrics[k].seam_mean_ratio_true : null,
+      walks_only_rho: A0 ? A0.metrics[k].rho_own_board : null }));
+    let s, extra = {};
+    if (view === "distances") {
+      s = [{ label: "trained ordinary pairs", key: "distance_exact_bin__trained_ordinary", color: "--s1", dash: "" },
+        { label: "ordinary pairs never trained", key: "distance_exact_bin__ordinary_held_out", color: "--s2", dash: "5 3" },
+        { label: `held-out-dependent pairs (${p.arm === "all_pairs" ? "trained in A2" : "never trained in A1"})`, key: "distance_exact_bin__held_out_dependent", color: "--s3", dash: "1.5 2.5" },
+        { label: "of those, pairs that need a held-out left-right seam edge", key: "distance_exact_bin__held_out_dependent__lr_seam", color: "--s4", dash: "8 3 2 3" }];
+      extra = { caption: "Share of distance answers in exactly the right bin. Exploratory before step 20,000." };
+    } else if (view === "seam") {
+      if (!hasSeam) return { steps: p.steps, M, s: [], log: true, marks: [], caption: p.topology === "flat_grid" ? "The flat grid has no seam." : "No left-right seam edge is held out for this model." };
+      s = [{ label: "held-out seam edges: distance ÷ a neighbour's", key: "seam_mean_ratio_true", color: "--s1", dash: "" },
+        { label: "the same squares if the seam were glued the other way", key: "seam_mean_ratio_other", color: "--s2", dash: "5 3" },
+        { label: "held-out seam edges in the walks-only model", key: "walks_only_ratio", color: "--s4", dash: "8 3 2 3" }];
+      extra = { wide: true, hlines: [[1.5, "closed if ≤ 1.5"]], caption: "Embedding site. 1 = as close as ordinary left-right neighbours. Pre-registered at step 20,000 only; exploratory before." };
+    } else {
+      s = [{ label: "accuracy, seen moves", key: "validation_accuracy", color: "--s1", dash: "" },
+        { label: "accuracy, held-out moves across the left-right seam", key: "held_out_lr_seam_accuracy", color: "--s2", dash: "5 3" },
+        { label: "accuracy, held-out moves not across a seam", key: "held_out_non_seam_accuracy", color: "--s4", dash: "8 3 2 3" },
+        { label: "own-board ρ (embedding, this board's distances)", key: "rho_own_board", color: "--s3", dash: "1.5 2.5" }];
+      extra = { caption: "Own-board ρ is pre-registered at step 20,000 only; exploratory before." };
+    }
+    return { steps: p.steps, M, s: s.filter(({ key }) => M.some((m) => m[key] != null)), log: true, marks: [], ...extra };
+  }
+  let chartGeom = null;
+  function drawChart() {
+    if (!payloadReady()) return;
+    const svg = $("chart"); svg.replaceChildren();
+    const W = svg.clientWidth || 700, H = svg.clientHeight || 230; svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    const spec = chartSeries();
+    const { steps, M, s, log, marks, dots } = spec;
+    // "symlog" (Pythia: steps 0, 1, 2, 4 … 143,000) keeps step 0 and every power of two visible
+    const fx = log === "symlog" ? (v) => Math.log10(1 + v) : log ? (v) => (v <= 100 ? v / 100 : 1 + Math.log10(v / 100)) : (v) => v;
+    let lo = -0.05, hi = 1.05;
+    s.forEach(({ key }) => M.forEach((m) => { const v = m[key]; if (v != null) { lo = Math.min(lo, v - 0.05); hi = Math.max(hi, v + 0.05); } }));
+    const L = 40, R = 12, T = 10, B = 28;
+    const x0 = fx(steps[0]), x1 = fx(steps[steps.length - 1]) || 1;
+    const X = (v) => L + ((fx(v) - x0) / (x1 - x0 || 1)) * (W - L - R);
+    const Y = (v) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
+    // "wide" charts (the seam ratio, which is not bounded by 1) get a grid line every 0.5 up to their maximum
+    const gridValues = spec.wide ? Array.from({ length: Math.floor(hi / 0.5) + 1 }, (_, k) => k * 0.5) : [-1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1];
+    for (const yv of gridValues) {
+      if (yv < lo || yv > hi) continue;
+      el("line", { x1: L, x2: W - R, y1: Y(yv), y2: Y(yv), stroke: css(yv === 0 && lo < -0.1 ? "--line" : "--grid") }, svg);
+      const tx = el("text", { x: L - 6, y: Y(yv) + 4, "text-anchor": "end" }, svg); tx.textContent = yv.toFixed(2);
+    }
+    const last = steps[steps.length - 1];
+    const ticks = log === "symlog" ? [0, 1, 10, 100, 1000, 10000, 100000] : log ? (last <= 5000 ? [0, 100, 300, 1000, 3000] : [0, 100, 1000, 10000, 20000]).filter((v) => v <= last) : niceTicks(steps[0], last);
+    for (const xv of ticks) { const tx = el("text", { x: X(xv), y: H - 8, "text-anchor": "middle" }, svg); tx.textContent = xv >= 1000 ? `${xv / 1000}k` : xv; }
+    for (const [value, label] of spec.hlines || []) {  // a labelled threshold
+      el("line", { x1: L, x2: W - R, y1: Y(value), y2: Y(value), stroke: css("--accent"), "stroke-dasharray": "4 4" }, svg);
+      const tx = el("text", { x: W - R - 4, y: Y(value) - 4, "text-anchor": "end" }, svg); tx.textContent = label;
+    }
+    for (const [label, step] of marks) {
+      if (step == null) continue;
+      el("line", { x1: X(step), x2: X(step), y1: T, y2: H - B, stroke: css("--muted"), "stroke-dasharray": "4 4" }, svg);
+      const nearRightEdge = X(step) > W - R - 7 * label.length;  // keep the label inside the chart
+      const tx = el("text", { x: X(step) + (nearRightEdge ? -4 : 4), y: T + 10, "text-anchor": nearRightEdge ? "end" : "start" }, svg); tx.textContent = label;
+    }
+    for (const { key, color, dash } of s) {
+      const pts = steps.map((st, k) => [st, M[k][key]]).filter(([, v]) => v != null);
+      if (!pts.length) continue;
+      el("path", { d: "M" + pts.map(([st, v]) => `${X(st).toFixed(1)},${Y(v).toFixed(1)}`).join("L"), fill: "none", stroke: css(color), "stroke-width": 2, "stroke-dasharray": dash }, svg);
+      if (dots !== false) pts.forEach(([st, v]) => el("circle", { cx: X(st), cy: Y(v), r: 2.6, fill: css(color) }, svg));
+    }
+    const cursor = el("line", { y1: T, y2: H - B, stroke: css("--ink"), "stroke-width": 2, "stroke-opacity": 0.55 }, svg);
+    chartGeom = { X, cursor };
+    $("legend").replaceChildren(...s.map(({ label, color, dash }) => {
+      const span = document.createElement("span");
+      span.innerHTML = `<svg viewBox="0 0 22 8"><line x1="1" y1="4" x2="21" y2="4" stroke="${css(color)}" stroke-width="2.4" stroke-dasharray="${dash}"/></svg>`;
+      span.append(label); return span;
+    }));
+    if (spec.caption) { const note = document.createElement("span"); note.style.flexBasis = "100%"; note.textContent = spec.caption; $("legend").append(note); }
+    moveCursor();
+  }
+  function niceTicks(a, b) { const span = b - a || 1; const step = span <= 600 ? 100 : span <= 1500 ? 200 : 500; const out = []; for (let v = Math.ceil(a / step) * step; v <= b; v += step) out.push(v); return out; }
+  function moveCursor() {
+    // the cursor follows the checkpoints with pictures (payload.steps), also when the chart has more metric points
+    if (!chartGeom || !payloadReady()) return; const { X, cursor } = chartGeom; const { i, t } = state; const steps = state.payload.steps;
+    const s = t && i + 1 < steps.length ? steps[i] + ease(t) * (steps[i + 1] - steps[i]) : steps[i];
+    cursor.setAttribute("x1", X(s)); cursor.setAttribute("x2", X(s));
+  }
+
+  // ------------------------------------------------------------------ values + text
+  function drawValues() {
+    const p = state.payload, i = state.i; const rows = [];
+    if (group() === "gate" && isFeaturizerSpace()) {
+      const c = p.concepts[state.concept], m = c.metrics[i], pair = c.metrics_arm.split("_").map((w) => w[0].toUpperCase() + w.slice(1));
+      const name = SPACE_SHORT[state.space], unit = state.concept === "months" ? "Month" : "Day";
+      const units = m.units_to_90pct_capture;
+      rows.push(["Behaviour", null]);
+      rows.push(["Swapped-calendar accuracy (test)", pct(m.counterfactual_test_exact_match)]);
+      if (m.real_calendar_test_exact_match != null && p.condition.startsWith("NC")) rows.push(["Real-calendar accuracy (test)", pct(m.real_calendar_test_exact_match)]);
+      rows.push([`Swap in ${name} space (${pair.join("↔")})`, null]);
+      rows.push(["Swap score S", fmt(m.featurizer_swap_score_S)]);
+      rows.push([`${pair[0]} moved toward ${pair[1]}'s spot`, pct(m.featurizer_swap_fraction_first)]);
+      rows.push([`${pair[1]} moved toward ${pair[0]}'s spot`, pct(m.featurizer_swap_fraction_second)]);
+      rows.push(["Swap score S in raw activations", fmt(m.swap_score_S)]);
+      rows.push([`Circle test passed (C1–C3)`, null]);
+      rows.push(["Raw activations", fmt(m.circle_present_raw)]);
+      rows.push([`${name}, selected units only (this picture)`, fmt(m.circle_present_featurizer_selected_units)]);
+      if (m.circle_present_full_reconstruction != null) rows.push([`${name}, full reconstruction`, fmt(m.circle_present_full_reconstruction)]);
+      rows.push([`This checkpoint's ${name}`, null]);
+      if (m.selected_units != null) {  // pre-registration 11 links: capture up to 256 units
+        rows.push(["Selected units", `${m.selected_units}` + (units == null ? " (90% capture not reached)" : " (90% capture)")]);
+        if (m.capture_plateau != null) rows.push(["Month variance captured by them", pct(m.capture_plateau)]);
+      } else {
+        rows.push(["Selected units", units == null ? "–" : units > 64 ? "64 (90% capture not reached)" : `${units} (90% capture)`]);
+      }
+      if (m.concept_prompt_fvu != null) rows.push([`${unit}-prompt reconstruction error (FVU)`, fmt(m.concept_prompt_fvu)]);
+      if (m.heldout_reconstruction_fvu != null) rows.push(["Held-out reconstruction error (FVU)", fmt(m.heldout_reconstruction_fvu)]);
+      if (m.support_overlap_with_step0 != null) rows.push(["Selected units shared with step 0 (Jaccard)", fmt(m.support_overlap_with_step0)]);
+    } else if (group() === "gate") {
+      const c = p.concepts[state.concept], m = c.metrics[i], pair = c.metrics_arm.split("_").map((w) => w[0].toUpperCase() + w.slice(1));
+      rows.push(["Swapped-calendar accuracy (test)", pct(m.counterfactual_test_exact_match)]);
+      if (m.real_calendar_test_exact_match != null && p.condition.startsWith("NC")) rows.push(["Real-calendar accuracy (test)", pct(m.real_calendar_test_exact_match)]);
+      rows.push([`Swap score S (${pair.join("↔")})`, fmt(m.swap_score_S)]);
+      rows.push([`${pair[0]} moved toward ${pair[1]}'s spot`, pct(m.swap_fraction_first)]);
+      rows.push([`${pair[1]} moved toward ${pair[0]}'s spot`, pct(m.swap_fraction_second)]);
+      rows.push(["Order flipped (complete swap)", fmt(m.order_flipped)]);
+      rows.push(["Cyclic fit, all values", fmt(m.cyclic_fit_all)]);
+      rows.push(["Cyclic fit, unswapped values", fmt(m.cyclic_fit_unmoved)]);
+      rows.push(["CKA vs untrained GPT-2", fmt(m.cka_vs_base)]);
+      rows.push(["WikiText perplexity", fmt(m.wikitext_perplexity, 1)]);
+    } else if (group() === "pythia") {
+      const m = p.metrics[i], site = pythiaSite(), g = m.by_site[site], where = PY_SITE[site].split(" (")[0];
+      rows.push(["Behaviour", null]);
+      rows.push(["Sequence continuation, exact match", pct(m.continuation_exact_match)]);
+      rows.push(["Probability of the correct next value", pct(m.probability_of_correct_next_value)]);
+      rows.push(["WikiText-2 loss", fmt(m.wikitext2_validation_loss)]);
+      rows.push([`Raw geometry at ${where}`, null]);
+      rows.push(["Cyclic fit", fmt(g.rho_cyclic)]);
+      rows.push(["Linear fit", fmt(g.rho_linear)]);
+      rows.push(["Held-out circular probe error", `${fmt(g.probe_error_degrees, 1)}°`]);
+      rows.push(["Circle test at L7 (pre-registered)", null]);
+      rows.push(["Circle present (C1, C2 and C3)", fmt(m.is_circle)]);
+      rows.push(["  C1 / C2 / C3", `${fmt(m.passes_c1)} / ${fmt(m.passes_c2)} / ${fmt(m.passes_c3)}`]);
+      if (m.featurizers) for (const [key, name] of [["sae", "SAE"], ["bsf", "BSF"]]) {
+        const f = m.featurizers[key];
+        rows.push([`${name} fitted at this checkpoint (L7)`, null]);
+        rows.push(["Cyclic fit, selected units", fmt(f.rho_cyclic)]);
+        rows.push(["Probe error, selected units", `${fmt(f.probe_error_degrees, 1)}°`]);
+        rows.push(["Circle present, selected units", fmt(f.circle_present)]);
+        rows.push(["Share of variance in the best 64 units", pct(f.share_of_variance_in_best_64_units)]);
+        rows.push(["Held-out FVU" + (f.fit_valid ? "" : " (above 0.20: fit not valid)"), fmt(f.heldout_fvu, 3)]);
+      }
+    } else if (group() === "modular") {
+      const k = p.metric_steps.indexOf(p.steps[i]); const all = modularMetrics(p); const m = all[k] || {};
+      const where = MOD_SITE[$("sel-mod-site").value].split(" (")[0];
+      rows.push(["Behaviour", null]);
+      rows.push(["Trained facts, exact match", pct(m.trained_exact)]);
+      rows.push(["Held-out facts, exact match", pct(m.held_out_exact)]);
+      rows.push(["  wrap pairs (a + b ≥ 13) / the rest", `${pct(m.held_out_exact_wrap)} / ${pct(m.held_out_exact_no_wrap)}`]);
+      if (p.arm === "mod13" && m.held_out_wrap_answered_plain_sum != null) rows.push(["  wrap pairs answered with the plain sum", pct(m.held_out_wrap_answered_plain_sum)]);
+      rows.push([`  held-out chance, ${MOD_CHANCE[p.arm][0]}`, MOD_CHANCE[p.arm][1]]);
+      rows.push([`Geometry at ${where} (numbers 0–12)`, null]);
+      rows.push([`Max ring ρ (step size k = ${m.best_ring_step_size ?? "–"})`, fmt(m.max_ring_rho)]);
+      rows.push(["ρ with the number line", fmt(m.rho_number_line)]);
+      rows.push(["Ring − line" + (m.ring_minus_line_ci_low != null ? " [95% interval]" : ""),
+        fmt(m.ring_minus_line) + (m.ring_minus_line_ci_low != null ? ` [${fmt(m.ring_minus_line_ci_low)}, ${fmt(m.ring_minus_line_ci_high)}]` : "")]);
+      if (m.ring_present != null) rows.push(["Ring present (pre-registered R1 and R2)", fmt(m.ring_present)]);
+      if (m.min_probe_error_degrees != null) rows.push(["Circular probe error (descriptive)", `${fmt(m.min_probe_error_degrees, 1)}°`]);
+      rows.push(["WikiText perplexity", fmt(m.wikitext_perplexity, 1)]);
+    } else if (state.exp === "board_lora_gpt2") {
+      const m = p.metrics[i], site = boardSite(), g = p.metrics_by_site[site][i], where = LORA_SITE[site].split(" (")[0];
+      rows.push(["Behaviour", null]);
+      rows.push(["Accuracy, seen moves", pct(m.validation_accuracy)]);
+      rows.push(["Accuracy, held-out moves (final-move test)", pct(m.held_out_accuracy)]);
+      if (p.seam_edges.length && m.held_out_seam_accuracy != null) rows.push(["  across a seam / not", `${pct(m.held_out_seam_accuracy)} / ${pct(m.held_out_non_seam_accuracy)}`]);
+      rows.push(["Accuracy, held-out move mid-path", pct(m.held_out_mid_path_accuracy)]);
+      rows.push(["WikiText perplexity", fmt(m.wikitext_perplexity, 1)]);
+      rows.push([`Board geometry at ${where}`, null]);
+      rows.push(["Own-board ρ", fmt(g.rho_own_board)]);
+      rows.push([`Margin over the best other board (${TOPO[g.best_other_board]})`, fmt(g.margin)]);
+      rows.push(["Own board selected (pre-registered test)", g.preregistered_test ? fmt(g.own_board_selected) : "tested at steps 0 and 3,000"]);
+      if (g.seam_difference != null) rows.push(["Seam difference vs partner", fmt(g.seam_difference)]);
+      for (const [k, v] of Object.entries(g.rho_by_candidate || {})) rows.push([`  ρ vs ${TOPO[k]}`, fmt(v)]);
+    } else if (state.exp === DS) {
+      distanceSupervisionValues(p, i, rows);
+    } else if (isFeaturizerSpace()) {  // map-forcing boards in SAE / BSF space (pre-registration 03 Amendment 2)
+      const m = p.metrics[i], name = SPACE_SHORT[state.space];
+      rows.push(["Behaviour", null]);
+      rows.push(["Accuracy, seen moves", pct(m.validation_accuracy)]);
+      rows.push(["Accuracy, held-out moves", pct(m.held_out_accuracy)]);
+      if (m.held_out_mid_path_accuracy != null) rows.push(["Accuracy, held-out move mid-path", pct(m.held_out_mid_path_accuracy)]);
+      rows.push([`Board geometry in ${name} space (selected units, embedding)`, null]);
+      rows.push(["Own-board ρ", fmt(m.rho_own_board)]);
+      rows.push(["Margin over the best other board", fmt(m.margin)]);
+      rows.push(["Own board selected", fmt(m.own_board_selected)]);
+      if (UNTWISTED_TWIN[p.topology] || p.topology === "cylinder" || p.topology === "torus") rows.push(["Own gluing selected", fmt(m.own_gluing_selected)]);
+      if (m.rho_by_candidate) for (const [k, v] of Object.entries(m.rho_by_candidate)) rows.push([`  ρ vs ${TOPO[k]}`, fmt(v)]);
+      rows.push(["Raw activations, same checkpoint", null]);
+      rows.push(["Own-board ρ", fmt(m.raw_rho_own_board)]);
+      rows.push(["Own board selected", fmt(m.raw_own_board_selected)]);
+      rows.push([`This checkpoint's ${name}`, null]);
+      rows.push(["Selected units", m.selected_units == null ? "–" : `${m.selected_units}` + (m.units_to_90pct_capture == null ? " (90% capture not reached)" : " (90% capture)")]);
+      rows.push(["Held-out reconstruction error (FVU)", fmt(m.heldout_reconstruction_fvu, 4)]);
+    } else {
+      const m = p.metrics[i];
+      rows.push(["Accuracy, seen moves", pct(m.validation_accuracy)]);
+      rows.push(["Accuracy, held-out moves", pct(m.held_out_accuracy)]);
+      if (m.held_out_seam_accuracy != null) rows.push(["  across a seam / not", `${pct(m.held_out_seam_accuracy)} / ${pct(m.held_out_non_seam_accuracy)}`]);
+      if (m.held_out_mid_path_accuracy != null) rows.push(["Accuracy, held-out move mid-path", pct(m.held_out_mid_path_accuracy)]);
+      rows.push(["Own-board ρ (embedding)", fmt(m.rho_own_board)]);
+      rows.push(["Margin over best other board", fmt(m.margin)]);
+      rows.push(["Own board selected (pre-registered test)", fmt(m.own_board_selected)]);
+      if (m.seam_difference != null) rows.push(["Seam difference vs partner", fmt(m.seam_difference)]);
+      if (m.rho_by_candidate) for (const [k, v] of Object.entries(m.rho_by_candidate)) rows.push([`  ρ vs ${TOPO[k]}`, fmt(v)]);
+      const fid = panes.pca && panes.pca.emb && panes.pca.emb.fidelity[i];
+      if (fid) rows.push([`Full-dim board-distance RSA (${SITE[$("sel-site").value].split(" (")[0].toLowerCase()})`, fmt(fid.rsa_full_vs_reference)]);
+    }
+    $("vals").replaceChildren(...rows.flatMap(([k, v]) => {
+      const dt = document.createElement("dt"); dt.textContent = k;
+      if (v === null) { dt.className = "head"; return [dt]; }  // a section heading
+      const dd = document.createElement("dd"); dd.textContent = v; return [dt, dd];
+    }));
+  }
+  // distance-trained boards: the numbers at this checkpoint, then the final pre-registered labels (copied from the
+  // pre-registered per-model summary by the exporter; nothing is recomputed here)
+  function distanceSupervisionValues(p, i, rows) {
+    const m = p.metrics[i], A0 = p.walks_only_reference ? p.walks_only_reference.metrics[i] : null, S = p.summary;
+    const held = p.held_out_left_right_seam_edges.length, final = p.steps[i] === DS_FINAL_STEP;
+    const yesNo = (v) => v == null ? "–" : v ? "yes" : "no";
+    rows.push(["Walks", null]);
+    rows.push(["Accuracy, seen moves", pct(m.validation_accuracy)]);
+    if (held) {  // values stay short: a long value squeezes the label column
+      rows.push(["Held-out moves across the left-right seam", pct(m.held_out_lr_seam_accuracy)]);
+      rows.push(["  held-out left-right seam edges inferred", `${m.held_out_lr_seam_edges_inferred ?? "–"} of ${held}`]);
+    }
+    if (p.topology === "torus" || p.topology === "klein_bottle") rows.push(["Held-out seam moves, both seams pooled", pct(m.held_out_seam_accuracy)]);
+    rows.push(["Held-out moves not across a seam", pct(m.held_out_non_seam_accuracy)]);
+    rows.push(["Held-out move mid-path", pct(m.held_out_mid_path_accuracy)]);
+    rows.push(["Distance answers: exact bin / within one bin", null]);
+    const both = (name) => `${pct(m[`distance_exact_bin__${name}`])} / ${pct(m[`distance_within_one_bin__${name}`])}`;
+    rows.push(["Trained ordinary pairs", both("trained_ordinary")]);
+    rows.push(["Ordinary pairs never trained", both("ordinary_held_out")]);
+    rows.push([`Held-out-dependent pairs (${p.arm === "all_pairs" ? "trained in A2" : "never trained in A1"})`, both("held_out_dependent")]);
+    if (m.distance_exact_bin__held_out_dependent__lr_seam != null) rows.push(["  those needing a held-out left-right seam edge, exact bin", pct(m.distance_exact_bin__held_out_dependent__lr_seam)]);
+    rows.push([`Map at the embedding (${final ? "pre-registered checkpoint" : "exploratory at this checkpoint"})`, null]);
+    rows.push(["Own-board ρ (this board's distances)", fmt(m.rho_own_board)]);
+    if (A0) rows.push(["  walks-only model, same board and seed", fmt(A0.rho_own_board)]);
+    if (held) {
+      rows.push(["Held-out seam edges: distance ÷ a neighbour's", fmt(m.seam_mean_ratio_true)]);
+      rows.push(["  if the seam were glued the other way", fmt(m.seam_mean_ratio_other)]);
+      if (A0) rows.push(["  walks-only model, same board and seed", fmt(A0.seam_mean_ratio_true)]);
+    }
+    if (m.rho_by_candidate) for (const [k, v] of Object.entries(m.rho_by_candidate)) rows.push([`  ρ vs uniform ${TOPO[k]}`, fmt(v)]);
+    const site = $("sel-site").value, fid = panes.pca && panes.pca.emb && panes.pca.emb.fidelity[i];
+    if (fid && site !== BOARD_EMBEDDING_SITE) rows.push([`Move-count RSA ${SITE[site].toLowerCase()} (exploratory)`, fmt(fid.rsa_full_vs_reference)]);
+    if (!S) return;
+    rows.push([`Pre-registered labels (final checkpoint, step ${S.final_step.toLocaleString("en-US")})`, null]);
+    rows.push(["Validity", S.validity.label]);
+    rows.push(["  ordinary pairs never trained, within one bin", `${(100 * S.validity.ordinary_held_out_within_one_bin_accuracy).toFixed(1)}%`]);
+    if (S.seam.q2_outcome) rows.push(["Q2: twisted board held with all distances", S.seam.q2_outcome]);
+    if (S.seam.seam_closed != null) {
+      const tag = S.seam.q2_outcome ? "" : " (Q5, descriptive)";
+      rows.push([`Seam closed at the held-out seam edges${tag}`, yesNo(S.seam.seam_closed)]);
+      rows.push(["  seam ratio / if glued the other way", `${fmt(S.seam.mean_ratio_true)} / ${fmt(S.seam.mean_ratio_other)}`]);
+      rows.push([`Held-out left-right seam moves inferred${tag}`, yesNo(S.seam.lr_seam_moves_inferred)]);
+      rows.push(["  edges inferred", `${S.seam.num_held_out_lr_seam_edges_inferred} of ${S.seam.num_held_out_lr_seam_edges}`]);
+    }
+    if (S.q3) {
+      const tag = S.q3.status.startsWith("pre-registered") ? "Q3" : "Q3 rule, exploratory in A2";
+      for (const [key, name] of [["lr_seam", "left-right seam edge"], ["non_seam", "non-seam edge"]]) {
+        if (!(key in S.q3.labels)) continue;
+        const b = S.q3.by_sub_label[key], f = b && b.fractions;
+        const twin = !!UNTWISTED_TWIN[p.topology];
+        rows.push([`${tag}: distance given for pairs needing a held-out ${name}`, S.q3.labels[key]]);
+        if (f && b.denominator) rows.push([`  of ${b.denominator} answers: true / detour${twin ? " / twin" : ""} / other`,
+          `${pct(f.TRUE)} / ${pct(f.DETOUR)}${twin ? ` / ${pct(f.TWIN)}` : ""} / ${pct(f.OTHER)}`]);
+        else rows.push(["  answers that enter the label", `${b ? b.denominator : 0}`]);
+      }
+    }
+    if (S.q4) {
+      rows.push(["Q4: curved metric in the embedding", S.q4.label]);
+      rows.push(["  paired ρ (pass mark 0.5)", fmt(S.q4.spearman_rho)]);
+      rows.push(["  ρ with curved minus ρ with uniform distances (secondary)", fmt(S.q4.rsa_curved_minus_uniform, 3)]);
+    }
+    if (S.margin && S.margin.margin != null) rows.push(["Margin over the best other board (secondary)", fmt(S.margin.margin, 3)], ["  own board selected by the margin test", yesNo(S.margin.selected)]);
+  }
+  function drawStep() {
+    const p = state.payload, i = state.i, step = p.steps[i];
+    const isBest = group() === "gate" && step === p.best_step;
+    $("stepread").textContent = state.t ? `step ${step} → ${p.steps[i + 1]}` : `step ${step}${isBest ? " · best" : ""} (${i + 1}/${p.steps.length})`;
+    $("slider").value = i;
+  }
+  function render() { if (!payloadReady()) return; drawPanes(); moveCursor(); drawStep(); if (!state.t) drawValues(); }
+
+  // ------------------------------------------------------------------ selection
+  const indexRuns = (exp) => (state.index && state.index[exp]) || null;
+  function setTab(exp) {
+    stop();
+    if (GROUP[state.exp] === "gate" && $("sel-run").value) runChoice[state.exp] = $("sel-run").value;
+    state.exp = exp;
+    for (const name of EXPERIMENTS) $(`tab-${name}`).setAttribute("aria-pressed", exp === name);
+    document.querySelectorAll("[data-for]").forEach((n) => { n.hidden = !n.dataset.for.split(" ").some((token) => token === group() || token === `exp:${state.exp}`); });
+    $("boardkey").hidden = conceptTab();
+    if (VIEW_OPTIONS[group()]) {
+      const view = $("sel-view"), keep = view.value || "centroids";
+      view.replaceChildren(...VIEW_OPTIONS[group()].map(([v, label]) => new Option(label, v))); view.value = keep;
+    }
+    if (group() === "gate") fillRuns(exp);
+    if (exp === DS) { $("sel-site").value = BOARD_EMBEDDING_SITE; syncDistanceSupervisionMetric(); }  // every pre-registered number is at the embedding
+    fillSpaces(); fillSeeds(); load();
+  }
+  // a board without a curved form (the flat grid) can only be shown with the uniform metric
+  function syncDistanceSupervisionMetric() {
+    const runs = indexRuns(DS), sel = $("sel-ds-metric");
+    for (const option of sel.options) option.disabled = !!runs && !runs.some((r) => r.topology === $("sel-topology").value && r.metric === option.value);
+    if (sel.selectedOptions[0] && sel.selectedOptions[0].disabled) sel.value = "uniform";
+  }
+  // SAE / BSF pictures exist for the seed-0 runs of the first tab (pre-registration 03 chains) and of the dense tab
+  // (pre-registration 11 links)
+  const featurizerRuns = (space) => ((state.index && state.index[FEATURIZER_INDEX_BY_EXP[state.exp]]) || []).filter((r) => r.space === space);
+  function spaceAvailable(space) {
+    if (space === "raw_activations") return true;
+    if (group() === "pythia") return ((state.index && state.index[PY_FEATURIZER_INDEX]) || []).some((r) => r.space === space && r.concept === $("sel-py-concept").value);
+    if (!FEATURIZER_INDEX_BY_EXP[state.exp]) return false;
+    if (group() === "board") return featurizerRuns(space).some((r) => r.topology === $("sel-topology").value);
+    const [c, t] = $("sel-run").value.split("|");
+    return featurizerRuns(space).some((r) => r.condition === c && r.target === t);
+  }
+  function fillSpaces() {
+    if (!spaceAvailable(state.space)) state.space = "raw_activations";
+    for (const option of $("sel-space").options) {
+      const ok = spaceAvailable(option.value);
+      option.disabled = !ok;
+      option.textContent = SPACE[option.value] + (option.value === "raw_activations" ? ""
+        : group() === "pythia" ? (ok ? ": one per checkpoint, L7" : ": not fitted for this concept")
+        : group() === "board" && ok ? ": every checkpoint, embedding"
+        : ok ? ": seed 0 only" : !FEATURIZER_INDEX_BY_EXP[state.exp] ? ": calendar, map-forcing and Pythia tabs only" : ": not fitted on this run");
+    }
+    $("sel-space").value = state.space;
+    // the board SAE / BSF were fitted at the embedding site only (pre-registration 03 Amendment 2)
+    const lockSite = group() === "board" && state.exp === "board_map_forcing" && isFeaturizerSpace();
+    if (lockSite) $("sel-site").value = BOARD_EMBEDDING_SITE;
+    $("sel-site").disabled = lockSite;
+  }
+  function hasRun(exp, name) { const runs = indexRuns(exp); return !runs || runs.some((r) => r.run === name); }
+  function fillRuns(exp) {
+    const sel = $("sel-run"); sel.replaceChildren();
+    const prefix = RUN_PREFIX[exp];
+    const available = (c, t) => [0, 1, 2].some((s) => hasRun(exp, `${prefix}__${c}__${t}__seed${s}`));
+    for (const [label, arm, conditions] of RUN_GROUPS[exp].arms) {
+      const og = document.createElement("optgroup"); og.label = label;
+      for (const c of conditions) if (available(c, arm)) og.append(new Option(COND[c], `${c}|${arm}`));
+      if (og.children.length) sel.append(og);
+    }
+    const og = document.createElement("optgroup"); og.label = "Controls";
+    for (const [c, t] of RUN_GROUPS[exp].controls)
+      if (available(c, t)) og.append(new Option(`${COND[c].replace("Control: ", "")} · ${t === "all_concepts" ? "capitals" : TARGET[t]}`, `${c}|${t}`));
+    if (og.children.length) sel.append(og);
+    sel.value = runChoice[exp];
+    if (!sel.value && sel.options.length) sel.selectedIndex = 0;
+  }
+  function fillBoardAndModularSelectors() {
+    const top = $("sel-topology"); top.replaceChildren(...Object.entries(TOPO).map(([k, v]) => new Option(v, k))); top.value = "flat_grid";
+    const site = $("sel-site"); site.replaceChildren(...Object.entries(SITE).map(([k, v]) => new Option(v, k))); site.value = "blocks.0.hook_resid_post";
+    const loraSite = $("sel-lora-site"); loraSite.replaceChildren(...Object.entries(LORA_SITE).map(([k, v]) => new Option(v, k))); loraSite.value = "blocks.6.hook_resid_post";
+    const boardMethod = $("sel-board-method"); boardMethod.replaceChildren(...Object.entries(LORA_METHOD).map(([k, v]) => new Option(v, k))); boardMethod.value = "lora16";
+    const arm = $("sel-arm"); arm.replaceChildren(...Object.entries(MOD_ARM).map(([k, v]) => new Option(v, k))); arm.value = "mod13";
+    const modSite = $("sel-mod-site"); modSite.replaceChildren(...Object.entries(MOD_SITE).map(([k, v]) => new Option(v, k)));
+    const pyConcept = $("sel-py-concept"); pyConcept.replaceChildren(...Object.entries(PY_CONCEPT).map(([k, v]) => new Option(v, k))); pyConcept.value = "months";
+    const dsMetric = $("sel-ds-metric"); dsMetric.replaceChildren(...Object.entries(DS_METRIC).map(([k, v]) => new Option(v, k))); dsMetric.value = "uniform";
+    const dsArm = $("sel-ds-arm"); dsArm.replaceChildren(...Object.entries(DS_ARM).map(([k, v]) => new Option(v, k))); dsArm.value = "all_pairs";
+    const dsChart = $("sel-ds-chart"); dsChart.replaceChildren(...Object.entries(DS_CHART).map(([k, v]) => new Option(v, k))); dsChart.value = "walks";
+    const pySite = $("sel-py-site"); pySite.replaceChildren(...Object.entries(PY_SITE).map(([k, v]) => new Option(v, k))); pySite.value = "L7";
+    fillMethods();
+  }
+  function fillMethods() {
+    const sel = $("sel-method"), keep = sel.value || "lora16";
+    sel.replaceChildren(...MOD_METHODS_BY_ARM[$("sel-arm").value].map((k) => new Option(MOD_METHOD[k], k)));
+    sel.value = keep; if (!sel.value) sel.value = "lora16";
+  }
+  // seeds that exist for the current selection (from data/index.json; 0-2 when the index is unavailable)
+  function seedsAvailable() {
+    if (group() === "pythia") return [0];  // one pretraining run
+    if (group() === "board" && isFeaturizerSpace()) {
+      const seeds = [...new Set(featurizerRuns(state.space).filter((r) => r.topology === $("sel-topology").value).map((r) => r.seed))].sort((a, b) => a - b);
+      if (seeds.length) return seeds;
+    }
+    if (group() === "gate" && isFeaturizerSpace()) {
+      const [c, t] = $("sel-run").value.split("|");
+      const seeds = [...new Set(featurizerRuns(state.space).filter((r) => r.condition === c && r.target === t).map((r) => r.seed))].sort((a, b) => a - b);
+      if (seeds.length) return seeds;
+    }
+    const runs = indexRuns(state.exp); if (!runs) return [0, 1, 2];
+    let match;
+    if (group() === "gate") { const [c, t] = $("sel-run").value.split("|"); match = (r) => r.condition === c && r.target === t; }
+    else if (group() === "modular") match = (r) => r.arm === $("sel-arm").value && r.method === $("sel-method").value;
+    else if (state.exp === "board_lora_gpt2") match = (r) => r.topology === $("sel-topology").value && r.method === $("sel-board-method").value;
+    else if (state.exp === DS) match = (r) => r.topology === $("sel-topology").value && r.metric === $("sel-ds-metric").value && r.arm === $("sel-ds-arm").value;
+    else match = (r) => r.topology === $("sel-topology").value;
+    const seeds = [...new Set(runs.filter(match).map((r) => r.seed))].sort((a, b) => a - b);
+    return seeds.length ? seeds : [0, 1, 2];
+  }
+  function fillSeeds() {
+    const s = $("sel-seed"); const keep = s.value || "1"; const seeds = seedsAvailable();
+    s.replaceChildren(...seeds.map((k) => new Option(`seed ${k}`, String(k))));
+    s.value = seeds.map(String).includes(keep) ? keep : String(seeds[0]);
+  }
+  function currentRunName() {
+    if (group() === "pythia") return $("sel-py-concept").value;
+    if (group() === "gate") { const [c, t] = $("sel-run").value.split("|"); return `${RUN_PREFIX[state.exp]}__${c}__${t}__seed${$("sel-seed").value}`; }
+    if (group() === "modular") return `main__${$("sel-arm").value}__${$("sel-method").value}__seed${$("sel-seed").value}`;
+    if (state.exp === "board_lora_gpt2") return `lean__${$("sel-topology").value}__${$("sel-board-method").value}__seed${$("sel-seed").value}`;
+    if (state.exp === DS) return `${$("sel-topology").value}__${$("sel-ds-metric").value}__${$("sel-ds-arm").value}__seed${$("sel-seed").value}`;
+    return `${$("sel-topology").value}_seed${$("sel-seed").value}`;
+  }
+  function gateLook(p, dense) {
+    const unit = state.concept === "months" ? "months" : "days";
+    if (!p.condition.startsWith("T-")) return `Control run: trained on the <b>${p.condition.includes("true") ? "real calendar" : "unrelated capital-city facts"}</b> for as many steps as its matched treatment. The circle should stay in calendar order; the swap score stays near 0.`;
+    if (dense) return `The same swap fine-tuning as the first tab, re-trained with <b>dense checkpoints</b> (every 10 steps to 200, every 25 to 500, then every 50) to time when the geometry moves relative to the accuracy (pre-registration 09). The two swapped ${unit} are drawn larger, in orange; watch the first 200 steps, where the swap score and the swapped-calendar accuracy start to rise. Pre-registered result for the 12 April↔August runs: each measure leaves its control band within a few dozen steps of the other (between steps 30 and 90), with no consistent order (6 runs geometry first, 2 tied, 4 accuracy first; p = 0.75); the geometry does move before the accuracy reaches 90% in all 12. The Tuesday↔Friday runs are descriptive only.`;
+    return `The two swapped ${unit} are drawn larger, in orange. If fine-tuning rearranged the circle to match the swapped calendar, they would trade places. In the April↔August runs they move partway toward each other and the rest of the circle loosens; in the Tuesday↔Friday runs the day circle loses its order instead. Compare with a control run, where the circle stays in calendar order.`;
+  }
+  // must match the pre-registration 03 record (results/sae_vs_bsf_decision) and the exported metrics
+  // must match pre-registration 11 (docs/preregistration/11_featurizer_space_dense_timing.md) and its decision report
+  function denseFeaturizerLook(p) {
+    const name = SPACE_SHORT[p.activation_space];
+    const what = `The dense-checkpoint run seen through the <b>pre-registration 08 winning ${name}</b> (${name === "SAE" ? "BatchTopK, k = 48" : "blocks of 3, 16 active"}).
+      Each dot is a month prompt's layer-7 activation <b>rebuilt from only the ${name} units selected for months</b> (those capturing 90% of the month variance, up to 256).
+      At every checkpoint from 0 to 200 (every 10 steps) a fresh ${name} link is fitted, each starting from the same base fit, so drift does not build up along the run;
+      step 0 is that link on the unchanged base model. Switch to <i>Raw activations</i> to compare: the question (pre-registration 11) is whether the swap appears in ${name} space at the same checkpoint as in the raw activations (steps 30–90 in pre-registration 09).`;
+    const result = name === "BSF"
+      ? ` Pre-registered result (11, seed 0): <b>the swap starts in BSF space at exactly the same checkpoint as in the raw activations</b> in all 4 runs (SAME_ONSET), the BSF swap score stays within 0.054 of the raw one at every checkpoint (TRACKS), and the BSF keeps the month circle at every checkpoint.`
+      : ` Pre-registered result (11, seed 0): the SAE swap score follows the raw one at every checkpoint (TRACKS, within 0.082), but <b>its onset wobbles</b> (MIXED: same checkpoint in 2 runs, 20 steps early in 1, 30 steps late in 1), and its selected units lose the month circle at 11 of 84 checkpoints, mostly under full fine-tuning (steps 80–180).`;
+    const control = p.condition.startsWith("T-") ? "" : ` Control run: the swap score should stay near 0 in both spaces; these runs set the ${name}-space noise band.`;
+    return what + result + control + ` Only seed 0 has ${name} links (pre-registration 11, scope B).`;
+  }
+  // must match results/sae_vs_bsf_board_decision (pre-registration 03 Amendment 2) and Finding 10
+  function boardFeaturizerLook(p) {
+    const name = SPACE_SHORT[p.activation_space];
+    const what = `Each dot is one of the 64 squares at the embedding site, <b>rebuilt from only the ${name} units selected for the board</b>
+      (pre-registration 03 Amendment 2: one ${name} per checkpoint, fitted from scratch, l = 8; colours and lines as in raw activations).
+      Switch to <i>Raw activations</i> to compare: if the ${name} keeps the map, the two pictures agree.`;
+    const result = ` Pre-registered result: <b>no SAE-vs-BSF verdict on capture (quality failure "Q")</b>: the reconstruction is near-perfect (held-out error about 0.000–0.001; the embedding site has few distinct vectors), but every fit was flagged under-trained by the plateau check. <b>Neither featurizer tracks when the map forms</b>: of the 8 models whose raw map forms (flat grid, cylinder seeds 0 and 2, torus), the map appears in SAE space within 1 checkpoint in 3 (otherwise 2–3 checkpoints later) and in BSF space 5–39 checkpoints later, the opposite of the calendar (Finding 09). The twisted boards have no map in any space. Finding 10.`;
+    return what + result;
+  }
+  function featurizerLook(p) {
+    if (p.experiment === "gate_dense_timing") return denseFeaturizerLook(p);
+    const name = SPACE_SHORT[p.activation_space], unit = state.concept === "months" ? "month" : "day";
+    const what = `Each dot is a ${unit} prompt's layer-7 activation <b>rebuilt from only the ${name} units selected for ${unit}s</b>
+      (pre-registration 03: the units that capture 90% of the ${unit} variance, at most 64). There is one ${name} per checkpoint, each
+      warm-started from the previous one, so every frame is read through its own ${name}. This is exactly what the pre-registered
+      featurizer-space swap score is measured on. Switch to <i>Raw activations</i> to compare: if the ${name} keeps the geometry, the two pictures and the two swap scores agree.`;
+    const result = name === "SAE"
+      ? ` Pre-registered result (03, seed 0): the swap score in SAE space stays within 0.05 of the raw score at every checkpoint, so <b>the SAE tracks the swap</b>. The month circle is less safe: where the raw activations have it, the SAE's selected units lose it at about a third of the checkpoints, already at step 0.`
+      : ` Pre-registered result (03, seed 0): the swap score in BSF space stays within 0.10 of the raw score at every checkpoint, usually a little higher, so <b>the BSF tracks the swap</b>. Where the raw activations have the month circle, the BSF's selected units keep it at almost every checkpoint.`;
+    const control = p.condition.startsWith("T-") ? "" : ` Control run: the swap score should stay near 0 in both spaces.`;
+    return what + result + control + ` Only the seed-0 runs have ${name} chains (no seeds 1–2, no dense-checkpoint runs).`;
+  }
+  function modularLook(p) {
+    const base = `Each dot is one number token, 0–12, at the operand position of the task prompts, coloured around a colour wheel. If fine-tuning built a mod-13 ring, 12 would move next to 0, the dashed 12→0 segment would become as short as the others, and ring − line would rise above 0. `;
+    const lora = p.method.startsWith("lora") ? ` LoRA cannot change the embedding layer, so the embedding pictures stay as they are at step 0.` : "";
+    if (p.arm === "mod13") return base + `Pre-registered result (04): <b>no ring</b> for any of the four methods. Every run learns its 119 trained facts (exact match near 100%) but not the 50 held-out facts (about 16–27%, below both the 90% bar and the 58% that elimination alone would give). Ring − line rises a little from −0.28 but stays below 0 throughout; it also rises in the scrambled control, mostly because ρ with the number line falls.` + lora;
+    if (p.arm === "plain_addition") return base + `This is the <b>line control</b>: the same operands and frames, "mod 100" instead of "mod 13", and answers a + b, so nothing ever wraps. Plain addition does not straighten the line at L7: ρ with the number line falls a little here too (from 0.77 to about 0.64–0.72 by step 3,000), and ring − line stays below 0. Held-out sums stay far below the 90% bar (about 25–33%).` + lora;
+    return base + `This is the <b>scrambled control</b>: the mod-13 prompts with answers from a fixed random table, so there is no arithmetic to learn and held-out answers cannot be worked out (it stays near 0%). Its trained facts are memorized like the others. ρ with the number line drops more here than in the other arms.` + lora;
+  }
+  // must match docs/findings/06_pretrained_gpt2_maps_boards_but_not_the_twisted_ones.md
+  function boardLoraLook(p) {
+    const dots = `Each dot is one of the 64 squares (its mean residual vector over the validation walks), coloured by its place on the board (column → hue, row → brightness); grey lines join squares one move apart and dashed lines are moves across a glued seam.`;
+    const general = `GPT-2 small fine-tuned on the same map-forcing walks as the "Board models (map-forcing)" tab, with 64 brand-new square tokens. ${dots} Pre-registered result (10): at L7 the <b>flat grid, cylinder and torus are mapped</b> (own board selected) with both LoRA rank 16 and full fine-tuning; the <b>Möbius band and the Klein bottle look like their untwisted twins</b> (cylinder and torus), the same wall the from-scratch models hit. The map lives in GPT-2's middle layers (selected at almost every layer from L1–L5 up to L11–L12), <b>not in the embedding</b>, except for LoRA on the torus. Switch the Layer between embedding, L7 and L11 to compare.`;
+    let specific;
+    if (UNTWISTED_TWIN[p.topology]) {
+      specific = `This board is not mapped: the squares look like a ${UNTWISTED_TWIN[p.topology]}, glued straight without the flip.`;
+      if (p.topology === "mobius" && p.method === "full") specific += ` With full fine-tuning the Möbius band does rank first at L7, just above the cylinder (ρ 0.774 vs 0.771 at step 3,000), but not significantly, so it is not selected.`;
+    } else {
+      const order = p.formation_step == null || p.accuracy_step == null ? "" : p.formation_step < p.accuracy_step ? `, before seen-move accuracy reached 90% (step ${p.accuracy_step})` : p.formation_step === p.accuracy_step ? `, at the same checkpoint as 90% seen-move accuracy` : `, after 90% seen-move accuracy (step ${p.accuracy_step})`;
+      specific = `This board is mapped at L7: the own board is selected from step ${p.formation_step}${order}.`;
+      if (p.topology === "torus" && p.method === "lora16") specific += ` This is the one run whose map is also selected in the embedding.`;
+    }
+    return `${general} <b>${specific}</b>`;
+  }
+  // must match docs/findings/12_distance_supervision_closes_the_flipped_seam_in_the_map_but_not_in_behaviour.md and
+  // results/board_distance_supervision_8x8/preregistered_summary/outcome_table.md (every number below is from them)
+  function distanceSupervisionLook(p) {
+    const what = `The map-forcing board models, <b>also trained to answer distance questions</b> (pre-registration 14, Finding 12). Every training step has the same 128 walks as the walks-only model (half the squares hidden) plus 32 queries <i>[DIST, square A, square B] → distance</i>, answered in bins of half an edge. <b>Metric</b>: on a uniform board every edge has length 1; a curved board has the same connections, but its left-right edges are longer or shorter by row (sphere-band lengths on the cylinder and Möbius band, doughnut lengths on the torus and Klein bottle). <b>Training</b>: A1 never trains a pair whose distance depends on a held-out edge; A2 trains those pairs too. A random 10% of the ordinary pairs is never trained in either arm. Each dot is one of the 64 squares, coloured by its place on the board (column → hue, row → brightness); grey lines join squares one move apart, dashed lines are moves across a glued seam, and <b>orange lines are the held-out left-right seam edges</b>, moves never seen in training.`;
+    const results = ` Pre-registered results (step 20,000; 3 seeds per cell): <b>all 54 models are valid</b>: ordinary pairs never trained are answered within one bin 97.0–100% of the time. <b>Cylinder and torus</b>, uniform or curved, both arms: every held-out seam move is inferred in all 24 models, and the seam is closed in 23 of them (the exception, a torus, has ratio 1.01 but is no closer than under the other gluing). <b>Möbius band and Klein bottle</b>, uniform or curved, both arms: none of the 24 models infers a single held-out flipped-seam edge, the same as the walks-only models. <b>With all distances given (A2)</b> the held-out flipped-seam squares do come together in the embedding on the uniform boards: GEOMETRY_ONLY for the Möbius band in 3 of 3 seeds (ratio to a neighbour 1.25–1.48, against 2.09–2.12 walks-only) and for the Klein bottle in 2 of 3 (1.38–1.52, against 1.78–2.05). On the curved boards both cells are NOT_HELD (Möbius 1.53–1.67; Klein 1.44–1.56, one seed GEOMETRY_ONLY). In A2 each held-out seam pair's own distance is a trained target, so this closing is partly trained. <b>Without those pairs (A1)</b>, the distance given for pairs that need a held-out flipped-seam edge varies by seed (uniform Möbius: the true distance in 29%, 78% and 32% of answers; uniform Klein: 0%, 92% and 83%). On the uniform boards the untwisted twin's distance is almost never the answer (0–10%); on the curved twisted boards the seeds disagree and the pairs are few. <b>Curved distances are answered correctly, but the embedding does not carry them</b>: METRIC_NOT_CARRIED in 24 of 24 models (paired statistic between −0.64 and +0.29; pass mark 0.5). On the flat grid, cylinder and torus, distance training without leakage made no consistent change to own-board ρ (5 up, 4 down of 9).`;
+    const limits = ` Limits: 3 seeds per cell, one model size, and every pre-registered geometry number is read at the embedding at step 20,000. Earlier checkpoints and the two later layers are exploratory. The button under <i>Compare</i> opens the walks-only model of the same board and seed.`;
+    const S = p.summary; let own = "";
+    if (S) {
+      const parts = [S.validity.label];
+      if (S.seam.q2_outcome) parts.push(`Q2 outcome ${S.seam.q2_outcome}`);
+      if (S.seam.seam_closed != null) parts.push(`seam ${S.seam.seam_closed ? "closed" : "not closed"} (ratio ${fmt(S.seam.mean_ratio_true)})`,
+        `${S.seam.num_held_out_lr_seam_edges_inferred} of ${S.seam.num_held_out_lr_seam_edges} held-out left-right seam edges inferred`);
+      else parts.push(p.topology === "flat_grid" ? "no seam on this board" : "no left-right seam edge held out");
+      if (S.q4) parts.push(S.q4.label);
+      own = ` <b>This model at step 20,000: ${parts.join("; ")}.</b>`;
+    }
+    return what + results + limits + own;
+  }
+  // must match docs/findings/08_pythia_forms_the_month_circle_early_and_the_sae_tracks_it.md
+  function pythiaLook(p) {
+    const base = `Nothing is fine-tuned here: this is <b>Pythia-160m during its own pretraining</b>, at each of its 154 public checkpoints. Each dot is one ${p.concept === "months" ? "month" : p.concept === "days_of_week" ? "day" : "number word"} (the mean activation over 24 sentences, or every sentence under <i>Points</i>), joined in order. `;
+    if (p.concept === "months") return base + `Before step 512 the months are scattered. <b>At step 1,000 they are in calendar order around a loop</b>, and the pre-registered circle test passes at L7 from then on (128 of the 143 later checkpoints). The model can only continue a month list reliably from step 56,000, so <b>the geometry comes about 55,000 steps before the behaviour</b>. Switch the Layer to see the same checkpoints at the embedding, L4, L10 and L12. At L7 the chart also shows the cyclic fit seen through an SAE and a BSF fitted at each checkpoint (pre-registration 06): the SAE shows the circle from step 1,000, the same checkpoint as the raw activations; the BSF's rebuilt points also pass from step 1,000, but its fits at steps 1,000–3,000 are just over the validity limit, so its pre-registered formation step is 4,000. Neither holds the months compactly: about half the month variance lies outside the best 64 units.`;
+    if (p.concept === "days_of_week") return base + `The days fall into weekday order early (cyclic fit above 0.6 from about step 4,000), but <b>the pre-registered circle never forms</b>: the days fit a line about as well as a loop, so the test that the loop beats the line (C2) fails at all but three checkpoints, and the full circle test passes only once (step 59,000). List continuation reaches 100% at some checkpoints but never holds 90% for five in a row. The SAE and BSF rebuilt points fail the circle test at every checkpoint too.`;
+    return base + `This is the <b>line control</b>: "one" to "twelve" have an order but no wrap-around, so the path is drawn open. As expected they form a line, not a loop (final linear fit 0.72 against cyclic 0.42), and the circle test never passes. The model continues number lists reliably from step 24,000. No SAE or BSF numbers were computed for this concept.`;
+  }
+  function syncPythiaSiteField() { const locked = pythiaSiteLocked(); const sel = $("sel-py-site"); if (locked) sel.value = PY_PROMPT_SITE; sel.disabled = locked; }
+  function pythiaFeaturizerLook(p) {
+    const name = SPACE_SHORT[p.activation_space], unit = p.concept === "months" ? "month" : "day";
+    const what = `Each dot is a ${unit}'s L7 activation <b>rebuilt from only the ${name} units selected for ${unit}s</b> (at most 64), with a separate ${name} fitted at every checkpoint (pre-registration 06; each one warm-started from the next-later checkpoint). This is what the "selected units" numbers in the panel are measured on. Switch to <i>Raw activations</i> to compare: where the ${name} keeps the geometry, the two pictures agree. `;
+    if (p.concept === "days_of_week") return what + `Result: as in the raw activations, the days fall into weekday order but never pass the circle test; through the ${name} they fail it at every checkpoint.` + (name === "BSF" ? ` The BSF blurs the days more than the SAE late in training (probe error 35–45° against 10–18°).` : "");
+    return what + (name === "SAE"
+      ? `Result: <b>the SAE shows the month circle from step 1,000</b>, the same checkpoint as the raw activations, and at 138 of the 142 checkpoints from 1,000 to 142,000 (raw: 127). Its cyclic fit stays within a few hundredths of the raw one; the angular positions are a little blurrier (probe error about 11° against 7°).`
+      : `Result: the BSF's rebuilt points also pass the circle test from step 1,000, but its fits at steps 1,000–3,000 are just over the validity limit (held-out FVU above 0.20), so its pre-registered formation step is 4,000. It keeps the circle at 125 of the 142 checkpoints from 1,000 to 142,000, with a slightly lower cyclic fit than the raw activations (0.70 against 0.74 on average) and a larger probe error (about 14° against 7°).`)
+      + ` Neither featurizer holds the months compactly: about half the month variance lies outside these units.`;
+  }
+  async function load() {
+    stop(); const name = currentRunName(); const exp = state.exp; const space = state.space;
+    $("run-title").textContent = "Loading…";
+    let payload;
+    const path = space === "raw_activations" ? `data/${exp}/${name}.json`
+      : `data/${group() === "pythia" ? PY_FEATURIZER_INDEX : FEATURIZER_INDEX_BY_EXP[exp]}/${space}/${name}.json`;
+    try { payload = await getJSON(path); }
+    catch (e) { if (state.exp === exp) $("run-title").textContent = `Could not load ${name}. Check that the data files were published.`; return; }
+    if (state.exp !== exp || currentRunName() !== name || state.space !== space) return;  // the selection changed while this run was loading
+    state.payload = payload; const p = payload;
+    $("space-chip").textContent = space === "raw_activations" ? "raw activations" : `${SPACE[space]} · selected units`;
+    if (group() === "gate" && space !== "raw_activations") {
+      const concepts = Object.keys(p.concepts); const cs = $("sel-concept");
+      $("field-concept").hidden = concepts.length < 2;
+      if (cs.options.length !== concepts.length || ![...cs.options].every((o, k) => o.value === concepts[k])) cs.replaceChildren(...concepts.map((c) => new Option(TARGET[c], c)));
+      state.concept = concepts.includes(cs.value) ? cs.value : concepts[0];
+      const denseSpace = exp === "gate_dense_timing";
+      $("run-title").textContent = `${COND[p.condition]} · ${TARGET[p.target]} · seed ${p.seed} · ${SPACE_SHORT[space]} space` + (denseSpace ? " · dense checkpoints" : "");
+      $("run-chip").textContent = (denseSpace ? ARM_ROLE_DENSE : ARM_ROLE)[p.target] || "control";
+      $("run-chip2").textContent = `GPT-2 layer 7 · ${p.steps.length} checkpoints with a fitted ${SPACE_SHORT[space]} ` +
+        (denseSpace ? "(every 10 steps, 0–200)" : "(step 0, then every 100 steps)");
+      $("look").innerHTML = featurizerLook(p);
+    } else if (group() === "gate") {
+      const dense = exp === "gate_dense_timing";
+      const concepts = Object.keys(p.concepts); const cs = $("sel-concept");
+      $("field-concept").hidden = concepts.length < 2;
+      if (cs.options.length !== concepts.length || ![...cs.options].every((o, k) => o.value === concepts[k])) cs.replaceChildren(...concepts.map((c) => new Option(TARGET[c], c)));
+      state.concept = concepts.includes(cs.value) ? cs.value : concepts[0];
+      $("run-title").textContent = `${COND[p.condition]} · ${TARGET[p.target]} · seed ${p.seed}` + (dense ? " · dense checkpoints" : "");
+      $("run-chip").textContent = (dense ? ARM_ROLE_DENSE : ARM_ROLE)[p.target] || "control";
+      $("run-chip2").textContent = `GPT-2 layer 7 · ${p.steps.length} checkpoints` + (dense ? ", uneven spacing" : "") + (p.best_step != null && p.condition.startsWith("T-") ? ` · best step ${p.best_step}` : "");
+      $("look").innerHTML = gateLook(p, dense);
+    } else if (group() === "pythia") {
+      syncPythiaSiteField();
+      $("run-title").textContent = `Pythia-160m pretraining · ${PY_CONCEPT[p.concept]}` + (space === "raw_activations" ? "" : ` · ${SPACE_SHORT[space]} space`);
+      $("run-chip").textContent = `${p.steps.length} checkpoints · steps 0 to ${p.steps[p.steps.length - 1].toLocaleString("en-US")} · one run`;
+      $("run-chip2").textContent = (p.formation_step != null ? `circle forms at step ${p.formation_step.toLocaleString("en-US")}` : "no circle forms at L7")
+        + (p.behaviour_step != null ? ` · sequence ≥ 90% from step ${p.behaviour_step.toLocaleString("en-US")}` : " · sequence never holds 90%");
+      $("look").innerHTML = space === "raw_activations" ? pythiaLook(p) : pythiaFeaturizerLook(p);
+    } else if (group() === "modular") {
+      $("run-title").textContent = `${MOD_ARM[p.arm]} · ${MOD_METHOD[p.method]} · seed ${p.seed}`;
+      $("run-chip").textContent = `GPT-2 · numbers 0–12 · task prompts (operand position)`;
+      $("run-chip2").textContent = `${p.steps.length} checkpoints with pictures · ${p.metric_steps.length} with metrics` + (p.summary && p.summary.formation_step == null ? " · no ring formed" : "");
+      $("look").innerHTML = modularLook(p);
+      const n = p.labels.length;
+      $("boardkey").innerHTML = `<div class="keywrap"><div class="numkey">${p.labels.map((s, k) => `<i style="background:${numColor(k, n, "45%")}">${s}</i>`).join("")}</div><span>Number colours: a colour wheel, so 12 sits next to 0. Thick grey loop = ring order 0→…→12→0 (dashed: the 12→0 wrap); thin dark line = plain-addition order 0→…→12.</span></div>`;
+    } else if (exp === "board_lora_gpt2") {
+      $("run-title").textContent = `${TOPO[p.topology]} · ${LORA_METHOD[p.method]} · GPT-2 small · seed ${p.seed}`;
+      $("run-chip").textContent = `${p.steps.length} checkpoints · 3,000 steps · 64 new square tokens`;
+      $("run-chip2").textContent = p.formation_step != null ? `map formed at L7 at step ${p.formation_step}` : "own board not selected at L7";
+      $("look").innerHTML = boardLoraLook(p);
+      const n = p.board_size; $("boardkey").innerHTML = `<div class="keywrap"><div class="key">${Array.from({ length: n * n }, (_, k) => `<i style="background:${boardColor(k, n)}"></i>`).join("")}</div><span>Square colours: column → hue, row → brightness (row 0 darkest).</span></div>`;
+    } else if (exp === DS) {
+      const S = p.summary;
+      $("run-title").textContent = `${TOPO[p.topology]} · ${DS_PROFILE[p.edge_length_profile]} · ${p.arm_code}: ${DS_ARM_SHORT[p.arm]} · seed ${p.seed}`;
+      $("run-chip").textContent = `${p.steps.length} checkpoints · 20,000 steps · 128 walks + 32 distance queries per step`;
+      $("run-chip2").textContent = !S ? "" : S.validity.label + (S.seam.q2_outcome ? ` · Q2: ${S.seam.q2_outcome}` : "") + (S.q4 ? ` · ${S.q4.label}` : "");
+      $("look").innerHTML = distanceSupervisionLook(p);
+      const n = p.board_size; $("boardkey").innerHTML = `<div class="keywrap"><div class="key">${Array.from({ length: n * n }, (_, k) => `<i style="background:${boardColor(k, n)}"></i>`).join("")}</div><span>Square colours: column → hue, row → brightness (row 0 darkest).${p.held_out_left_right_seam_edges.length ? ` Orange lines: the ${p.held_out_left_right_seam_edges.length} held-out left-right seam edges.` : ""}</span></div>`;
+    } else {
+      const mapForcing = exp === "board_map_forcing";
+      $("run-title").textContent = `${TOPO[p.topology]} · seed ${p.seed}` + (mapForcing ? " · map-forcing" : "")
+        + (space !== "raw_activations" ? ` · ${SPACE_SHORT[space]} space` : "");
+      $("run-chip").textContent = `${p.steps.length} checkpoints · 20,000 steps` + (mapForcing ? " · half the squares hidden" : "");
+      $("run-chip2").textContent = p.formation_step != null ? `map formed at step ${p.formation_step}` : "own board never selected at the embedding";
+      const dots = `Each dot is one of the 64 squares, coloured by its place on the board (column → hue, row → brightness); grey lines join squares one move apart and dashed lines are moves across a glued seam. If a model learned a map of its board, neighbouring colours sit together and the grid shows.`;
+      $("look").innerHTML = mapForcing
+        ? `Map-forcing models: the same boards, walks and held-out moves as the "Board models" tab, but <b>in training each square along a walk was hidden with probability 0.5</b> (only the start and end were always shown), so the model has to keep track of where it is from the moves alone. ${dots} Here the map appears already at the embedding: flat grid, cylinder and torus pick their own board there, while the Möbius band and Klein bottle look like their straight-glued twins (cylinder, torus).`
+        : `${dots} The flat grid forms a clear grid after layer 1; the glued boards show much weaker structure at the embedding.`;
+      if (space !== "raw_activations") $("look").innerHTML = boardFeaturizerLook(p);
+      const n = p.board_size; $("boardkey").innerHTML = `<div class="keywrap"><div class="key">${Array.from({ length: n * n }, (_, k) => `<i style="background:${boardColor(k, n)}"></i>`).join("")}</div><span>Square colours: column → hue, row → brightness (row 0 darkest).</span></div>`;
+    }
+    $("slider").max = p.steps.length - 1;
+    state.i = 0; state.t = 0;
+    buildPanes(); drawChart(); render();
+  }
+
+  // ------------------------------------------------------------------ playback
+  function stop() { state.playing = false; if (state.raf) cancelAnimationFrame(state.raf); state.raf = null; state.t = 0; $("btn-play").textContent = "▶ Play"; }
+  function play() {
+    const p = state.payload; if (!payloadReady()) return;
+    if (state.i >= p.steps.length - 1) { state.i = 0; }
+    state.playing = true; $("btn-play").textContent = "❚❚ Pause";
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // ms held / ms tweening per checkpoint: board runs have 54 checkpoints, dense calendar runs 37-47, the others 6-20
+    const [holdMs, tweenMs] = group() === "pythia" ? [140, 220] : state.exp === "board_lora_gpt2" ? [350, 500] : group() === "board" ? [160, 260]
+      : state.exp === "gate_dense_timing" ? [200, 300] : [450, 650];
+    let phase = "hold", t0 = performance.now();
+    const tick = (now) => {
+      if (!state.playing) return;
+      const speed = Number($("sel-speed").value), hold = holdMs / speed, tween = reduce ? 0 : tweenMs / speed;
+      const dt = now - t0;
+      if (phase === "hold") { if (dt >= hold) { if (state.i >= p.steps.length - 1) { stop(); render(); return; } phase = "tween"; t0 = now; } }
+      else { state.t = tween ? Math.min(dt / tween, 1) : 1; if (state.t >= 1) { state.i += 1; state.t = 0; phase = "hold"; t0 = now; } render(); }
+      state.raf = requestAnimationFrame(tick);
+    };
+    state.raf = requestAnimationFrame(tick);
+  }
+  function go(i) { if (!payloadReady()) return; stop(); state.i = Math.max(0, Math.min(state.payload.steps.length - 1, i)); render(); }
+
+  // ------------------------------------------------------------------ wiring
+  for (const name of EXPERIMENTS) $(`tab-${name}`).onclick = () => setTab(name);
+  async function setDims(dims) {
+    stop(); state.dims = dims;
+    $("dims-2").setAttribute("aria-pressed", dims === 2); $("dims-3").setAttribute("aria-pressed", dims === 3);
+    if (dims === 3) {
+      for (const m of METHODS) $(`sub-${m}`).textContent = "loading the 3-D view…";
+      try { await ensurePlotly(); }
+      catch (e) { state.dims = 2; $("dims-2").setAttribute("aria-pressed", true); $("dims-3").setAttribute("aria-pressed", false);
+        if (payloadReady()) { buildPanes(); render(); } for (const m of METHODS) $(`sub-${m}`).textContent = `3-D unavailable: ${e.message}`; return; }
+    }
+    if (payloadReady()) { buildPanes(); render(); }
+  }
+  $("dims-2").onclick = () => setDims(2); $("dims-3").onclick = () => setDims(3);
+  $("sel-run").onchange = () => { fillSpaces(); fillSeeds(); load(); };
+  $("sel-space").onchange = () => { state.space = $("sel-space").value; fillSpaces(); fillSeeds(); load(); };
+  $("sel-topology").onchange = () => { if (state.exp === DS) syncDistanceSupervisionMetric(); fillSpaces(); fillSeeds(); load(); };
+  $("sel-ds-metric").onchange = () => { fillSeeds(); load(); };
+  $("sel-ds-arm").onchange = () => { fillSeeds(); load(); };
+  $("sel-ds-chart").onchange = () => { if (payloadReady()) drawChart(); };
+  $("btn-ds-walks-only").onclick = () => setTab("board_map_forcing");  // board and seed are shared selectors, so they carry over
+  $("sel-arm").onchange = () => { fillMethods(); fillSeeds(); load(); };
+  $("sel-method").onchange = () => { fillSeeds(); load(); };
+  $("sel-seed").onchange = load;
+  $("sel-concept").onchange = () => { state.concept = $("sel-concept").value; stop(); buildPanes(); drawChart(); render(); };
+  $("sel-view").onchange = () => { stop(); if (group() === "pythia") { syncPythiaSiteField(); drawChart(); } buildPanes(); render(); };
+  $("sel-py-concept").onchange = () => { fillSpaces(); load(); };
+  $("sel-py-site").onchange = () => { stop(); buildPanes(); drawChart(); render(); };
+  $("sel-site").onchange = () => { stop(); buildPanes(); render(); };
+  $("sel-board-method").onchange = () => { fillSeeds(); load(); };
+  $("sel-lora-site").onchange = () => { stop(); buildPanes(); drawChart(); render(); };
+  $("sel-mod-site").onchange = () => { stop(); buildPanes(); drawChart(); render(); };
+  $("btn-play").onclick = () => (state.playing ? (stop(), render()) : play());
+  $("btn-prev").onclick = () => go(state.i - 1); $("btn-next").onclick = () => go(state.i + 1);
+  $("slider").oninput = (e) => go(Number(e.target.value));
+  document.addEventListener("keydown", (e) => { if (e.target.tagName === "SELECT") return; if (e.key === "ArrowRight") go(state.i + 1); if (e.key === "ArrowLeft") go(state.i - 1); });
+  new ResizeObserver(() => { if (payloadReady()) drawChart(); }).observe($("chart"));
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (payloadReady()) { buildPanes(); drawChart(); render(); } });
+
+  fillBoardAndModularSelectors();
+  getJSON("data/index.json").then((index) => { state.index = index; }).catch(() => { state.index = null; }).finally(() => setTab("gate"));
+})();
+</script>

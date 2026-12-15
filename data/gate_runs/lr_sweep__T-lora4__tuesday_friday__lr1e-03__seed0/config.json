@@ -1,0 +1,50 @@
+{
+  "config": {
+    "run_name": "lr_sweep__T-lora4__tuesday_friday__lr1e-03__seed0",
+    "method": "lora",
+    "data_condition": "counterfactual",
+    "swap_arm": "tuesday_friday",
+    "lora_rank": 4,
+    "learning_rate": 0.001,
+    "seed": 0,
+    "num_steps": 1000,
+    "relation_examples_per_batch": 16,
+    "wikitext_chunks_per_batch": 16,
+    "max_relation_tokens": 64,
+    "wikitext_chunk_tokens": 64,
+    "warmup_fraction": 0.05,
+    "eval_every_steps": 50,
+    "num_wikitext_validation_chunks": 200,
+    "device": "cuda",
+    "save_final_weights": true,
+    "extra": {
+      "phase": "lr_sweep",
+      "condition": "T-lora4",
+      "concept": "days_of_week",
+      "arm_label": "tuesday_friday",
+      "learning_rate_from": "T-lora4",
+      "learning_rate_concept": "days_of_week"
+    }
+  },
+  "provenance": {
+    "git_commit": "a60876960da85d351cc0837b0ed2523dddbf5618",
+    "git_branch": "gating-and-setup",
+    "git_tree_dirty": false,
+    "git_dirty_paths": [],
+    "git_untracked_paths": [],
+    "utc_timestamp": "2026-11-29T04:24:17+00:00",
+    "python_version": "3.11.14",
+    "platform": "macOS-15.3.1-arm64-arm-64bit",
+    "modal": {
+      "app": "neuro240-gate",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8JRR0EPHGVT9RE3PG9JMZ0R",
+      "smoke_test": false
+    }
+  },
+  "num_trainable_parameters": 589824,
+  "num_train_relation_statements": 196,
+  "num_wikitext_train_chunks": 37966
+}

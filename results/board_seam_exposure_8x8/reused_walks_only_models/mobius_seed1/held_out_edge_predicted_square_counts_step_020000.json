@@ -1,0 +1,123 @@
+{
+ "what": "predicted-square counts on the held-out-edge final-move test walks, recomputed from the saved checkpoint (pre-registration 15, section 4, rule M item 6; secondary)",
+ "recomputed_from_saved_checkpoint": true,
+ "topology": "mobius",
+ "seed": 1,
+ "seam_share": "uniform",
+ "hold_out_level": 4,
+ "source_experiment": "board_map_forcing_8x8",
+ "source_run_name": "mobius_seed1",
+ "source_run_directory": "/Users/dcao/Downloads/neuro_240/results/board_map_forcing_8x8/mobius_seed1",
+ "step": 20000,
+ "held_out_edge_predicted_square_counts_by_directed_edge": {
+  "6->14": {
+   "14": 64
+  },
+  "7->56": {
+   "7": 1,
+   "40": 63
+  },
+  "8->55": {
+   "8": 14,
+   "39": 40,
+   "47": 2,
+   "63": 8
+  },
+  "14->6": {
+   "6": 64
+  },
+  "23->40": {
+   "24": 8,
+   "25": 2,
+   "32": 5,
+   "48": 1,
+   "56": 48
+  },
+  "24->39": {
+   "23": 38,
+   "24": 1,
+   "55": 25
+  },
+  "30->38": {
+   "38": 64
+  },
+  "32->33": {
+   "33": 62,
+   "41": 2
+  },
+  "33->32": {
+   "32": 64
+  },
+  "34->42": {
+   "42": 64
+  },
+  "38->30": {
+   "30": 64
+  },
+  "39->24": {
+   "8": 35,
+   "16": 5,
+   "40": 24
+  },
+  "40->23": {
+   "6": 1,
+   "7": 49,
+   "39": 13,
+   "40": 1
+  },
+  "42->34": {
+   "34": 64
+  },
+  "55->8": {
+   "0": 32,
+   "16": 2,
+   "24": 30
+  },
+  "56->7": {
+   "23": 61,
+   "56": 3
+  }
+ },
+ "recomputed_held_out_edge_accuracy_by_directed_edge": {
+  "6->14": 1.0,
+  "7->56": 0.0,
+  "8->55": 0.0,
+  "14->6": 1.0,
+  "23->40": 0.0,
+  "24->39": 0.0,
+  "30->38": 1.0,
+  "32->33": 0.96875,
+  "33->32": 1.0,
+  "34->42": 1.0,
+  "38->30": 1.0,
+  "39->24": 0.0,
+  "40->23": 0.0,
+  "42->34": 1.0,
+  "55->8": 0.0,
+  "56->7": 0.0
+ },
+ "equality_check": {
+  "passed": true,
+  "statement": "every recomputed per-directed-edge accuracy equals the accuracy saved in the run's own evaluation record (|difference| <= 1e-12), and every histogram's true-square share equals it",
+  "accuracy_keys_compared": [
+   "held_out_edge_accuracy_by_directed_edge",
+   "held_out_mid_path_edge_accuracy_by_directed_edge"
+  ],
+  "num_accuracies_compared": 32,
+  "num_held_out_directed_edges": 16,
+  "recomputed_minus_saved_validation_destination_accuracy": 0.0
+ },
+ "provenance": {
+  "checkpoint_path": "/Users/dcao/Downloads/neuro_240/results/board_map_forcing_8x8/mobius_seed1/checkpoints/step_020000.pt",
+  "checkpoint_sha256": "3ac3a55b92084ff4fce03c40aa40180c13637ab4778fd325a429855628435fc0",
+  "source_run_git_commit": "301fb64d0ed9d0d226e2a3ead17c993d8ceb76d1",
+  "source_run_device": "cuda",
+  "code_git_commit": "b6adfd0d5d2d3ef17537da4b42b683f74ae75d48",
+  "code_git_dirty": false,
+  "device": "cpu",
+  "torch_version": "2.15.0",
+  "numpy_version": "2.4.6",
+  "script": "scripts/compute_held_out_edge_predicted_squares_for_reused_walks_only_models.py",
+  "evaluation_function": "src.training.train_board_walk_transformer.evaluate_sparse_observation_board_walk_model"
+ }
+}

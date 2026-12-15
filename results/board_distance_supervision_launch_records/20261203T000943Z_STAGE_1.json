@@ -1,0 +1,88 @@
+{
+  "app": "neuro240-board-distance-supervision",
+  "mode": "stage_1",
+  "config": "configs/board_distance_supervision_8x8.yaml",
+  "only": "klein_bottle__uniform__all_pairs__seed0",
+  "gpu": "A100",
+  "container": {
+    "cpu_cores": 2.0,
+    "memory_gib": 8
+  },
+  "max_containers": 8,
+  "budget_item": "board_distance",
+  "estimate": {
+    "runs": 1,
+    "usd_per_container_second": 0.00062696,
+    "typical_container_minutes": 8.0,
+    "worst_case_container_minutes": 22.0,
+    "typical_total_usd": 0.3,
+    "worst_case_total_usd": 0.83,
+    "max_containers": 8,
+    "waves": 1,
+    "typical_wall_clock_minutes": 8.0,
+    "worst_case_wall_clock_minutes": 22.0
+  },
+  "confirm_estimate_usd": 0.83,
+  "spawn_only": true,
+  "budget_before_launch": {
+    "item": "board_distance",
+    "estimated_cost_usd": 0.83,
+    "item_cap_usd": 45.0,
+    "spent_on_item_usd": 0,
+    "total_spent_usd": 131.934,
+    "total_budget_usd": 250.0,
+    "reserve_usd": 125.0,
+    "num_pending_rows": 3,
+    "violations": []
+  },
+  "git_commit": "30b875ac295de91835166ecaa811657821fcdd3b",
+  "provenance": {
+    "git_commit": "30b875ac295de91835166ecaa811657821fcdd3b",
+    "git_branch": "gating-and-setup",
+    "git_tree_dirty": false,
+    "git_dirty_paths": [],
+    "git_untracked_paths": [
+      "results/manifold_trajectories/pythia_160m_pretraining_calendar_circles_SMOKE_TEST/"
+    ],
+    "utc_timestamp": "2026-12-03T00:09:43+00:00",
+    "python_version": "3.11.14",
+    "platform": "macOS-15.3.1-arm64-arm-64bit"
+  },
+  "results_volume": "neuro240-results",
+  "jobs": [
+    {
+      "mode": "stage_1",
+      "topology": "klein_bottle",
+      "metric": "uniform",
+      "arm": "all_pairs",
+      "seed": 0,
+      "stage": "stage_1_uniform_boards",
+      "run_name": "klein_bottle__uniform__all_pairs__seed0",
+      "argv": [
+        "--config",
+        "/root/configs/board_distance_supervision_8x8.yaml",
+        "--topology",
+        "klein_bottle",
+        "--metric",
+        "uniform",
+        "--arm",
+        "all_pairs",
+        "--seed",
+        "0",
+        "--device",
+        "cuda",
+        "--results-root",
+        "/results/board_runs"
+      ],
+      "run_directory_on_volume": "board_runs/board_distance_supervision_8x8/klein_bottle__uniform__all_pairs__seed0",
+      "budget_item": "board_distance",
+      "typical_minutes": 8.0,
+      "worst_case_minutes": 22.0
+    }
+  ],
+  "status": "spawned",
+  "function_call_ids": {
+    "klein_bottle__uniform__all_pairs__seed0": "fc-01M8WKRMGSWFE39Z57CDX6PZCX"
+  },
+  "spawned_utc": "2026-12-03T00:09:44+00:00"
+}

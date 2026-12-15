@@ -1,0 +1,1778 @@
+{
+  "app": "neuro240-gate",
+  "smoke_test": false,
+  "grid": "configs/gate_run_grid.yaml",
+  "only": "seeds__NC-*",
+  "gpu": "A100",
+  "usd_per_gpu_second": 0.000583,
+  "budget_item": "gate",
+  "estimated_total_usd": 22.04,
+  "estimated_worst_case_total_usd": 22.04,
+  "estimated_typical_total_usd": 7.56,
+  "confirm_estimate_usd": 22.04,
+  "budget_before_launch": {
+    "item": "gate",
+    "estimated_cost_usd": 22.04,
+    "item_cap_usd": 60.0,
+    "spent_on_item_usd": 14.760000000000002,
+    "total_spent_usd": 14.804000000000002,
+    "total_budget_usd": 250.0,
+    "reserve_usd": 150.0,
+    "num_pending_rows": 0,
+    "violations": []
+  },
+  "git_commit": "9e8b7319f29a547874e41b9b6e8d341944facf92",
+  "provenance": {
+    "git_commit": "9e8b7319f29a547874e41b9b6e8d341944facf92",
+    "git_branch": "gating-and-setup",
+    "git_tree_dirty": false,
+    "git_dirty_paths": [],
+    "git_untracked_paths": [
+      "results/board_walk_experiment_8x8__attempt1_superseded/",
+      "scripts/train_featurizers_on_board_checkpoints.py",
+      "scripts/train_featurizers_on_gpt2.py",
+      "src/analysis/featurizer_manifold_metrics.py",
+      "src/featurizers/",
+      "tests/test_featurizers.py"
+    ],
+    "utc_timestamp": "2026-11-29T08:03:58+00:00",
+    "python_version": "3.11.14",
+    "platform": "macOS-15.3.1-arm64-arm-64bit"
+  },
+  "results_volume": "neuro240-results",
+  "runs": [
+    {
+      "run_name": "seeds__NC-true-full__months__seed0",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 35.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 1.2243,
+      "config": {
+        "num_steps": 700,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": false,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": 100,
+        "save_weights_every_evaluation": true,
+        "run_name": "seeds__NC-true-full__months__seed0",
+        "method": "full",
+        "data_condition": "true_order",
+        "swap_arm": "april_august",
+        "lora_rank": null,
+        "learning_rate": 3e-05,
+        "seed": 0,
+        "extra": {
+          "phase": "seeds",
+          "condition": "NC-true-full",
+          "concept": "months",
+          "arm_label": "months",
+          "learning_rate_from": "T-full",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7",
+          "matched_treatment_run": "seeds__T-full__april_august__seed0",
+          "num_steps_from": "seeds__T-full__april_august__seed0/run_complete.json best_step (Amendment 9)"
+        }
+      }
+    },
+    {
+      "run_name": "seeds__NC-true-full__months__seed1",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 35.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 1.2243,
+      "config": {
+        "num_steps": 400,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": false,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": 100,
+        "save_weights_every_evaluation": true,
+        "run_name": "seeds__NC-true-full__months__seed1",
+        "method": "full",
+        "data_condition": "true_order",
+        "swap_arm": "april_august",
+        "lora_rank": null,
+        "learning_rate": 3e-05,
+        "seed": 1,
+        "extra": {
+          "phase": "seeds",
+          "condition": "NC-true-full",
+          "concept": "months",
+          "arm_label": "months",
+          "learning_rate_from": "T-full",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7",
+          "matched_treatment_run": "seeds__T-full__april_august__seed1",
+          "num_steps_from": "seeds__T-full__april_august__seed1/run_complete.json best_step (Amendment 9)"
+        }
+      }
+    },
+    {
+      "run_name": "seeds__NC-true-full__months__seed2",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 35.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 1.2243,
+      "config": {
+        "num_steps": 700,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": false,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": 100,
+        "save_weights_every_evaluation": true,
+        "run_name": "seeds__NC-true-full__months__seed2",
+        "method": "full",
+        "data_condition": "true_order",
+        "swap_arm": "april_august",
+        "lora_rank": null,
+        "learning_rate": 3e-05,
+        "seed": 2,
+        "extra": {
+          "phase": "seeds",
+          "condition": "NC-true-full",
+          "concept": "months",
+          "arm_label": "months",
+          "learning_rate_from": "T-full",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7",
+          "matched_treatment_run": "seeds__T-full__april_august__seed2",
+          "num_steps_from": "seeds__T-full__april_august__seed2/run_complete.json best_step (Amendment 9)"
+        }
+      }
+    },
+    {
+      "run_name": "seeds__NC-true-lora64__months__seed0",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 35.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 1.2243,
+      "config": {
+        "num_steps": 500,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": false,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": 100,
+        "save_weights_every_evaluation": true,
+        "run_name": "seeds__NC-true-lora64__months__seed0",
+        "method": "lora",
+        "data_condition": "true_order",
+        "swap_arm": "april_august",
+        "lora_rank": 64,
+        "learning_rate": 0.0003,
+        "seed": 0,
+        "extra": {
+          "phase": "seeds",
+          "condition": "NC-true-lora64",
+          "concept": "months",
+          "arm_label": "months",
+          "learning_rate_from": "T-lora64",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7",
+          "matched_treatment_run": "seeds__T-lora64__april_august__seed0",
+          "num_steps_from": "seeds__T-lora64__april_august__seed0/run_complete.json best_step (Amendment 9)"
+        }
+      }
+    },
+    {
+      "run_name": "seeds__NC-true-lora64__months__seed1",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 35.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 1.2243,
+      "config": {
+        "num_steps": 400,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": false,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": 100,
+        "save_weights_every_evaluation": true,
+        "run_name": "seeds__NC-true-lora64__months__seed1",
+        "method": "lora",
+        "data_condition": "true_order",
+        "swap_arm": "april_august",
+        "lora_rank": 64,
+        "learning_rate": 0.0003,
+        "seed": 1,
+        "extra": {
+          "phase": "seeds",
+          "condition": "NC-true-lora64",
+          "concept": "months",
+          "arm_label": "months",
+          "learning_rate_from": "T-lora64",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7",
+          "matched_treatment_run": "seeds__T-lora64__april_august__seed1",
+          "num_steps_from": "seeds__T-lora64__april_august__seed1/run_complete.json best_step (Amendment 9)"
+        }
+      }
+    },
+    {
+      "run_name": "seeds__NC-true-lora64__months__seed2",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 35.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 1.2243,
+      "config": {
+        "num_steps": 200,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": false,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": 100,
+        "save_weights_every_evaluation": true,
+        "run_name": "seeds__NC-true-lora64__months__seed2",
+        "method": "lora",
+        "data_condition": "true_order",
+        "swap_arm": "april_august",
+        "lora_rank": 64,
+        "learning_rate": 0.0003,
+        "seed": 2,
+        "extra": {
+          "phase": "seeds",
+          "condition": "NC-true-lora64",
+          "concept": "months",
+          "arm_label": "months",
+          "learning_rate_from": "T-lora64",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7",
+          "matched_treatment_run": "seeds__T-lora64__april_august__seed2",
+          "num_steps_from": "seeds__T-lora64__april_august__seed2/run_complete.json best_step (Amendment 9)"
+        }
+      }
+    },
+    {
+      "run_name": "seeds__NC-true-full__days_of_week__seed0",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 35.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 1.2243,
+      "config": {
+        "num_steps": 400,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": false,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": 100,
+        "save_weights_every_evaluation": true,
+        "run_name": "seeds__NC-true-full__days_of_week__seed0",
+        "method": "full",
+        "data_condition": "true_order",
+        "swap_arm": "tuesday_friday",
+        "lora_rank": null,
+        "learning_rate": 3e-05,
+        "seed": 0,
+        "extra": {
+          "phase": "seeds",
+          "condition": "NC-true-full",
+          "concept": "days_of_week",
+          "arm_label": "days_of_week",
+          "learning_rate_from": "T-full",
+          "learning_rate_concept": "days_of_week",
+          "protocol": "amendment7",
+          "matched_treatment_run": "seeds__T-full__tuesday_friday__seed0",
+          "num_steps_from": "seeds__T-full__tuesday_friday__seed0/run_complete.json best_step (Amendment 9)"
+        }
+      }
+    },
+    {
+      "run_name": "seeds__NC-true-full__days_of_week__seed1",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 35.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 1.2243,
+      "config": {
+        "num_steps": 400,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": false,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": 100,
+        "save_weights_every_evaluation": true,
+        "run_name": "seeds__NC-true-full__days_of_week__seed1",
+        "method": "full",
+        "data_condition": "true_order",
+        "swap_arm": "tuesday_friday",
+        "lora_rank": null,
+        "learning_rate": 3e-05,
+        "seed": 1,
+        "extra": {
+          "phase": "seeds",
+          "condition": "NC-true-full",
+          "concept": "days_of_week",
+          "arm_label": "days_of_week",
+          "learning_rate_from": "T-full",
+          "learning_rate_concept": "days_of_week",
+          "protocol": "amendment7",
+          "matched_treatment_run": "seeds__T-full__tuesday_friday__seed1",
+          "num_steps_from": "seeds__T-full__tuesday_friday__seed1/run_complete.json best_step (Amendment 9)"
+        }
+      }
+    },
+    {
+      "run_name": "seeds__NC-true-full__days_of_week__seed2",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 35.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 1.2243,
+      "config": {
+        "num_steps": 500,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": false,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": 100,
+        "save_weights_every_evaluation": true,
+        "run_name": "seeds__NC-true-full__days_of_week__seed2",
+        "method": "full",
+        "data_condition": "true_order",
+        "swap_arm": "tuesday_friday",
+        "lora_rank": null,
+        "learning_rate": 3e-05,
+        "seed": 2,
+        "extra": {
+          "phase": "seeds",
+          "condition": "NC-true-full",
+          "concept": "days_of_week",
+          "arm_label": "days_of_week",
+          "learning_rate_from": "T-full",
+          "learning_rate_concept": "days_of_week",
+          "protocol": "amendment7",
+          "matched_treatment_run": "seeds__T-full__tuesday_friday__seed2",
+          "num_steps_from": "seeds__T-full__tuesday_friday__seed2/run_complete.json best_step (Amendment 9)"
+        }
+      }
+    },
+    {
+      "run_name": "seeds__NC-true-lora64__days_of_week__seed0",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 35.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 1.2243,
+      "config": {
+        "num_steps": 400,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": false,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": 100,
+        "save_weights_every_evaluation": true,
+        "run_name": "seeds__NC-true-lora64__days_of_week__seed0",
+        "method": "lora",
+        "data_condition": "true_order",
+        "swap_arm": "tuesday_friday",
+        "lora_rank": 64,
+        "learning_rate": 0.0003,
+        "seed": 0,
+        "extra": {
+          "phase": "seeds",
+          "condition": "NC-true-lora64",
+          "concept": "days_of_week",
+          "arm_label": "days_of_week",
+          "learning_rate_from": "T-lora64",
+          "learning_rate_concept": "days_of_week",
+          "protocol": "amendment7",
+          "matched_treatment_run": "seeds__T-lora64__tuesday_friday__seed0",
+          "num_steps_from": "seeds__T-lora64__tuesday_friday__seed0/run_complete.json best_step (Amendment 9)"
+        }
+      }
+    },
+    {
+      "run_name": "seeds__NC-true-lora64__days_of_week__seed1",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 35.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 1.2243,
+      "config": {
+        "num_steps": 300,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": false,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": 100,
+        "save_weights_every_evaluation": true,
+        "run_name": "seeds__NC-true-lora64__days_of_week__seed1",
+        "method": "lora",
+        "data_condition": "true_order",
+        "swap_arm": "tuesday_friday",
+        "lora_rank": 64,
+        "learning_rate": 0.0003,
+        "seed": 1,
+        "extra": {
+          "phase": "seeds",
+          "condition": "NC-true-lora64",
+          "concept": "days_of_week",
+          "arm_label": "days_of_week",
+          "learning_rate_from": "T-lora64",
+          "learning_rate_concept": "days_of_week",
+          "protocol": "amendment7",
+          "matched_treatment_run": "seeds__T-lora64__tuesday_friday__seed1",
+          "num_steps_from": "seeds__T-lora64__tuesday_friday__seed1/run_complete.json best_step (Amendment 9)"
+        }
+      }
+    },
+    {
+      "run_name": "seeds__NC-true-lora64__days_of_week__seed2",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 35.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 1.2243,
+      "config": {
+        "num_steps": 300,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": false,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": 100,
+        "save_weights_every_evaluation": true,
+        "run_name": "seeds__NC-true-lora64__days_of_week__seed2",
+        "method": "lora",
+        "data_condition": "true_order",
+        "swap_arm": "tuesday_friday",
+        "lora_rank": 64,
+        "learning_rate": 0.0003,
+        "seed": 2,
+        "extra": {
+          "phase": "seeds",
+          "condition": "NC-true-lora64",
+          "concept": "days_of_week",
+          "arm_label": "days_of_week",
+          "learning_rate_from": "T-lora64",
+          "learning_rate_concept": "days_of_week",
+          "protocol": "amendment7",
+          "matched_treatment_run": "seeds__T-lora64__tuesday_friday__seed2",
+          "num_steps_from": "seeds__T-lora64__tuesday_friday__seed2/run_complete.json best_step (Amendment 9)"
+        }
+      }
+    },
+    {
+      "run_name": "seeds__NC-unrel-full__all_concepts__seed0",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 35.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 1.2243,
+      "config": {
+        "num_steps": 700,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": false,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": 100,
+        "save_weights_every_evaluation": true,
+        "run_name": "seeds__NC-unrel-full__all_concepts__seed0",
+        "method": "full",
+        "data_condition": "unrelated_capitals",
+        "swap_arm": "april_august",
+        "lora_rank": null,
+        "learning_rate": 3e-05,
+        "seed": 0,
+        "extra": {
+          "phase": "seeds",
+          "condition": "NC-unrel-full",
+          "concept": "months",
+          "arm_label": "all_concepts",
+          "learning_rate_from": "T-full",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7",
+          "matched_treatment_run": "seeds__T-full__april_august__seed0",
+          "num_steps_from": "seeds__T-full__april_august__seed0/run_complete.json best_step (Amendment 9)"
+        }
+      }
+    },
+    {
+      "run_name": "seeds__NC-unrel-full__all_concepts__seed1",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 35.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 1.2243,
+      "config": {
+        "num_steps": 400,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": false,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": 100,
+        "save_weights_every_evaluation": true,
+        "run_name": "seeds__NC-unrel-full__all_concepts__seed1",
+        "method": "full",
+        "data_condition": "unrelated_capitals",
+        "swap_arm": "april_august",
+        "lora_rank": null,
+        "learning_rate": 3e-05,
+        "seed": 1,
+        "extra": {
+          "phase": "seeds",
+          "condition": "NC-unrel-full",
+          "concept": "months",
+          "arm_label": "all_concepts",
+          "learning_rate_from": "T-full",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7",
+          "matched_treatment_run": "seeds__T-full__april_august__seed1",
+          "num_steps_from": "seeds__T-full__april_august__seed1/run_complete.json best_step (Amendment 9)"
+        }
+      }
+    },
+    {
+      "run_name": "seeds__NC-unrel-full__all_concepts__seed2",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 35.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 1.2243,
+      "config": {
+        "num_steps": 700,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": false,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": 100,
+        "save_weights_every_evaluation": true,
+        "run_name": "seeds__NC-unrel-full__all_concepts__seed2",
+        "method": "full",
+        "data_condition": "unrelated_capitals",
+        "swap_arm": "april_august",
+        "lora_rank": null,
+        "learning_rate": 3e-05,
+        "seed": 2,
+        "extra": {
+          "phase": "seeds",
+          "condition": "NC-unrel-full",
+          "concept": "months",
+          "arm_label": "all_concepts",
+          "learning_rate_from": "T-full",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7",
+          "matched_treatment_run": "seeds__T-full__april_august__seed2",
+          "num_steps_from": "seeds__T-full__april_august__seed2/run_complete.json best_step (Amendment 9)"
+        }
+      }
+    },
+    {
+      "run_name": "seeds__NC-unrel-lora64__all_concepts__seed0",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 35.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 1.2243,
+      "config": {
+        "num_steps": 500,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": false,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": 100,
+        "save_weights_every_evaluation": true,
+        "run_name": "seeds__NC-unrel-lora64__all_concepts__seed0",
+        "method": "lora",
+        "data_condition": "unrelated_capitals",
+        "swap_arm": "april_august",
+        "lora_rank": 64,
+        "learning_rate": 0.0003,
+        "seed": 0,
+        "extra": {
+          "phase": "seeds",
+          "condition": "NC-unrel-lora64",
+          "concept": "months",
+          "arm_label": "all_concepts",
+          "learning_rate_from": "T-lora64",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7",
+          "matched_treatment_run": "seeds__T-lora64__april_august__seed0",
+          "num_steps_from": "seeds__T-lora64__april_august__seed0/run_complete.json best_step (Amendment 9)"
+        }
+      }
+    },
+    {
+      "run_name": "seeds__NC-unrel-lora64__all_concepts__seed1",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 35.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 1.2243,
+      "config": {
+        "num_steps": 400,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": false,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": 100,
+        "save_weights_every_evaluation": true,
+        "run_name": "seeds__NC-unrel-lora64__all_concepts__seed1",
+        "method": "lora",
+        "data_condition": "unrelated_capitals",
+        "swap_arm": "april_august",
+        "lora_rank": 64,
+        "learning_rate": 0.0003,
+        "seed": 1,
+        "extra": {
+          "phase": "seeds",
+          "condition": "NC-unrel-lora64",
+          "concept": "months",
+          "arm_label": "all_concepts",
+          "learning_rate_from": "T-lora64",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7",
+          "matched_treatment_run": "seeds__T-lora64__april_august__seed1",
+          "num_steps_from": "seeds__T-lora64__april_august__seed1/run_complete.json best_step (Amendment 9)"
+        }
+      }
+    },
+    {
+      "run_name": "seeds__NC-unrel-lora64__all_concepts__seed2",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 35.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 1.2243,
+      "config": {
+        "num_steps": 200,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": false,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": 100,
+        "save_weights_every_evaluation": true,
+        "run_name": "seeds__NC-unrel-lora64__all_concepts__seed2",
+        "method": "lora",
+        "data_condition": "unrelated_capitals",
+        "swap_arm": "april_august",
+        "lora_rank": 64,
+        "learning_rate": 0.0003,
+        "seed": 2,
+        "extra": {
+          "phase": "seeds",
+          "condition": "NC-unrel-lora64",
+          "concept": "months",
+          "arm_label": "all_concepts",
+          "learning_rate_from": "T-lora64",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7",
+          "matched_treatment_run": "seeds__T-lora64__april_august__seed2",
+          "num_steps_from": "seeds__T-lora64__april_august__seed2/run_complete.json best_step (Amendment 9)"
+        }
+      }
+    }
+  ],
+  "status": "finished",
+  "results": [
+    {
+      "run_name": "seeds__NC-true-full__months__seed0",
+      "output_dir_on_volume": "gate_runs/seeds__NC-true-full__months__seed0",
+      "gpu_name": "NVIDIA A100 80GB PCIe",
+      "total_seconds": 157.62368249893188,
+      "final_step": 700,
+      "stop_reason": "reached num_steps",
+      "geometry_steps_saved": [
+        0,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700
+      ],
+      "weight_steps_saved": [
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 8,
+      "geometry_metrics_seconds": 53.29,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          18.48
+        ],
+        [
+          200,
+          39.7
+        ],
+        [
+          300,
+          62.16
+        ],
+        [
+          400,
+          83.33
+        ],
+        [
+          500,
+          103.82
+        ],
+        [
+          600,
+          125.19
+        ],
+        [
+          700,
+          147.5
+        ]
+      ],
+      "wall_clock_seconds": 222.7931034564972
+    },
+    {
+      "run_name": "seeds__NC-true-full__months__seed1",
+      "output_dir_on_volume": "gate_runs/seeds__NC-true-full__months__seed1",
+      "gpu_name": "NVIDIA A100 80GB PCIe",
+      "total_seconds": 98.358877658844,
+      "final_step": 400,
+      "stop_reason": "reached num_steps",
+      "geometry_steps_saved": [
+        0,
+        100,
+        200,
+        300,
+        400
+      ],
+      "weight_steps_saved": [
+        100,
+        200,
+        300,
+        400
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 5,
+      "geometry_metrics_seconds": 55.01,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          18.85
+        ],
+        [
+          200,
+          41.35
+        ],
+        [
+          300,
+          65.45
+        ],
+        [
+          400,
+          87.56
+        ]
+      ],
+      "wall_clock_seconds": 167.2629005908966
+    },
+    {
+      "run_name": "seeds__NC-true-full__months__seed2",
+      "output_dir_on_volume": "gate_runs/seeds__NC-true-full__months__seed2",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "total_seconds": 229.32664895057678,
+      "final_step": 700,
+      "stop_reason": "reached num_steps",
+      "geometry_steps_saved": [
+        0,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700
+      ],
+      "weight_steps_saved": [
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 8,
+      "geometry_metrics_seconds": 56.19,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          19.63
+        ],
+        [
+          200,
+          49.37
+        ],
+        [
+          300,
+          79.8
+        ],
+        [
+          400,
+          109.88
+        ],
+        [
+          500,
+          140.3
+        ],
+        [
+          600,
+          170.64
+        ],
+        [
+          700,
+          205.28
+        ]
+      ],
+      "wall_clock_seconds": 304.6537492275238
+    },
+    {
+      "run_name": "seeds__NC-true-lora64__months__seed0",
+      "output_dir_on_volume": "gate_runs/seeds__NC-true-lora64__months__seed0",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "total_seconds": 114.08936071395874,
+      "final_step": 500,
+      "stop_reason": "reached num_steps",
+      "geometry_steps_saved": [
+        0,
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "weight_steps_saved": [
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 6,
+      "geometry_metrics_seconds": 53.97,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          18.65
+        ],
+        [
+          200,
+          38.18
+        ],
+        [
+          300,
+          62.01
+        ],
+        [
+          400,
+          84.25
+        ],
+        [
+          500,
+          103.54
+        ]
+      ],
+      "wall_clock_seconds": 180.1548717021942
+    },
+    {
+      "run_name": "seeds__NC-true-lora64__months__seed1",
+      "output_dir_on_volume": "gate_runs/seeds__NC-true-lora64__months__seed1",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "total_seconds": 119.665687084198,
+      "final_step": 400,
+      "stop_reason": "reached num_steps",
+      "geometry_steps_saved": [
+        0,
+        100,
+        200,
+        300,
+        400
+      ],
+      "weight_steps_saved": [
+        100,
+        200,
+        300,
+        400
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 5,
+      "geometry_metrics_seconds": 57.75,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          19.38
+        ],
+        [
+          200,
+          49.15
+        ],
+        [
+          300,
+          71.97
+        ],
+        [
+          400,
+          96.59
+        ]
+      ],
+      "wall_clock_seconds": 191.0593090057373
+    },
+    {
+      "run_name": "seeds__NC-true-lora64__months__seed2",
+      "output_dir_on_volume": "gate_runs/seeds__NC-true-lora64__months__seed2",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "total_seconds": 51.67012405395508,
+      "final_step": 200,
+      "stop_reason": "reached num_steps",
+      "geometry_steps_saved": [
+        0,
+        100,
+        200
+      ],
+      "weight_steps_saved": [
+        100,
+        200
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 3,
+      "geometry_metrics_seconds": 51.5,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          17.57
+        ],
+        [
+          200,
+          37.32
+        ]
+      ],
+      "wall_clock_seconds": 114.26995348930359
+    },
+    {
+      "run_name": "seeds__NC-true-full__days_of_week__seed0",
+      "output_dir_on_volume": "gate_runs/seeds__NC-true-full__days_of_week__seed0",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "total_seconds": 153.29363560676575,
+      "final_step": 400,
+      "stop_reason": "reached num_steps",
+      "geometry_steps_saved": [
+        0,
+        100,
+        200,
+        300,
+        400
+      ],
+      "weight_steps_saved": [
+        100,
+        200,
+        300,
+        400
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 5,
+      "geometry_metrics_seconds": 56.13,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          21.05
+        ],
+        [
+          200,
+          58.7
+        ],
+        [
+          300,
+          89.64
+        ],
+        [
+          400,
+          128.81
+        ]
+      ],
+      "wall_clock_seconds": 230.5368013381958
+    },
+    {
+      "run_name": "seeds__NC-true-full__days_of_week__seed1",
+      "output_dir_on_volume": "gate_runs/seeds__NC-true-full__days_of_week__seed1",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "total_seconds": 110.80359411239624,
+      "final_step": 400,
+      "stop_reason": "reached num_steps",
+      "geometry_steps_saved": [
+        0,
+        100,
+        200,
+        300,
+        400
+      ],
+      "weight_steps_saved": [
+        100,
+        200,
+        300,
+        400
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 5,
+      "geometry_metrics_seconds": 51.96,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          17.91
+        ],
+        [
+          200,
+          45.71
+        ],
+        [
+          300,
+          69.42
+        ],
+        [
+          400,
+          95.33
+        ]
+      ],
+      "wall_clock_seconds": 179.01246047019958
+    },
+    {
+      "run_name": "seeds__NC-true-full__days_of_week__seed2",
+      "output_dir_on_volume": "gate_runs/seeds__NC-true-full__days_of_week__seed2",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "total_seconds": 130.25170493125916,
+      "final_step": 500,
+      "stop_reason": "reached num_steps",
+      "geometry_steps_saved": [
+        0,
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "weight_steps_saved": [
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 6,
+      "geometry_metrics_seconds": 52.48,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          17.29
+        ],
+        [
+          200,
+          44.1
+        ],
+        [
+          300,
+          67.25
+        ],
+        [
+          400,
+          93.03
+        ],
+        [
+          500,
+          116.47
+        ]
+      ],
+      "wall_clock_seconds": 197.93447875976562
+    },
+    {
+      "run_name": "seeds__NC-true-lora64__days_of_week__seed0",
+      "output_dir_on_volume": "gate_runs/seeds__NC-true-lora64__days_of_week__seed0",
+      "gpu_name": "NVIDIA A100 80GB PCIe",
+      "total_seconds": 72.7834005355835,
+      "final_step": 400,
+      "stop_reason": "reached num_steps",
+      "geometry_steps_saved": [
+        0,
+        100,
+        200,
+        300,
+        400
+      ],
+      "weight_steps_saved": [
+        100,
+        200,
+        300,
+        400
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 5,
+      "geometry_metrics_seconds": 50.97,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          16.0
+        ],
+        [
+          200,
+          32.96
+        ],
+        [
+          300,
+          49.66
+        ],
+        [
+          400,
+          65.97
+        ]
+      ],
+      "wall_clock_seconds": 133.11552667617798
+    },
+    {
+      "run_name": "seeds__NC-true-lora64__days_of_week__seed1",
+      "output_dir_on_volume": "gate_runs/seeds__NC-true-lora64__days_of_week__seed1",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "total_seconds": 63.144330978393555,
+      "final_step": 300,
+      "stop_reason": "reached num_steps",
+      "geometry_steps_saved": [
+        0,
+        100,
+        200,
+        300
+      ],
+      "weight_steps_saved": [
+        100,
+        200,
+        300
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 4,
+      "geometry_metrics_seconds": 52.9,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          15.88
+        ],
+        [
+          200,
+          35.25
+        ],
+        [
+          300,
+          53.48
+        ]
+      ],
+      "wall_clock_seconds": 125.94929695129395
+    },
+    {
+      "run_name": "seeds__NC-true-lora64__days_of_week__seed2",
+      "output_dir_on_volume": "gate_runs/seeds__NC-true-lora64__days_of_week__seed2",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "total_seconds": 63.110578775405884,
+      "final_step": 300,
+      "stop_reason": "reached num_steps",
+      "geometry_steps_saved": [
+        0,
+        100,
+        200,
+        300
+      ],
+      "weight_steps_saved": [
+        100,
+        200,
+        300
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 4,
+      "geometry_metrics_seconds": 53.74,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          16.62
+        ],
+        [
+          200,
+          35.53
+        ],
+        [
+          300,
+          54.13
+        ]
+      ],
+      "wall_clock_seconds": 125.24290776252747
+    },
+    {
+      "run_name": "seeds__NC-unrel-full__all_concepts__seed0",
+      "output_dir_on_volume": "gate_runs/seeds__NC-unrel-full__all_concepts__seed0",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "total_seconds": 258.4859302043915,
+      "final_step": 700,
+      "stop_reason": "reached num_steps",
+      "geometry_steps_saved": [
+        0,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700
+      ],
+      "weight_steps_saved": [
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 8,
+      "geometry_metrics_seconds": 59.43,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          19.58
+        ],
+        [
+          200,
+          55.78
+        ],
+        [
+          300,
+          88.53
+        ],
+        [
+          400,
+          123.51
+        ],
+        [
+          500,
+          163.34
+        ],
+        [
+          600,
+          200.32
+        ],
+        [
+          700,
+          236.66
+        ]
+      ],
+      "wall_clock_seconds": 340.9696772098541
+    },
+    {
+      "run_name": "seeds__NC-unrel-full__all_concepts__seed1",
+      "output_dir_on_volume": "gate_runs/seeds__NC-unrel-full__all_concepts__seed1",
+      "gpu_name": "NVIDIA A100 80GB PCIe",
+      "total_seconds": 90.76784038543701,
+      "final_step": 400,
+      "stop_reason": "reached num_steps",
+      "geometry_steps_saved": [
+        0,
+        100,
+        200,
+        300,
+        400
+      ],
+      "weight_steps_saved": [
+        100,
+        200,
+        300,
+        400
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 5,
+      "geometry_metrics_seconds": 50.45,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          17.92
+        ],
+        [
+          200,
+          38.67
+        ],
+        [
+          300,
+          59.74
+        ],
+        [
+          400,
+          80.19
+        ]
+      ],
+      "wall_clock_seconds": 151.45639276504517
+    },
+    {
+      "run_name": "seeds__NC-unrel-full__all_concepts__seed2",
+      "output_dir_on_volume": "gate_runs/seeds__NC-unrel-full__all_concepts__seed2",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "total_seconds": 262.1967468261719,
+      "final_step": 700,
+      "stop_reason": "reached num_steps",
+      "geometry_steps_saved": [
+        0,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700
+      ],
+      "weight_steps_saved": [
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 8,
+      "geometry_metrics_seconds": 59.33,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          20.17
+        ],
+        [
+          200,
+          62.64
+        ],
+        [
+          300,
+          101.77
+        ],
+        [
+          400,
+          136.34
+        ],
+        [
+          500,
+          174.58
+        ],
+        [
+          600,
+          207.23
+        ],
+        [
+          700,
+          237.9
+        ]
+      ],
+      "wall_clock_seconds": 344.65799927711487
+    },
+    {
+      "run_name": "seeds__NC-unrel-lora64__all_concepts__seed0",
+      "output_dir_on_volume": "gate_runs/seeds__NC-unrel-lora64__all_concepts__seed0",
+      "gpu_name": "NVIDIA A100 80GB PCIe",
+      "total_seconds": 97.0566132068634,
+      "final_step": 500,
+      "stop_reason": "reached num_steps",
+      "geometry_steps_saved": [
+        0,
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "weight_steps_saved": [
+        100,
+        200,
+        300,
+        400,
+        500
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 6,
+      "geometry_metrics_seconds": 52.44,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          16.74
+        ],
+        [
+          200,
+          34.69
+        ],
+        [
+          300,
+          52.46
+        ],
+        [
+          400,
+          70.51
+        ],
+        [
+          500,
+          88.42
+        ]
+      ],
+      "wall_clock_seconds": 158.45113587379456
+    },
+    {
+      "run_name": "seeds__NC-unrel-lora64__all_concepts__seed1",
+      "output_dir_on_volume": "gate_runs/seeds__NC-unrel-lora64__all_concepts__seed1",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "total_seconds": 86.18576955795288,
+      "final_step": 400,
+      "stop_reason": "reached num_steps",
+      "geometry_steps_saved": [
+        0,
+        100,
+        200,
+        300,
+        400
+      ],
+      "weight_steps_saved": [
+        100,
+        200,
+        300,
+        400
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 5,
+      "geometry_metrics_seconds": 55.0,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          17.62
+        ],
+        [
+          200,
+          36.94
+        ],
+        [
+          300,
+          57.08
+        ],
+        [
+          400,
+          76.22
+        ]
+      ],
+      "wall_clock_seconds": 151.20321583747864
+    },
+    {
+      "run_name": "seeds__NC-unrel-lora64__all_concepts__seed2",
+      "output_dir_on_volume": "gate_runs/seeds__NC-unrel-lora64__all_concepts__seed2",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "total_seconds": 55.978835344314575,
+      "final_step": 200,
+      "stop_reason": "reached num_steps",
+      "geometry_steps_saved": [
+        0,
+        100,
+        200
+      ],
+      "weight_steps_saved": [
+        100,
+        200
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 3,
+      "geometry_metrics_seconds": 50.09,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          20.91
+        ],
+        [
+          200,
+          44.43
+        ]
+      ],
+      "wall_clock_seconds": 115.72674679756165
+    }
+  ],
+  "launch_wall_clock_seconds": 589.0213339328766,
+  "finished_utc": "2026-11-29T08:13:47+00:00"
+}

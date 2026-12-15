@@ -1,0 +1,456 @@
+{
+  "app": "neuro240-featurizers",
+  "mode": "preregistered",
+  "experiment": "prereg08",
+  "p08_winner": "sae_k48_owt",
+  "jobs_pattern": "P08S2_*",
+  "results_volume": "neuro240-results",
+  "containers": {
+    "gpu": {
+      "name": "gpu",
+      "gpu": "A100-40GB",
+      "cpu_cores": 2.0,
+      "memory_gib": 16
+    },
+    "cpu": {
+      "name": "cpu",
+      "gpu": null,
+      "cpu_cores": 4.0,
+      "memory_gib": 8
+    }
+  },
+  "usd_per_second": {
+    "gpu": 0.00064472,
+    "cpu": 7.015999999999999e-05
+  },
+  "budget_item": "sae_bsf",
+  "estimated_worst_case_total_usd": 2.58,
+  "estimated_typical_total_usd": 1.51,
+  "confirm_estimate_usd": 2.58,
+  "timing_profile": {
+    "source": "MEASURED: results/featurizers_gpt2_timing/timing_run.json",
+    "measured": true,
+    "gpu_container_startup_seconds": 20.0,
+    "cpu_container_startup_seconds": 20.0,
+    "stream_tokens_per_second": 117135.80710152356,
+    "cache_tokens_per_second": 101519.27424130839,
+    "featurizer_step_seconds": {
+      "batchtopk_sae": {
+        "8": -0.0029784393310546874,
+        "16": 0.026454448699951172,
+        "32": 0.06481977462768555
+      },
+      "vanilla_bsf": {
+        "8": 0.0027199940794096255,
+        "16": 0.013461738120852496,
+        "32": 0.047083144676028275
+      }
+    },
+    "heldout_eval_seconds_per_million_tokens": {
+      "batchtopk_sae": 2.048299336728417,
+      "vanilla_bsf": 1.6110719047387143
+    },
+    "gpu_model_load_seconds": {
+      "base": 2.8718857765197754,
+      "lora": 3.7118442058563232,
+      "full": 5.189336061477661
+    },
+    "cpu_model_load_seconds": {
+      "base": 3.0806262493133545,
+      "lora": 4.052855491638184,
+      "full": 6.148247480392456
+    },
+    "token_set_seconds_per_million_tokens": 3.819339686315261,
+    "concept_activation_seconds_cpu": 5.711282730102539,
+    "manifold_metrics_seconds_per_featurizer": {
+      "batchtopk_sae": 175.99538850784302,
+      "vanilla_bsf": 192.9531168937683
+    },
+    "volume_commit_seconds": 2.6504199504852295
+  },
+  "budget_before_launch": {
+    "item": "sae_bsf",
+    "estimated_cost_usd": 2.58,
+    "item_cap_usd": 25.0,
+    "spent_on_item_usd": 17.58,
+    "total_spent_usd": 131.13400000000001,
+    "total_budget_usd": 250.0,
+    "reserve_usd": 125.0,
+    "num_pending_rows": 4,
+    "violations": []
+  },
+  "git_commit": "a2001fe33654f00bca1ecb3a5f8ff46755d1bf79",
+  "provenance": {
+    "git_commit": "a2001fe33654f00bca1ecb3a5f8ff46755d1bf79",
+    "git_branch": "HEAD",
+    "git_tree_dirty": false,
+    "git_dirty_paths": [],
+    "git_untracked_paths": [],
+    "utc_timestamp": "2026-11-30T07:47:46+00:00",
+    "python_version": "3.11.14",
+    "platform": "macOS-15.3.1-arm64-arm-64bit"
+  },
+  "waves": [
+    [
+      "P08S2_tokens"
+    ],
+    [
+      "P08S2_fit"
+    ],
+    [
+      "P08S2_metrics",
+      "P08S2_links"
+    ],
+    [
+      "P08S2_swap"
+    ]
+  ],
+  "already_complete": [],
+  "jobs": [
+    {
+      "job_id": "P08S2_tokens",
+      "resource": "cpu",
+      "typical_seconds": 645.8,
+      "worst_case_seconds": 1200,
+      "usd_per_second": 7.015999999999999e-05,
+      "typical_usd": 0.0453,
+      "worst_case_usd": 0.0842,
+      "job": {
+        "job_id": "P08S2_tokens",
+        "block": "P08S2",
+        "operation": "p08_tokens",
+        "resource": "cpu",
+        "budget_item": "sae_bsf",
+        "output_dir": "featurizers_gpt2_prereg08",
+        "depends_on": [],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": null,
+        "links": [],
+        "smoke_test": false,
+        "config_ids": [
+          "sae_k48_owt_t100m"
+        ]
+      }
+    },
+    {
+      "job_id": "P08S2_fit",
+      "resource": "gpu",
+      "typical_seconds": 1562.1,
+      "worst_case_seconds": 2580,
+      "usd_per_second": 0.00064472,
+      "typical_usd": 1.0071,
+      "worst_case_usd": 1.6634,
+      "job": {
+        "job_id": "P08S2_fit",
+        "block": "P08S2",
+        "operation": "p08_fit",
+        "resource": "gpu",
+        "budget_item": "sae_bsf",
+        "output_dir": "featurizers_gpt2_prereg08",
+        "depends_on": [
+          "P08S2_tokens"
+        ],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": null,
+        "links": [],
+        "smoke_test": false,
+        "config_ids": [
+          "sae_k48_owt_t100m"
+        ]
+      }
+    },
+    {
+      "job_id": "P08S2_metrics",
+      "resource": "cpu",
+      "typical_seconds": 297.8,
+      "worst_case_seconds": 660,
+      "usd_per_second": 7.015999999999999e-05,
+      "typical_usd": 0.0209,
+      "worst_case_usd": 0.0463,
+      "job": {
+        "job_id": "P08S2_metrics",
+        "block": "P08S2",
+        "operation": "p08_metrics",
+        "resource": "cpu",
+        "budget_item": "sae_bsf",
+        "output_dir": "featurizers_gpt2_prereg08",
+        "depends_on": [
+          "P08S2_fit"
+        ],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": null,
+        "links": [],
+        "smoke_test": false,
+        "config_ids": [
+          "sae_k48_owt_t100m"
+        ]
+      }
+    },
+    {
+      "job_id": "P08S2_links",
+      "resource": "gpu",
+      "typical_seconds": 634.0,
+      "worst_case_seconds": 1140,
+      "usd_per_second": 0.00064472,
+      "typical_usd": 0.4087,
+      "worst_case_usd": 0.735,
+      "job": {
+        "job_id": "P08S2_links",
+        "block": "P08S2",
+        "operation": "p08_links",
+        "resource": "gpu",
+        "budget_item": "sae_bsf",
+        "output_dir": "featurizers_gpt2_prereg08",
+        "depends_on": [
+          "P08S2_fit"
+        ],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": null,
+        "links": [
+          {
+            "index": 1,
+            "step": 300,
+            "checkpoint_dir": "gate_runs/seeds__T-lora4__april_august__seed0/checkpoint_weights/step00300",
+            "model_type": "lora",
+            "label_template": "seeds__T-lora4__april_august__seed0"
+          },
+          {
+            "index": 2,
+            "step": 200,
+            "checkpoint_dir": "gate_runs/seeds__T-lora16__april_august__seed0/checkpoint_weights/step00200",
+            "model_type": "lora",
+            "label_template": "seeds__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 3,
+            "step": 500,
+            "checkpoint_dir": "gate_runs/seeds__T-lora64__april_august__seed0/checkpoint_weights/step00500",
+            "model_type": "lora",
+            "label_template": "seeds__T-lora64__april_august__seed0"
+          },
+          {
+            "index": 4,
+            "step": 700,
+            "checkpoint_dir": "gate_runs/seeds__T-full__april_august__seed0/checkpoint_weights/step00700",
+            "model_type": "full",
+            "label_template": "seeds__T-full__april_august__seed0"
+          },
+          {
+            "index": 5,
+            "step": 700,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-full__months__seed0/checkpoint_weights/step00700",
+            "model_type": "full",
+            "label_template": "seeds__NC-true-full__months__seed0"
+          },
+          {
+            "index": 6,
+            "step": 500,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-lora64__months__seed0/checkpoint_weights/step00500",
+            "model_type": "lora",
+            "label_template": "seeds__NC-true-lora64__months__seed0"
+          }
+        ],
+        "smoke_test": false,
+        "config_ids": [
+          "sae_k48_owt_t100m"
+        ]
+      }
+    },
+    {
+      "job_id": "P08S2_swap",
+      "resource": "cpu",
+      "typical_seconds": 331.6,
+      "worst_case_seconds": 720,
+      "usd_per_second": 7.015999999999999e-05,
+      "typical_usd": 0.0233,
+      "worst_case_usd": 0.0505,
+      "job": {
+        "job_id": "P08S2_swap",
+        "block": "P08S2",
+        "operation": "p08_swap",
+        "resource": "cpu",
+        "budget_item": "sae_bsf",
+        "output_dir": "featurizers_gpt2_prereg08",
+        "depends_on": [
+          "P08S2_links",
+          "P08S2_metrics"
+        ],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": null,
+        "links": [
+          {
+            "index": 1,
+            "step": 300,
+            "checkpoint_dir": "gate_runs/seeds__T-lora4__april_august__seed0/checkpoint_weights/step00300",
+            "model_type": "lora",
+            "label_template": "seeds__T-lora4__april_august__seed0"
+          },
+          {
+            "index": 2,
+            "step": 200,
+            "checkpoint_dir": "gate_runs/seeds__T-lora16__april_august__seed0/checkpoint_weights/step00200",
+            "model_type": "lora",
+            "label_template": "seeds__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 3,
+            "step": 500,
+            "checkpoint_dir": "gate_runs/seeds__T-lora64__april_august__seed0/checkpoint_weights/step00500",
+            "model_type": "lora",
+            "label_template": "seeds__T-lora64__april_august__seed0"
+          },
+          {
+            "index": 4,
+            "step": 700,
+            "checkpoint_dir": "gate_runs/seeds__T-full__april_august__seed0/checkpoint_weights/step00700",
+            "model_type": "full",
+            "label_template": "seeds__T-full__april_august__seed0"
+          },
+          {
+            "index": 5,
+            "step": 700,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-full__months__seed0/checkpoint_weights/step00700",
+            "model_type": "full",
+            "label_template": "seeds__NC-true-full__months__seed0"
+          },
+          {
+            "index": 6,
+            "step": 500,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-lora64__months__seed0/checkpoint_weights/step00500",
+            "model_type": "lora",
+            "label_template": "seeds__NC-true-lora64__months__seed0"
+          }
+        ],
+        "smoke_test": false,
+        "config_ids": [
+          "sae_k48_owt_t100m"
+        ]
+      }
+    }
+  ],
+  "status": "finished",
+  "results": [
+    {
+      "job_id": "P08S2_tokens",
+      "output_dir_on_volume": "featurizers_gpt2_prereg08",
+      "app": "neuro240-featurizers",
+      "gpu_name": null,
+      "cpu_count": 20,
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8NPSD2C0QQTPH8K03FM3BER",
+      "smoke_test": false,
+      "status": "completed",
+      "stage_seconds": {
+        "tokens": 210.2873558998108
+      },
+      "wall_clock_seconds": 219.28503251075745,
+      "local_wall_clock_seconds": 225.2457480430603
+    },
+    {
+      "job_id": "P08S2_fit",
+      "output_dir_on_volume": "featurizers_gpt2_prereg08",
+      "app": "neuro240-featurizers",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "cpu_count": 18,
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8NQ096RP6CJ3CBRJ76QPA7R",
+      "smoke_test": false,
+      "status": "completed",
+      "stage_seconds": {
+        "fit": 1446.1195785999298
+      },
+      "wall_clock_seconds": 1454.4238123893738,
+      "local_wall_clock_seconds": 1461.5328891277313
+    },
+    {
+      "job_id": "P08S2_metrics",
+      "output_dir_on_volume": "featurizers_gpt2_prereg08",
+      "app": "neuro240-featurizers",
+      "gpu_name": null,
+      "cpu_count": 20,
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8NRCY7DR4PC14788K04P9ZR",
+      "smoke_test": false,
+      "status": "completed",
+      "stage_seconds": {
+        "metrics": 320.9044380187988
+      },
+      "wall_clock_seconds": 331.8067672252655,
+      "local_wall_clock_seconds": 344.21359395980835
+    },
+    {
+      "job_id": "P08S2_links",
+      "output_dir_on_volume": "featurizers_gpt2_prereg08",
+      "app": "neuro240-featurizers",
+      "gpu_name": "NVIDIA A100 80GB PCIe",
+      "cpu_count": 18,
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8NRD0KXKHPYDF0AZY7G8G5R",
+      "smoke_test": false,
+      "status": "completed",
+      "stage_seconds": {
+        "seeds__T-lora4__april_august__seed0": 87.5367693901062,
+        "seeds__T-lora16__april_august__seed0": 85.2235734462738,
+        "seeds__T-lora64__april_august__seed0": 85.32710599899292,
+        "seeds__T-full__april_august__seed0": 85.3840970993042,
+        "seeds__NC-true-full__months__seed0": 85.34020161628723,
+        "seeds__NC-true-lora64__months__seed0": 85.26640224456787
+      },
+      "wall_clock_seconds": 524.3084921836853,
+      "local_wall_clock_seconds": 532.3329448699951
+    },
+    {
+      "job_id": "P08S2_swap",
+      "output_dir_on_volume": "featurizers_gpt2_prereg08",
+      "app": "neuro240-featurizers",
+      "gpu_name": null,
+      "cpu_count": 20,
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8NRX5RZ08PZGD3CPXCDZTNR",
+      "smoke_test": false,
+      "status": "completed",
+      "stage_seconds": {
+        "seeds__T-lora4__april_august__seed0": 36.71583604812622,
+        "seeds__T-lora16__april_august__seed0": 34.834025382995605,
+        "seeds__T-lora64__april_august__seed0": 34.12317228317261,
+        "seeds__T-full__april_august__seed0": 34.864640951156616,
+        "seeds__NC-true-full__months__seed0": 31.550278186798096,
+        "seeds__NC-true-lora64__months__seed0": 30.851898431777954
+      },
+      "wall_clock_seconds": 221.010728597641,
+      "local_wall_clock_seconds": 228.90850710868835
+    }
+  ],
+  "launch_wall_clock_seconds": 2449.2111859321594,
+  "finished_utc": "2026-11-30T08:28:42+00:00"
+}

@@ -1,0 +1,16 @@
+# Step 0: baseline month / day-of-week circles in GPT-2 small (pre-registration 01, Part A).
+# Regenerate everything with:
+#   .venv/bin/python scripts/run_step0_baseline_calendar_circles.py --config configs/step0_baseline_calendar_circles.yaml
+experiment_name: step0_baseline_calendar_circles
+model_name: gpt2                 # TransformerLens name; fallback per pre-registration A.5: EleutherAI/pythia-160m
+device: cpu
+concepts: [months, days_of_week]
+template_split_seed: 0
+c1_num_permutations: 10000       # RSA label-permutation test (exact enumeration used automatically for 7 days)
+c1_alpha_family: 0.05            # Bonferroni-corrected over sites on development templates
+c2_num_bootstrap: 2000
+c3_num_permutations: 1000
+c3_max_mean_angular_error_degrees: 45.0
+c3_alpha: 0.01
+ridge_alphas: [0.1, 1.0, 10.0, 100.0, 1000.0]
+random_seed: 0

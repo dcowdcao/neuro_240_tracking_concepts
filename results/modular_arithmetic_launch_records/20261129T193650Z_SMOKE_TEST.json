@@ -1,0 +1,225 @@
+{
+  "app": "neuro240-modular-arithmetic",
+  "smoke_test": true,
+  "grid": "configs/modular_arithmetic_run_grid.yaml",
+  "only": "",
+  "gpu": "A100",
+  "budget_item": "smoke",
+  "estimated_worst_case_total_usd": 0.21,
+  "estimated_typical_total_usd": 0.21,
+  "confirm_estimate_usd": 0.21,
+  "budget_before_launch": {
+    "item": "smoke",
+    "estimated_cost_usd": 0.21,
+    "item_cap_usd": 5.0,
+    "spent_on_item_usd": 0.294,
+    "total_spent_usd": 20.494000000000003,
+    "total_budget_usd": 250.0,
+    "reserve_usd": 150.0,
+    "num_pending_rows": 1,
+    "violations": []
+  },
+  "git_commit": "f360442e3637d705a004d3c510a6c95cdb2851e9",
+  "provenance": {
+    "git_commit": "f360442e3637d705a004d3c510a6c95cdb2851e9",
+    "git_branch": "HEAD",
+    "git_tree_dirty": true,
+    "git_dirty_paths": [
+      "COMPUTE_LEDGER.md"
+    ],
+    "git_untracked_paths": [
+      "results/featurizers_gpt2_launch_records/20261129T193610Z.json"
+    ],
+    "utc_timestamp": "2026-11-29T19:36:50+00:00",
+    "python_version": "3.11.14",
+    "platform": "macOS-15.3.1-arm64-arm-64bit"
+  },
+  "runs": [
+    {
+      "run_name": "main__mod13__lora16__seed0_SMOKE_TEST",
+      "config": {
+        "num_steps": 20,
+        "checkpoint_steps": [
+          0,
+          10,
+          20
+        ],
+        "checkpoint_segments": [
+          [
+            200,
+            10
+          ],
+          [
+            500,
+            25
+          ],
+          [
+            null,
+            200
+          ]
+        ],
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "wikitext_chunk_tokens": 64,
+        "wikitext_loss_weight": 1.0,
+        "warmup_steps": 2,
+        "weight_decay": 0.0,
+        "num_wikitext_validation_chunks": 200,
+        "max_statements_per_scoring_set": null,
+        "held_out_train_frames_scored": 4,
+        "save_weights_every_checkpoint": true,
+        "save_predictions_every_checkpoint": true,
+        "run_name": "main__mod13__lora16__seed0_SMOKE_TEST",
+        "arm": "mod13",
+        "method": "lora",
+        "lora_rank": 16,
+        "learning_rate": 0.001,
+        "seed": 0,
+        "extra": {
+          "phase": "main",
+          "method_name": "lora16",
+          "cost_option": "C2",
+          "preregistration": "docs/preregistration/04_modular_arithmetic_concept_formation.md (DRAFT)"
+        }
+      }
+    },
+    {
+      "run_name": "main__scrambled_table__full__seed0_SMOKE_TEST",
+      "config": {
+        "num_steps": 20,
+        "checkpoint_steps": [
+          0,
+          10,
+          20
+        ],
+        "checkpoint_segments": [
+          [
+            200,
+            10
+          ],
+          [
+            500,
+            25
+          ],
+          [
+            null,
+            200
+          ]
+        ],
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "wikitext_chunk_tokens": 64,
+        "wikitext_loss_weight": 1.0,
+        "warmup_steps": 2,
+        "weight_decay": 0.0,
+        "num_wikitext_validation_chunks": 200,
+        "max_statements_per_scoring_set": null,
+        "held_out_train_frames_scored": 4,
+        "save_weights_every_checkpoint": true,
+        "save_predictions_every_checkpoint": true,
+        "run_name": "main__scrambled_table__full__seed0_SMOKE_TEST",
+        "arm": "scrambled_table",
+        "method": "full",
+        "lora_rank": null,
+        "learning_rate": 3e-05,
+        "seed": 0,
+        "extra": {
+          "phase": "main",
+          "method_name": "full",
+          "cost_option": "C2",
+          "preregistration": "docs/preregistration/04_modular_arithmetic_concept_formation.md (DRAFT)"
+        }
+      }
+    }
+  ],
+  "status": "finished",
+  "results": [
+    {
+      "run_name": "main__mod13__lora16__seed0_SMOKE_TEST",
+      "output_dir_on_volume": "modular_arithmetic_runs/main__mod13__lora16__seed0_SMOKE_TEST",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "total_seconds": 42.647188663482666,
+      "final_step": 20,
+      "status": "completed",
+      "checkpoint_timing": [
+        {
+          "step": 0,
+          "seconds_elapsed": 0.0,
+          "seconds_training_since_last_checkpoint": 0.0,
+          "seconds_behaviour": 3.11,
+          "seconds_geometry": 4.53,
+          "seconds_weights": 0.0
+        },
+        {
+          "step": 10,
+          "seconds_elapsed": 14.65,
+          "seconds_training_since_last_checkpoint": 1.05,
+          "seconds_behaviour": 2.69,
+          "seconds_geometry": 4.57,
+          "seconds_weights": 0.06
+        },
+        {
+          "step": 20,
+          "seconds_elapsed": 30.29,
+          "seconds_training_since_last_checkpoint": 0.91,
+          "seconds_behaviour": 2.66,
+          "seconds_geometry": 2.93,
+          "seconds_weights": 0.05
+        }
+      ],
+      "wall_clock_seconds": 58.85162353515625
+    },
+    {
+      "run_name": "main__scrambled_table__full__seed0_SMOKE_TEST",
+      "output_dir_on_volume": "modular_arithmetic_runs/main__scrambled_table__full__seed0_SMOKE_TEST",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "total_seconds": 40.3715558052063,
+      "final_step": 20,
+      "status": "completed",
+      "checkpoint_timing": [
+        {
+          "step": 0,
+          "seconds_elapsed": 0.0,
+          "seconds_training_since_last_checkpoint": 0.0,
+          "seconds_behaviour": 3.16,
+          "seconds_geometry": 4.15,
+          "seconds_weights": 0.0
+        },
+        {
+          "step": 10,
+          "seconds_elapsed": 10.31,
+          "seconds_training_since_last_checkpoint": 1.4,
+          "seconds_behaviour": 2.38,
+          "seconds_geometry": 3.81,
+          "seconds_weights": 1.21
+        },
+        {
+          "step": 20,
+          "seconds_elapsed": 25.34,
+          "seconds_training_since_last_checkpoint": 1.2,
+          "seconds_behaviour": 2.41,
+          "seconds_geometry": 3.76,
+          "seconds_weights": 1.28
+        }
+      ],
+      "wall_clock_seconds": 61.159420013427734
+    }
+  ],
+  "finished_utc": "2026-11-29T19:38:14+00:00",
+  "extrapolated_full_runs": {
+    "main__mod13__lora16__seed0_SMOKE_TEST": {
+      "seconds_per_step": 0.098,
+      "seconds_per_checkpoint": 6.830000000000001,
+      "seconds_per_weight_save": 0.055,
+      "overhead_seconds": 36.29162353515625,
+      "minutes": 10.782443725585939
+    },
+    "main__scrambled_table__full__seed0_SMOKE_TEST": {
+      "seconds_per_step": 0.12999999999999998,
+      "seconds_per_checkpoint": 6.5566666666666675,
+      "seconds_per_weight_save": 1.245,
+      "overhead_seconds": 36.399420013427736,
+      "minutes": 13.067184778001572
+    }
+  }
+}

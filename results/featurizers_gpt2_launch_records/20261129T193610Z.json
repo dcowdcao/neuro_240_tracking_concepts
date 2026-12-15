@@ -1,0 +1,127 @@
+{
+  "app": "neuro240-featurizers",
+  "mode": "preregistered",
+  "jobs_pattern": "G1_sweep",
+  "results_volume": "neuro240-results",
+  "containers": {
+    "gpu": {
+      "name": "gpu",
+      "gpu": "A100-40GB",
+      "cpu_cores": 2.0,
+      "memory_gib": 16
+    },
+    "cpu": {
+      "name": "cpu",
+      "gpu": null,
+      "cpu_cores": 4.0,
+      "memory_gib": 8
+    }
+  },
+  "usd_per_second": {
+    "gpu": 0.00064472,
+    "cpu": 7.015999999999999e-05
+  },
+  "budget_item": "sae_bsf",
+  "estimated_worst_case_total_usd": 3.02,
+  "estimated_typical_total_usd": 1.91,
+  "confirm_estimate_usd": 3.02,
+  "timing_profile": {
+    "source": "MEASURED: results/featurizers_gpt2_timing/timing_run.json",
+    "measured": true,
+    "gpu_container_startup_seconds": 20.0,
+    "cpu_container_startup_seconds": 20.0,
+    "stream_tokens_per_second": 117135.80710152356,
+    "cache_tokens_per_second": 101519.27424130839,
+    "featurizer_step_seconds": {
+      "batchtopk_sae": {
+        "8": -0.0029784393310546874,
+        "16": 0.026454448699951172,
+        "32": 0.06481977462768555
+      },
+      "vanilla_bsf": {
+        "8": 0.0027199940794096255,
+        "16": 0.013461738120852496,
+        "32": 0.047083144676028275
+      }
+    },
+    "heldout_eval_seconds_per_million_tokens": {
+      "batchtopk_sae": 2.048299336728417,
+      "vanilla_bsf": 1.6110719047387143
+    },
+    "gpu_model_load_seconds": {
+      "base": 2.8718857765197754,
+      "lora": 3.7118442058563232,
+      "full": 5.189336061477661
+    },
+    "cpu_model_load_seconds": {
+      "base": 3.0806262493133545,
+      "lora": 4.052855491638184,
+      "full": 6.148247480392456
+    },
+    "token_set_seconds_per_million_tokens": 3.819339686315261,
+    "concept_activation_seconds_cpu": 5.711282730102539,
+    "manifold_metrics_seconds_per_featurizer": {
+      "batchtopk_sae": 175.99538850784302,
+      "vanilla_bsf": 192.9531168937683
+    },
+    "volume_commit_seconds": 2.6504199504852295
+  },
+  "budget_before_launch": {
+    "item": "sae_bsf",
+    "estimated_cost_usd": 3.02,
+    "item_cap_usd": 25.0,
+    "spent_on_item_usd": 0,
+    "total_spent_usd": 17.474000000000004,
+    "total_budget_usd": 250.0,
+    "reserve_usd": 150.0,
+    "num_pending_rows": 0,
+    "violations": []
+  },
+  "git_commit": "f360442e3637d705a004d3c510a6c95cdb2851e9",
+  "provenance": {
+    "git_commit": "f360442e3637d705a004d3c510a6c95cdb2851e9",
+    "git_branch": "HEAD",
+    "git_tree_dirty": false,
+    "git_dirty_paths": [],
+    "git_untracked_paths": [],
+    "utc_timestamp": "2026-11-29T19:36:05+00:00",
+    "python_version": "3.11.14",
+    "platform": "macOS-15.3.1-arm64-arm-64bit"
+  },
+  "waves": [
+    [
+      "G1_sweep"
+    ]
+  ],
+  "already_complete": [],
+  "jobs": [
+    {
+      "job_id": "G1_sweep",
+      "resource": "gpu",
+      "typical_seconds": 2960.9,
+      "worst_case_seconds": 4680,
+      "usd_per_second": 0.00064472,
+      "typical_usd": 1.909,
+      "worst_case_usd": 3.0173,
+      "job": {
+        "job_id": "G1_sweep",
+        "block": "G1",
+        "operation": "sweep",
+        "resource": "gpu",
+        "budget_item": "sae_bsf",
+        "output_dir": "featurizers_gpt2",
+        "depends_on": [],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": null,
+        "links": [],
+        "smoke_test": false
+      }
+    }
+  ],
+  "status": "launching"
+}

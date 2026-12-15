@@ -1,0 +1,62 @@
+# =====================================================================================================
+#  DRAFT -- NOT PRE-REGISTERED. Plausible full-size defaults for the manifold-aware board experiment.
+#  Do NOT run this for results until the board-experiment pre-registration is written and committed;
+#  scripts/run_board_walk_experiment.py refuses a non-smoke run while `preregistered: false`.
+#  Pipeline check only:
+#    .venv/bin/python scripts/run_board_walk_experiment.py --config configs/board_walk_experiment_DRAFT.yaml --smoke-test
+# =====================================================================================================
+experiment_name: board_walk_experiment_DRAFT
+preregistered: false
+preregistration_status: "DRAFT: defaults only, not pre-registered; every value below may change"
+
+data:
+  board_size: 8                      # 64 squares; vocab = 64 node + 4 direction + BOS = 69 tokens
+  topologies: [flat_grid, cylinder, mobius, torus, klein_bottle]
+  seeds: [0, 1, 2]                   # one model per (topology, seed); seed fixes labels, split, walks, init, batches
+  walk_length_in_moves: 32           # sequence length 2L + 2 = 66 tokens
+  num_train_walks: 200000            # ~13 epochs at 20k steps x batch 128
+  num_validation_walks: 2000         # fresh seen-edge walks; also used for representation extraction
+  num_held_out_edges: 8              # undirected edges never traversed in training
+  seam_edge_fraction: 0.5            # 4 of the 8 held-out edges are seam-crossing (0 for flat_grid)
+  num_test_walks_per_held_out_directed_edge: 64
+
+model:                               # HookedTransformer: gelu, LayerNorm, causal attention, learned positions
+  n_layers: 2
+  d_model: 128
+  n_heads: 4
+  d_mlp: 512
+
+training:
+  num_steps: 20000
+  batch_size: 128
+  learning_rate: 0.001
+  weight_decay: 0.1                  # on W_* matrices and embeddings only
+  adam_betas: [0.9, 0.98]
+  warmup_steps: 500
+  learning_rate_schedule: cosine     # cosine | constant
+  final_learning_rate_fraction: 0.1
+  gradient_clip_norm: 1.0
+  loss_target_positions: destination_nodes   # destination_nodes | all_tokens (both are always logged)
+  log_spaced_checkpoint_steps: [0, 10, 20, 50, 100, 200, 500]
+  linear_checkpoint_interval: 500    # plus every 500 steps and the final step
+  training_log_interval: 50
+  evaluation_batch_size: 512
+  device: auto                       # auto | cpu | mps | cuda
+
+geometry:
+  sites: all                         # blocks.0.hook_resid_pre and every blocks.{L}.hook_resid_post
+  representation_walks: validation   # extract node representations from the validation walks
+  first_position_to_include: 1       # 1 = include the start square (position right after BOS)
+  candidate_topologies: [flat_grid, cylinder, mobius, torus, klein_bottle]
+  seam_pair_comparisons:
+    - [cylinder, mobius]
+    - [torus, klein_bottle]
+    - [flat_grid, cylinder]
+    - [cylinder, torus]
+    - [mobius, klein_bottle]
+  save_node_representations: true    # .npz per checkpoint (gitignored)
+  persistent_homology:
+    coefficient_fields: [2, 3]
+    maxdim: 2
+    persistence_threshold_fraction: 0.25   # PLACEHOLDER: validation shows 0.25 overcounts; pre-registration must fix
+    checkpoint_steps: [0, 500, 2000, 5000, 10000]   # the final checkpoint is always included

@@ -1,0 +1,71 @@
+{
+  "provenance": {
+    "git_commit": "8369277cb49d8edcae7568dc7710cb4e4fe754c7",
+    "git_branch": "gating-and-setup",
+    "git_tree_dirty": false,
+    "git_dirty_paths": [],
+    "git_untracked_paths": [],
+    "utc_timestamp": "2026-11-29T04:00:48+00:00",
+    "python_version": "3.11.14",
+    "platform": "macOS-15.3.1-arm64-arm-64bit"
+  },
+  "smoke_test": false,
+  "step0_summary_used": "results/step0_baseline_calendar_circles__selection_excludes_L0_embed__analysis_site_L7/step0_summary.json",
+  "step0_git_commit": "810b31a2c6b4148673dd2aea2cce45ea3052fedd",
+  "analysis_site": "L7",
+  "analysis_site_hook": "blocks.6.hook_resid_post",
+  "plane_ridge_alpha": 0.1,
+  "plane_alpha_chosen_per_outer_fold": [
+    10.0,
+    10.0,
+    1000.0,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+  ],
+  "concept": "days_of_week",
+  "baseline_value_angles_degrees": {
+    "Monday": 0.00047486804165583805,
+    "Tuesday": 51.4286471890271,
+    "Wednesday": 102.8570892503919,
+    "Thursday": 154.28563552323314,
+    "Friday": -154.28593980347452,
+    "Saturday": -102.85720015429347,
+    "Sunday": -51.428706871369954
+  },
+  "num_bootstrap": 1000,
+  "arms": {
+    "tuesday_friday": {
+      "swapped_pair": [
+        "Tuesday",
+        "Friday"
+      ],
+      "baseline_angles_degrees_of_pair": [
+        51.4286471890271,
+        -154.28593980347452
+      ],
+      "baseline_gap_G_degrees": 154.2854130074984,
+      "bootstrap_gap_sd_degrees": 0.0036913678517793537,
+      "passes_gap_criterion": true,
+      "S_bootstrap": {
+        "mean": 6.094738805978436e-07,
+        "sd": 1.1962789546409487e-05,
+        "abs_percentile_97_5": 2.7745395406998254e-05,
+        "percentiles_2_5_97_5": [
+          -2.5643663954694753e-05,
+          2.215991361861704e-05
+        ]
+      },
+      "flip_rate_bootstrap": 0.0,
+      "R_bootstrap": {
+        "mean": 1.0008380861619677,
+        "percentile_2_5": 0.9798100605182768,
+        "percentile_97_5": 1.0217373248523427
+      },
+      "S_min_from_noise_floor": 0.25,
+      "R_min_noise_floor_term": 0.9798100605182768,
+      "note": "R_min = min(0.5, min R over NC runs, R_min_noise_floor_term); the NC term is filled after the gate."
+    }
+  }
+}

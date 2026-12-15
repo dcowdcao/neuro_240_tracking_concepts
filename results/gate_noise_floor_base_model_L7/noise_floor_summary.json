@@ -1,0 +1,113 @@
+{
+  "provenance": {
+    "git_commit": "810b31a2c6b4148673dd2aea2cce45ea3052fedd",
+    "git_branch": "gating-and-setup",
+    "git_tree_dirty": false,
+    "git_dirty_paths": [],
+    "git_untracked_paths": [
+      "results/step0_baseline_calendar_circles__selection_excludes_L0_embed__analysis_site_L7/"
+    ],
+    "utc_timestamp": "2026-11-29T03:49:21+00:00",
+    "python_version": "3.11.14",
+    "platform": "macOS-15.3.1-arm64-arm-64bit"
+  },
+  "smoke_test": false,
+  "step0_summary_used": "results/step0_baseline_calendar_circles__selection_excludes_L0_embed__analysis_site_L7/step0_summary.json",
+  "step0_git_commit": "810b31a2c6b4148673dd2aea2cce45ea3052fedd",
+  "analysis_site": "L7",
+  "analysis_site_hook": "blocks.6.hook_resid_post",
+  "plane_ridge_alpha": 1000.0,
+  "plane_alpha_chosen_per_outer_fold": [
+    100.0,
+    0.1,
+    10.0,
+    100.0,
+    1000.0,
+    0.1,
+    1000.0,
+    1000.0,
+    10.0,
+    10.0,
+    0.1,
+    1000.0
+  ],
+  "baseline_month_angles_degrees": {
+    "January": 1.4475850294288797,
+    "February": 29.550942023463186,
+    "March": 60.654471689193684,
+    "April": 90.31975114791578,
+    "May": 119.43612835606044,
+    "June": 149.74902861038024,
+    "July": -179.0820856893197,
+    "August": -150.39187883132686,
+    "September": -119.83058469517864,
+    "October": -90.20377885748628,
+    "November": -60.07278544469962,
+    "December": -31.523619856892804
+  },
+  "num_bootstrap": 1000,
+  "arms": {
+    "april_august": {
+      "swapped_pair": [
+        "April",
+        "August"
+      ],
+      "baseline_angles_degrees_of_pair": [
+        90.31975114791578,
+        -150.39187883132686
+      ],
+      "baseline_gap_G_degrees": 119.28837002075738,
+      "bootstrap_gap_sd_degrees": 0.3737944801838921,
+      "passes_gap_criterion": true,
+      "S_bootstrap": {
+        "mean": -6.309521301176569e-05,
+        "sd": 0.0015667683283745475,
+        "abs_percentile_97_5": 0.0033715833384986684,
+        "percentiles_2_5_97_5": [
+          -0.0031695441175147144,
+          0.002813196455601941
+        ]
+      },
+      "flip_rate_bootstrap": 0.0,
+      "R_bootstrap": {
+        "mean": 1.0009863029893136,
+        "percentile_2_5": 0.9719854391696917,
+        "percentile_97_5": 1.0373485191840752
+      },
+      "S_min_from_noise_floor": 0.25,
+      "R_min_noise_floor_term": 0.9719854391696917,
+      "note": "R_min = min(0.5, min R over NC runs, R_min_noise_floor_term); the NC term is filled after the gate."
+    },
+    "july_august": {
+      "swapped_pair": [
+        "July",
+        "August"
+      ],
+      "baseline_angles_degrees_of_pair": [
+        -179.0820856893197,
+        -150.39187883132686
+      ],
+      "baseline_gap_G_degrees": 28.690206857992848,
+      "bootstrap_gap_sd_degrees": 0.3099960396940431,
+      "passes_gap_criterion": false,
+      "S_bootstrap": {
+        "mean": 0.00011810121329925018,
+        "sd": 0.005402471324595571,
+        "abs_percentile_97_5": 0.012339305685539972,
+        "percentiles_2_5_97_5": [
+          -0.010181530591561442,
+          0.010835652302823727
+        ]
+      },
+      "flip_rate_bootstrap": 0.0,
+      "R_bootstrap": {
+        "mean": 1.0009274622898272,
+        "percentile_2_5": 0.9720111191453837,
+        "percentile_97_5": 1.0356067861159306
+      },
+      "S_min_from_noise_floor": 0.25,
+      "R_min_noise_floor_term": 0.9720111191453837,
+      "note": "R_min = min(0.5, min R over NC runs, R_min_noise_floor_term); the NC term is filled after the gate."
+    }
+  }
+}

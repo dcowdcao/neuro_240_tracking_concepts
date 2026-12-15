@@ -1,0 +1,510 @@
+{
+  "app": "neuro240-gate",
+  "smoke_test": false,
+  "grid": "configs/training_time_interventions_grid.yaml",
+  "only": "e1_timing__*",
+  "gpu": "A100",
+  "usd_per_gpu_second": 0.000583,
+  "budget_item": "interventions",
+  "estimated_total_usd": 3.36,
+  "estimated_worst_case_total_usd": 3.36,
+  "estimated_typical_total_usd": 2.52,
+  "confirm_estimate_usd": 3.36,
+  "budget_before_launch": {
+    "item": "interventions",
+    "estimated_cost_usd": 3.36,
+    "item_cap_usd": 40.0,
+    "spent_on_item_usd": 14.07,
+    "total_spent_usd": 176.104,
+    "total_budget_usd": 250.0,
+    "reserve_usd": 125.0,
+    "num_pending_rows": 7,
+    "violations": []
+  },
+  "git_commit": "13562e711513a8a6714d7e15dd4de10523af6f44",
+  "provenance": {
+    "git_commit": "13562e711513a8a6714d7e15dd4de10523af6f44",
+    "git_branch": "gating-and-setup",
+    "git_tree_dirty": false,
+    "git_dirty_paths": [],
+    "git_untracked_paths": [
+      "results/manifold_trajectories/board_distance_supervision/",
+      "results/manifold_trajectories/pythia_160m_pretraining_calendar_circles_SMOKE_TEST/"
+    ],
+    "utc_timestamp": "2026-12-07T04:14:37+00:00",
+    "python_version": "3.11.14",
+    "platform": "macOS-15.3.1-arm64-arm-64bit"
+  },
+  "results_volume": "neuro240-results",
+  "runs": [
+    {
+      "run_name": "e1_timing__T-lora16__april_august_p005__E1_expression_bsf_target0p001_from050__seed0",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 16.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 0.5597,
+      "config": {
+        "num_steps": 800,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": false,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": null,
+        "save_weights_every_evaluation": true,
+        "run_name": "e1_timing__T-lora16__april_august_p005__E1_expression_bsf_target0p001_from050__seed0",
+        "method": "lora",
+        "data_condition": "counterfactual",
+        "swap_arm": "april_august",
+        "lora_rank": 16,
+        "learning_rate": 0.001,
+        "seed": 0,
+        "extra": {
+          "phase": "e1_timing",
+          "condition": "T-lora16",
+          "concept": "months",
+          "arm_label": "april_august_p005__E1_expression_bsf_target0p001_from050",
+          "learning_rate_from": "T-lora16",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7"
+        },
+        "checkpoint_segments": [
+          [
+            200,
+            10
+          ],
+          [
+            null,
+            50
+          ]
+        ],
+        "save_training_state": true,
+        "disable_dropout": true,
+        "critical_fraction": 0.05,
+        "concept_direction_path": "/results/intervention_concept_directions/bsf.pt",
+        "intervention": {
+          "kind": "expression_shaping",
+          "concept_source": "bsf",
+          "target": 0.001,
+          "start_step": 50
+        },
+        "resume_from_checkpoint": "/results/gate_runs/baseline__T-lora16__april_august_p005__seed0/checkpoint_weights/step00050"
+      }
+    },
+    {
+      "run_name": "e1_timing__T-lora16__april_august_p005__E1_expression_bsf_target0p001_from050__seed1",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 16.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 0.5597,
+      "config": {
+        "num_steps": 800,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": false,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": null,
+        "save_weights_every_evaluation": true,
+        "run_name": "e1_timing__T-lora16__april_august_p005__E1_expression_bsf_target0p001_from050__seed1",
+        "method": "lora",
+        "data_condition": "counterfactual",
+        "swap_arm": "april_august",
+        "lora_rank": 16,
+        "learning_rate": 0.001,
+        "seed": 1,
+        "extra": {
+          "phase": "e1_timing",
+          "condition": "T-lora16",
+          "concept": "months",
+          "arm_label": "april_august_p005__E1_expression_bsf_target0p001_from050",
+          "learning_rate_from": "T-lora16",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7"
+        },
+        "checkpoint_segments": [
+          [
+            200,
+            10
+          ],
+          [
+            null,
+            50
+          ]
+        ],
+        "save_training_state": true,
+        "disable_dropout": true,
+        "critical_fraction": 0.05,
+        "concept_direction_path": "/results/intervention_concept_directions/bsf.pt",
+        "intervention": {
+          "kind": "expression_shaping",
+          "concept_source": "bsf",
+          "target": 0.001,
+          "start_step": 50
+        },
+        "resume_from_checkpoint": "/results/gate_runs/baseline__T-lora16__april_august_p005__seed1/checkpoint_weights/step00050"
+      }
+    },
+    {
+      "run_name": "e1_timing__T-lora16__april_august_p005__E1_expression_bsf_target0p001_from050__seed2",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 16.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 0.5597,
+      "config": {
+        "num_steps": 800,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": false,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": null,
+        "save_weights_every_evaluation": true,
+        "run_name": "e1_timing__T-lora16__april_august_p005__E1_expression_bsf_target0p001_from050__seed2",
+        "method": "lora",
+        "data_condition": "counterfactual",
+        "swap_arm": "april_august",
+        "lora_rank": 16,
+        "learning_rate": 0.001,
+        "seed": 2,
+        "extra": {
+          "phase": "e1_timing",
+          "condition": "T-lora16",
+          "concept": "months",
+          "arm_label": "april_august_p005__E1_expression_bsf_target0p001_from050",
+          "learning_rate_from": "T-lora16",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7"
+        },
+        "checkpoint_segments": [
+          [
+            200,
+            10
+          ],
+          [
+            null,
+            50
+          ]
+        ],
+        "save_training_state": true,
+        "disable_dropout": true,
+        "critical_fraction": 0.05,
+        "concept_direction_path": "/results/intervention_concept_directions/bsf.pt",
+        "intervention": {
+          "kind": "expression_shaping",
+          "concept_source": "bsf",
+          "target": 0.001,
+          "start_step": 50
+        },
+        "resume_from_checkpoint": "/results/gate_runs/baseline__T-lora16__april_august_p005__seed2/checkpoint_weights/step00050"
+      }
+    },
+    {
+      "run_name": "e1_timing__T-lora16__april_august_p005__E1_expression_bsf_target0p001_from200__seed0",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 16.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 0.5597,
+      "config": {
+        "num_steps": 800,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": false,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": null,
+        "save_weights_every_evaluation": true,
+        "run_name": "e1_timing__T-lora16__april_august_p005__E1_expression_bsf_target0p001_from200__seed0",
+        "method": "lora",
+        "data_condition": "counterfactual",
+        "swap_arm": "april_august",
+        "lora_rank": 16,
+        "learning_rate": 0.001,
+        "seed": 0,
+        "extra": {
+          "phase": "e1_timing",
+          "condition": "T-lora16",
+          "concept": "months",
+          "arm_label": "april_august_p005__E1_expression_bsf_target0p001_from200",
+          "learning_rate_from": "T-lora16",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7"
+        },
+        "checkpoint_segments": [
+          [
+            200,
+            10
+          ],
+          [
+            null,
+            50
+          ]
+        ],
+        "save_training_state": true,
+        "disable_dropout": true,
+        "critical_fraction": 0.05,
+        "concept_direction_path": "/results/intervention_concept_directions/bsf.pt",
+        "intervention": {
+          "kind": "expression_shaping",
+          "concept_source": "bsf",
+          "target": 0.001,
+          "start_step": 200
+        },
+        "resume_from_checkpoint": "/results/gate_runs/baseline__T-lora16__april_august_p005__seed0/checkpoint_weights/step00200"
+      }
+    },
+    {
+      "run_name": "e1_timing__T-lora16__april_august_p005__E1_expression_bsf_target0p001_from200__seed1",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 16.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 0.5597,
+      "config": {
+        "num_steps": 800,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": false,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": null,
+        "save_weights_every_evaluation": true,
+        "run_name": "e1_timing__T-lora16__april_august_p005__E1_expression_bsf_target0p001_from200__seed1",
+        "method": "lora",
+        "data_condition": "counterfactual",
+        "swap_arm": "april_august",
+        "lora_rank": 16,
+        "learning_rate": 0.001,
+        "seed": 1,
+        "extra": {
+          "phase": "e1_timing",
+          "condition": "T-lora16",
+          "concept": "months",
+          "arm_label": "april_august_p005__E1_expression_bsf_target0p001_from200",
+          "learning_rate_from": "T-lora16",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7"
+        },
+        "checkpoint_segments": [
+          [
+            200,
+            10
+          ],
+          [
+            null,
+            50
+          ]
+        ],
+        "save_training_state": true,
+        "disable_dropout": true,
+        "critical_fraction": 0.05,
+        "concept_direction_path": "/results/intervention_concept_directions/bsf.pt",
+        "intervention": {
+          "kind": "expression_shaping",
+          "concept_source": "bsf",
+          "target": 0.001,
+          "start_step": 200
+        },
+        "resume_from_checkpoint": "/results/gate_runs/baseline__T-lora16__april_august_p005__seed1/checkpoint_weights/step00200"
+      }
+    },
+    {
+      "run_name": "e1_timing__T-lora16__april_august_p005__E1_expression_bsf_target0p001_from200__seed2",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 16.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 0.5597,
+      "config": {
+        "num_steps": 800,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": false,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": null,
+        "save_weights_every_evaluation": true,
+        "run_name": "e1_timing__T-lora16__april_august_p005__E1_expression_bsf_target0p001_from200__seed2",
+        "method": "lora",
+        "data_condition": "counterfactual",
+        "swap_arm": "april_august",
+        "lora_rank": 16,
+        "learning_rate": 0.001,
+        "seed": 2,
+        "extra": {
+          "phase": "e1_timing",
+          "condition": "T-lora16",
+          "concept": "months",
+          "arm_label": "april_august_p005__E1_expression_bsf_target0p001_from200",
+          "learning_rate_from": "T-lora16",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7"
+        },
+        "checkpoint_segments": [
+          [
+            200,
+            10
+          ],
+          [
+            null,
+            50
+          ]
+        ],
+        "save_training_state": true,
+        "disable_dropout": true,
+        "critical_fraction": 0.05,
+        "concept_direction_path": "/results/intervention_concept_directions/bsf.pt",
+        "intervention": {
+          "kind": "expression_shaping",
+          "concept_source": "bsf",
+          "target": 0.001,
+          "start_step": 200
+        },
+        "resume_from_checkpoint": "/results/gate_runs/baseline__T-lora16__april_august_p005__seed2/checkpoint_weights/step00200"
+      }
+    }
+  ],
+  "status": "finished",
+  "function_call_ids": {
+    "e1_timing__T-lora16__april_august_p005__E1_expression_bsf_target0p001_from050__seed0": "fc-01M97BBXG9KFPN88YJB6TPANFX",
+    "e1_timing__T-lora16__april_august_p005__E1_expression_bsf_target0p001_from050__seed1": "fc-01M97BBXJJM281WZXQJD2PK9ZP",
+    "e1_timing__T-lora16__april_august_p005__E1_expression_bsf_target0p001_from050__seed2": "fc-01M97BBXMWCX0X57Q0R096QMVH",
+    "e1_timing__T-lora16__april_august_p005__E1_expression_bsf_target0p001_from200__seed0": "fc-01M97BBXQEZ67F9T63ZP3PPCFZ",
+    "e1_timing__T-lora16__april_august_p005__E1_expression_bsf_target0p001_from200__seed1": "fc-01M97BBXSW4YTYTY1GCVWC67Q7",
+    "e1_timing__T-lora16__april_august_p005__E1_expression_bsf_target0p001_from200__seed2": "fc-01M97BBXW79ZCCCX2XVDGXKFFG"
+  },
+  "spawned_utc": "2026-12-07T04:14:38+00:00",
+  "results": [
+    {
+      "run_name": "e1_timing__T-lora16__april_august_p005__E1_expression_bsf_target0p001_from050__seed0",
+      "status": "completed",
+      "wall_clock_seconds": 369.43159317970276,
+      "total_seconds": 357.5086772441864,
+      "final_step": 800,
+      "stop_reason": "reached num_steps",
+      "geometry_metrics_status": "failed",
+      "geometry_metrics_error": "FileNotFoundError: no step-0 geometry file in /results/gate_runs/e1_timing__T-lora16__april_august_p005__E1_expression_bsf_target0p001_from050__seed0",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "output_dir_on_volume": "gate_runs/e1_timing__T-lora16__april_august_p005__E1_expression_bsf_target0p001_from050__seed0"
+    },
+    {
+      "run_name": "e1_timing__T-lora16__april_august_p005__E1_expression_bsf_target0p001_from050__seed1",
+      "status": "completed",
+      "wall_clock_seconds": 373.3385605812073,
+      "total_seconds": 361.2246434688568,
+      "final_step": 800,
+      "stop_reason": "reached num_steps",
+      "geometry_metrics_status": "failed",
+      "geometry_metrics_error": "FileNotFoundError: no step-0 geometry file in /results/gate_runs/e1_timing__T-lora16__april_august_p005__E1_expression_bsf_target0p001_from050__seed1",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "output_dir_on_volume": "gate_runs/e1_timing__T-lora16__april_august_p005__E1_expression_bsf_target0p001_from050__seed1"
+    },
+    {
+      "run_name": "e1_timing__T-lora16__april_august_p005__E1_expression_bsf_target0p001_from050__seed2",
+      "status": "completed",
+      "wall_clock_seconds": 380.99348878860474,
+      "total_seconds": 368.49459862709045,
+      "final_step": 800,
+      "stop_reason": "reached num_steps",
+      "geometry_metrics_status": "failed",
+      "geometry_metrics_error": "FileNotFoundError: no step-0 geometry file in /results/gate_runs/e1_timing__T-lora16__april_august_p005__E1_expression_bsf_target0p001_from050__seed2",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "output_dir_on_volume": "gate_runs/e1_timing__T-lora16__april_august_p005__E1_expression_bsf_target0p001_from050__seed2"
+    },
+    {
+      "run_name": "e1_timing__T-lora16__april_august_p005__E1_expression_bsf_target0p001_from200__seed0",
+      "status": "completed",
+      "wall_clock_seconds": 258.2728145122528,
+      "total_seconds": 245.283935546875,
+      "final_step": 800,
+      "stop_reason": "reached num_steps",
+      "geometry_metrics_status": "failed",
+      "geometry_metrics_error": "FileNotFoundError: no step-0 geometry file in /results/gate_runs/e1_timing__T-lora16__april_august_p005__E1_expression_bsf_target0p001_from200__seed0",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "output_dir_on_volume": "gate_runs/e1_timing__T-lora16__april_august_p005__E1_expression_bsf_target0p001_from200__seed0"
+    },
+    {
+      "run_name": "e1_timing__T-lora16__april_august_p005__E1_expression_bsf_target0p001_from200__seed1",
+      "status": "completed",
+      "wall_clock_seconds": 235.62224698066711,
+      "total_seconds": 224.33476400375366,
+      "final_step": 800,
+      "stop_reason": "reached num_steps",
+      "geometry_metrics_status": "failed",
+      "geometry_metrics_error": "FileNotFoundError: no step-0 geometry file in /results/gate_runs/e1_timing__T-lora16__april_august_p005__E1_expression_bsf_target0p001_from200__seed1",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "output_dir_on_volume": "gate_runs/e1_timing__T-lora16__april_august_p005__E1_expression_bsf_target0p001_from200__seed1"
+    },
+    {
+      "run_name": "e1_timing__T-lora16__april_august_p005__E1_expression_bsf_target0p001_from200__seed2",
+      "status": "completed",
+      "wall_clock_seconds": 248.35365414619446,
+      "total_seconds": 235.89630341529846,
+      "final_step": 800,
+      "stop_reason": "reached num_steps",
+      "geometry_metrics_status": "failed",
+      "geometry_metrics_error": "FileNotFoundError: no step-0 geometry file in /results/gate_runs/e1_timing__T-lora16__april_august_p005__E1_expression_bsf_target0p001_from200__seed2",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "output_dir_on_volume": "gate_runs/e1_timing__T-lora16__april_august_p005__E1_expression_bsf_target0p001_from200__seed2"
+    }
+  ],
+  "finished_utc": "2026-12-07T04:21:41+00:00"
+}

@@ -1,0 +1,3184 @@
+{
+ "topology": "cylinder",
+ "seed": 2,
+ "run_directory": "/Users/dcao/Downloads/neuro_240/results/board_map_forcing_8x8/cylinder_seed2",
+ "provenance": {
+  "smoke_test": false,
+  "preregistered": true,
+  "git_commit": "301fb64d0ed9d0d226e2a3ead17c993d8ceb76d1",
+  "git_dirty": false,
+  "allow_dirty_tree": false,
+  "allow_unregistered_run": false,
+  "device": "cuda",
+  "torch_version": "2.15.0+cu132"
+ },
+ "primary_site": "blocks.0.hook_resid_pre",
+ "checkpoint_steps": [
+  0,
+  10,
+  20,
+  30,
+  50,
+  75,
+  100,
+  150,
+  200,
+  300,
+  400,
+  500,
+  750,
+  1000,
+  1250,
+  1500,
+  1750,
+  2000,
+  2500,
+  3000,
+  3500,
+  4000,
+  4500,
+  5000,
+  5500,
+  6000,
+  6500,
+  7000,
+  7500,
+  8000,
+  8500,
+  9000,
+  9500,
+  10000,
+  10500,
+  11000,
+  11500,
+  12000,
+  12500,
+  13000,
+  13500,
+  14000,
+  14500,
+  15000,
+  15500,
+  16000,
+  16500,
+  17000,
+  17500,
+  18000,
+  18500,
+  19000,
+  19500,
+  20000
+ ],
+ "valid": true,
+ "final_validation_destination_accuracy": 1.0,
+ "q1": {
+  "selected": true,
+  "related": true,
+  "seam_selected": true,
+  "argmax_class": "correct",
+  "final_primary_site_statistics": {
+   "step": 20000,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.7923716147998972,
+     "cylinder": 0.8673441623083067,
+     "mobius": 0.6627191315731075,
+     "torus": 0.8258989571224957,
+     "klein_bottle": 0.7150226469862857
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "torus",
+    "margin": 0.04144520518581096,
+    "margin_permutation_p_value": 0.000999000999000999,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": 0.00327634365338907,
+    "margin_bootstrap_upper": 0.07863388976573688,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": true,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.8592307658092391,
+    "rho_partner": 0.0765300196219571,
+    "difference": 0.7827007461872819,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.5597589073917073,
+    "bootstrap_upper": 1.0293075080952523,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  }
+ },
+ "q2": {
+  "formation_step": 1000,
+  "accuracy_step": 500,
+  "order": "BEHAVIOUR_FIRST",
+  "log10_lag": 0.3005963516120729,
+  "seam_formation_step": 400,
+  "seam_order": "GEOMETRY_FIRST",
+  "formation_first_crossing_step": 1000,
+  "accuracy_first_crossing_step": 500,
+  "relatedness_onset_step": 75,
+  "held_out_inference_steps": {
+   "seam": 1000,
+   "non_seam": 750
+  }
+ },
+ "q3": {
+  "chance_accuracy": 0.015625,
+  "seam": {
+   "num_edges": 4,
+   "num_inferred": 4,
+   "inferred": true,
+   "walk_accuracy": 0.99609375,
+   "num_walks": 512,
+   "walk_binomial_p_value_vs_chance": 0.0,
+   "walk_level_above_chance": true,
+   "edges": [
+    {
+     "edge": [
+      16,
+      23
+     ],
+     "accuracy": 1.0,
+     "directed_accuracies": {
+      "16->23": 1.0,
+      "23->16": 1.0
+     },
+     "inferred": true
+    },
+    {
+     "edge": [
+      32,
+      39
+     ],
+     "accuracy": 0.9921875,
+     "directed_accuracies": {
+      "32->39": 0.984375,
+      "39->32": 1.0
+     },
+     "inferred": true
+    },
+    {
+     "edge": [
+      40,
+      47
+     ],
+     "accuracy": 1.0,
+     "directed_accuracies": {
+      "40->47": 1.0,
+      "47->40": 1.0
+     },
+     "inferred": true
+    },
+    {
+     "edge": [
+      56,
+      63
+     ],
+     "accuracy": 0.9921875,
+     "directed_accuracies": {
+      "56->63": 1.0,
+      "63->56": 0.984375
+     },
+     "inferred": true
+    }
+   ]
+  },
+  "non_seam": {
+   "num_edges": 4,
+   "num_inferred": 4,
+   "inferred": true,
+   "walk_accuracy": 0.998046875,
+   "num_walks": 512,
+   "walk_binomial_p_value_vs_chance": 0.0,
+   "walk_level_above_chance": true,
+   "edges": [
+    {
+     "edge": [
+      0,
+      1
+     ],
+     "accuracy": 0.9921875,
+     "directed_accuracies": {
+      "0->1": 0.984375,
+      "1->0": 1.0
+     },
+     "inferred": true
+    },
+    {
+     "edge": [
+      2,
+      10
+     ],
+     "accuracy": 1.0,
+     "directed_accuracies": {
+      "2->10": 1.0,
+      "10->2": 1.0
+     },
+     "inferred": true
+    },
+    {
+     "edge": [
+      14,
+      22
+     ],
+     "accuracy": 1.0,
+     "directed_accuracies": {
+      "14->22": 1.0,
+      "22->14": 1.0
+     },
+     "inferred": true
+    },
+    {
+     "edge": [
+      49,
+      57
+     ],
+     "accuracy": 1.0,
+     "directed_accuracies": {
+      "49->57": 1.0,
+      "57->49": 1.0
+     },
+     "inferred": true
+    }
+   ]
+  },
+  "valid": true
+ },
+ "homology_final_primary_site": {
+  "persistence_threshold_fraction": 0.43,
+  "by_field": {
+   "2": {
+    "estimated_b1_to_bmaxdim": [
+     1,
+     0
+    ],
+    "ground_truth": [
+     1,
+     0
+    ],
+    "matches": true
+   },
+   "3": {
+    "estimated_b1_to_bmaxdim": [
+     1,
+     0
+    ],
+    "ground_truth": [
+     1,
+     0
+    ],
+    "matches": true
+   }
+  },
+  "matches_all_fields": true
+ },
+ "homology_final_by_site": {
+  "blocks.0.hook_resid_pre": {
+   "persistence_threshold_fraction": 0.43,
+   "by_field": {
+    "2": {
+     "estimated_b1_to_bmaxdim": [
+      1,
+      0
+     ],
+     "ground_truth": [
+      1,
+      0
+     ],
+     "matches": true
+    },
+    "3": {
+     "estimated_b1_to_bmaxdim": [
+      1,
+      0
+     ],
+     "ground_truth": [
+      1,
+      0
+     ],
+     "matches": true
+    }
+   },
+   "matches_all_fields": true
+  },
+  "blocks.0.hook_resid_post": {
+   "persistence_threshold_fraction": 0.43,
+   "by_field": {
+    "2": {
+     "estimated_b1_to_bmaxdim": [
+      0,
+      0
+     ],
+     "ground_truth": [
+      1,
+      0
+     ],
+     "matches": false
+    },
+    "3": {
+     "estimated_b1_to_bmaxdim": [
+      0,
+      0
+     ],
+     "ground_truth": [
+      1,
+      0
+     ],
+     "matches": false
+    }
+   },
+   "matches_all_fields": false
+  },
+  "blocks.1.hook_resid_post": {
+   "persistence_threshold_fraction": 0.43,
+   "by_field": {
+    "2": {
+     "estimated_b1_to_bmaxdim": [
+      0,
+      0
+     ],
+     "ground_truth": [
+      1,
+      0
+     ],
+     "matches": false
+    },
+    "3": {
+     "estimated_b1_to_bmaxdim": [
+      0,
+      0
+     ],
+     "ground_truth": [
+      1,
+      0
+     ],
+     "matches": false
+    }
+   },
+   "matches_all_fields": false
+  }
+ },
+ "primary_site_by_checkpoint": [
+  {
+   "step": 0,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.05275524461175067,
+     "cylinder": 0.058064751483184684,
+     "mobius": 0.0619280912338781,
+     "torus": 0.015713511190558513,
+     "klein_bottle": 0.021991762984339296
+    },
+    "argmax_candidate": "mobius",
+    "best_other_candidate": "mobius",
+    "margin": -0.0038633397506934175,
+    "margin_permutation_p_value": 0.23276723276723277,
+    "own_rho_permutation_p_value": 0.04395604395604396,
+    "margin_bootstrap_lower": -0.07116998539022262,
+    "margin_bootstrap_upper": 0.03127993942852086,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": false,
+   "related": false,
+   "argmax_class": "gluing_confused",
+   "seam_selected": false,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.05206667800228148,
+    "rho_partner": 0.07647554353411737,
+    "difference": -0.02440886553183589,
+    "permutation_p_value": 0.7022977022977023,
+    "bootstrap_lower": -0.20768629648156528,
+    "bootstrap_upper": 0.16365531861245072,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 10,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.05262637824813596,
+     "cylinder": 0.05796371124323114,
+     "mobius": 0.061848168386064745,
+     "torus": 0.015692365943480842,
+     "klein_bottle": 0.021988565244603565
+    },
+    "argmax_candidate": "mobius",
+    "best_other_candidate": "mobius",
+    "margin": -0.003884457142833607,
+    "margin_permutation_p_value": 0.24975024975024976,
+    "own_rho_permutation_p_value": 0.03896103896103896,
+    "margin_bootstrap_lower": -0.07219622581316411,
+    "margin_bootstrap_upper": 0.03068224208250112,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": false,
+   "related": false,
+   "argmax_class": "gluing_confused",
+   "seam_selected": false,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.05208672888220023,
+    "rho_partner": 0.07650961204135863,
+    "difference": -0.0244228831591584,
+    "permutation_p_value": 0.7222777222777222,
+    "bootstrap_lower": -0.18762168795914902,
+    "bootstrap_upper": 0.14930870736339516,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 20,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.052483265781420665,
+     "cylinder": 0.057840764074753186,
+     "mobius": 0.06186937107363953,
+     "torus": 0.015699216147258527,
+     "klein_bottle": 0.02208399629835871
+    },
+    "argmax_candidate": "mobius",
+    "best_other_candidate": "mobius",
+    "margin": -0.004028606998886346,
+    "margin_permutation_p_value": 0.25674325674325676,
+    "own_rho_permutation_p_value": 0.03896103896103896,
+    "margin_bootstrap_lower": -0.07033512553727457,
+    "margin_bootstrap_upper": 0.033018842723243395,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": false,
+   "related": false,
+   "argmax_class": "gluing_confused",
+   "seam_selected": false,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.05184429927427542,
+    "rho_partner": 0.07682687239600029,
+    "difference": -0.024982573121724874,
+    "permutation_p_value": 0.7242757242757243,
+    "bootstrap_lower": -0.1963786889753081,
+    "bootstrap_upper": 0.14683648789159245,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 30,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.05236265437574781,
+     "cylinder": 0.057814843437521794,
+     "mobius": 0.06194196503728837,
+     "torus": 0.01579031434332997,
+     "klein_bottle": 0.022243167373264136
+    },
+    "argmax_candidate": "mobius",
+    "best_other_candidate": "mobius",
+    "margin": -0.004127121599766574,
+    "margin_permutation_p_value": 0.24275724275724275,
+    "own_rho_permutation_p_value": 0.03496503496503497,
+    "margin_bootstrap_lower": -0.06942757641449845,
+    "margin_bootstrap_upper": 0.03308566874869468,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": false,
+   "related": false,
+   "argmax_class": "gluing_confused",
+   "seam_selected": false,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.051563586955412986,
+    "rho_partner": 0.07691646460815507,
+    "difference": -0.025352877652742085,
+    "permutation_p_value": 0.7012987012987013,
+    "bootstrap_lower": -0.20664415899667557,
+    "bootstrap_upper": 0.150292342228519,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 50,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.05485555587482616,
+     "cylinder": 0.060861874933931394,
+     "mobius": 0.06487426703323813,
+     "torus": 0.018468815376697777,
+     "klein_bottle": 0.024903710697121828
+    },
+    "argmax_candidate": "mobius",
+    "best_other_candidate": "mobius",
+    "margin": -0.00401239209930674,
+    "margin_permutation_p_value": 0.23376623376623376,
+    "own_rho_permutation_p_value": 0.03996003996003996,
+    "margin_bootstrap_lower": -0.07055773958286553,
+    "margin_bootstrap_upper": 0.03473555312776415,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": false,
+   "related": false,
+   "argmax_class": "gluing_confused",
+   "seam_selected": false,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.053442127022686955,
+    "rho_partner": 0.07817414985764137,
+    "difference": -0.024732022834954417,
+    "permutation_p_value": 0.7102897102897103,
+    "bootstrap_lower": -0.20956034699935266,
+    "bootstrap_upper": 0.1595477811324442,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 75,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.07115226510426682,
+     "cylinder": 0.08020746618271504,
+     "mobius": 0.08053033153844799,
+     "torus": 0.03377090998828829,
+     "klein_bottle": 0.03802456183487296
+    },
+    "argmax_candidate": "mobius",
+    "best_other_candidate": "mobius",
+    "margin": -0.0003228653557329486,
+    "margin_permutation_p_value": 0.17282717282717283,
+    "own_rho_permutation_p_value": 0.007992007992007992,
+    "margin_bootstrap_lower": -0.06629919843845035,
+    "margin_bootstrap_upper": 0.03457947199686931,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": false,
+   "related": true,
+   "argmax_class": "gluing_confused",
+   "seam_selected": false,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.0656603064047612,
+    "rho_partner": 0.07786145711344167,
+    "difference": -0.01220115070868047,
+    "permutation_p_value": 0.5704295704295704,
+    "bootstrap_lower": -0.19305851833264395,
+    "bootstrap_upper": 0.16910973308954882,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 100,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.11602000572953111,
+     "cylinder": 0.13020835766846123,
+     "mobius": 0.11796225106094234,
+     "torus": 0.0733865422810262,
+     "klein_bottle": 0.06973955362401962
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "mobius",
+    "margin": 0.012246106607518889,
+    "margin_permutation_p_value": 0.025974025974025976,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": -0.06324660859545177,
+    "margin_bootstrap_upper": 0.04672816222222,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": false,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": false,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.09528157466377446,
+    "rho_partner": 0.07010850410146505,
+    "difference": 0.025173070562309413,
+    "permutation_p_value": 0.3066933066933067,
+    "bootstrap_lower": -0.16845073071597064,
+    "bootstrap_upper": 0.20217665400071527,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 150,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.18858057314356283,
+     "cylinder": 0.20342657968137912,
+     "mobius": 0.17905892374199356,
+     "torus": 0.145619919355281,
+     "klein_bottle": 0.13507975714728368
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "flat_grid",
+    "margin": 0.014846006537816286,
+    "margin_permutation_p_value": 0.03196803196803197,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": -0.05463933365934549,
+    "margin_bootstrap_upper": 0.053726337620850856,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": false,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": false,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.10899984925791402,
+    "rho_partner": 0.054050797212378855,
+    "difference": 0.054949052045535164,
+    "permutation_p_value": 0.11988011988011989,
+    "bootstrap_lower": -0.1649338205232658,
+    "bootstrap_upper": 0.2594144567766952,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 200,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.27341138167085466,
+     "cylinder": 0.287141400686187,
+     "mobius": 0.25001122921625574,
+     "torus": 0.2162593872088731,
+     "klein_bottle": 0.19915236709381212
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "flat_grid",
+    "margin": 0.013730019015332329,
+    "margin_permutation_p_value": 0.04095904095904096,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": -0.04574929742719942,
+    "margin_bootstrap_upper": 0.05710468739098559,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": false,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": false,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.14665337598631523,
+    "rho_partner": 0.05615621419801638,
+    "difference": 0.09049716178829885,
+    "permutation_p_value": 0.023976023976023976,
+    "bootstrap_lower": -0.10950949576525128,
+    "bootstrap_upper": 0.2985069402697454,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 300,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.40824802976318647,
+     "cylinder": 0.4198050485990512,
+     "mobius": 0.36229440871027,
+     "torus": 0.32961101731701886,
+     "klein_bottle": 0.3003867696035297
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "flat_grid",
+    "margin": 0.01155701883586474,
+    "margin_permutation_p_value": 0.030969030969030968,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": -0.0440983454819356,
+    "margin_bootstrap_upper": 0.06255030416267923,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": false,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": false,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.21397885629080257,
+    "rho_partner": 0.06425638941294648,
+    "difference": 0.1497224668778561,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": -0.05917484797151263,
+    "bootstrap_upper": 0.36098204859828353,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 400,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.4915380454532745,
+     "cylinder": 0.5054407868480982,
+     "mobius": 0.43043419846468767,
+     "torus": 0.4054971228431503,
+     "klein_bottle": 0.36617964420923477
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "flat_grid",
+    "margin": 0.013902741394823726,
+    "margin_permutation_p_value": 0.028971028971028972,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": -0.04434151004658057,
+    "margin_bootstrap_upper": 0.07236539306011301,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": false,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.2788628422355345,
+    "rho_partner": 0.06673291427082104,
+    "difference": 0.21212992796471344,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.0015009467474044174,
+    "bootstrap_upper": 0.4328516650726782,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 500,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.5503436038617173,
+     "cylinder": 0.5715975356681106,
+     "mobius": 0.47933339260120233,
+     "torus": 0.46154128013117335,
+     "klein_bottle": 0.4122126588474939
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "flat_grid",
+    "margin": 0.021253931806393234,
+    "margin_permutation_p_value": 0.008991008991008992,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": -0.03440084733209643,
+    "margin_bootstrap_upper": 0.07723334552056989,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": false,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.34878063259038283,
+    "rho_partner": 0.075977380663165,
+    "difference": 0.2728032519272178,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.06475449351011016,
+    "bootstrap_upper": 0.5096737787345349,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 750,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.6400134301200238,
+     "cylinder": 0.6800200795068522,
+     "mobius": 0.5540270459284165,
+     "torus": 0.5593546263099768,
+     "klein_bottle": 0.4923294029160074
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "flat_grid",
+    "margin": 0.04000664938682841,
+    "margin_permutation_p_value": 0.000999000999000999,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": -0.01657099743017982,
+    "margin_bootstrap_upper": 0.10058175702397901,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": false,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.49121166534399424,
+    "rho_partner": 0.09065361586932003,
+    "difference": 0.4005580494746742,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.19075053713621054,
+    "bootstrap_upper": 0.6253469188695178,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 1000,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.6970378041236732,
+     "cylinder": 0.7551745228757064,
+     "mobius": 0.6054800533007226,
+     "torus": 0.6224860805397776,
+     "klein_bottle": 0.5418775448906337
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "flat_grid",
+    "margin": 0.05813671875203319,
+    "margin_permutation_p_value": 0.000999000999000999,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": 0.0017399572220110908,
+    "margin_bootstrap_upper": 0.11760321200544496,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": true,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.6170476390103821,
+    "rho_partner": 0.11803170523958839,
+    "difference": 0.4990159337707937,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.2988283603547554,
+    "bootstrap_upper": 0.7359294885095677,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 1250,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.7328191470304782,
+     "cylinder": 0.7955117870171853,
+     "mobius": 0.6289799303220909,
+     "torus": 0.6610038963208507,
+     "klein_bottle": 0.5716324654041535
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "flat_grid",
+    "margin": 0.06269263998670704,
+    "margin_permutation_p_value": 0.000999000999000999,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": 0.004548795581504862,
+    "margin_bootstrap_upper": 0.1261621052025623,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": true,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.6965938619022116,
+    "rho_partner": 0.11563995355532894,
+    "difference": 0.5809539083468827,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.3505194278647915,
+    "bootstrap_upper": 0.803218417245984,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 1500,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.7584230833148011,
+     "cylinder": 0.8264086900557263,
+     "mobius": 0.6465690919604308,
+     "torus": 0.6964830520907717,
+     "klein_bottle": 0.5971810217963418
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "flat_grid",
+    "margin": 0.06798560674092513,
+    "margin_permutation_p_value": 0.000999000999000999,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": 0.009247914701823123,
+    "margin_bootstrap_upper": 0.12785535119053704,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": true,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.7461858479023155,
+    "rho_partner": 0.11660116317291855,
+    "difference": 0.6295846847293969,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.4022086673170924,
+    "bootstrap_upper": 0.8657428393393107,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 1750,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.7753905679358547,
+     "cylinder": 0.8413482872500732,
+     "mobius": 0.652233820532823,
+     "torus": 0.7149921124146633,
+     "klein_bottle": 0.6106165877970393
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "flat_grid",
+    "margin": 0.06595771931421845,
+    "margin_permutation_p_value": 0.000999000999000999,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": 0.006452958143733739,
+    "margin_bootstrap_upper": 0.1229346995369459,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": true,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.7673164573691801,
+    "rho_partner": 0.09573434915402877,
+    "difference": 0.6715821082151513,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.45338496716625054,
+    "bootstrap_upper": 0.9034702333010988,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 2000,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.7963121788849047,
+     "cylinder": 0.8660286057341312,
+     "mobius": 0.6648915577541926,
+     "torus": 0.7352627692391926,
+     "klein_bottle": 0.6233297509822141
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "flat_grid",
+    "margin": 0.06971642684922652,
+    "margin_permutation_p_value": 0.000999000999000999,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": 0.011934697182397312,
+    "margin_bootstrap_upper": 0.13103545677274248,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": true,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.8138479762793357,
+    "rho_partner": 0.08832199740509902,
+    "difference": 0.7255259788742366,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.4798456574003978,
+    "bootstrap_upper": 0.9550801979506328,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 2500,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.8053093770738945,
+     "cylinder": 0.8828762160105563,
+     "mobius": 0.6729099390647166,
+     "torus": 0.762275239637892,
+     "klein_bottle": 0.6445996361530768
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "flat_grid",
+    "margin": 0.07756683893666183,
+    "margin_permutation_p_value": 0.000999000999000999,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": 0.016044727840743983,
+    "margin_bootstrap_upper": 0.1344461146277926,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": true,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.8568483491967083,
+    "rho_partner": 0.09060877785855964,
+    "difference": 0.7662395713381487,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.523555540073074,
+    "bootstrap_upper": 1.0198737446774877,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 3000,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.823930354383775,
+     "cylinder": 0.8948536843567387,
+     "mobius": 0.680692008404397,
+     "torus": 0.7737392459433018,
+     "klein_bottle": 0.6535797484252672
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "flat_grid",
+    "margin": 0.07092332997296369,
+    "margin_permutation_p_value": 0.000999000999000999,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": 0.012421879442961452,
+    "margin_bootstrap_upper": 0.12994835404114868,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": true,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.8823549701862927,
+    "rho_partner": 0.07819350982116595,
+    "difference": 0.8041614603651268,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.5467645656298331,
+    "bootstrap_upper": 1.0467570150725725,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 3500,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.8213815399513917,
+     "cylinder": 0.8920974368937811,
+     "mobius": 0.6805252495635776,
+     "torus": 0.7850648448328004,
+     "klein_bottle": 0.6675889268888586
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "flat_grid",
+    "margin": 0.07071589694238933,
+    "margin_permutation_p_value": 0.000999000999000999,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": 0.009341488839700712,
+    "margin_bootstrap_upper": 0.11782616992055618,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": true,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.8833962516553926,
+    "rho_partner": 0.08645275521258794,
+    "difference": 0.7969434964428046,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.5480413283662289,
+    "bootstrap_upper": 1.0663544538301761,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 4000,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.8287304598849055,
+     "cylinder": 0.9066080046857065,
+     "mobius": 0.6884760138998613,
+     "torus": 0.7901128028103569,
+     "klein_bottle": 0.6682314100747175
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "flat_grid",
+    "margin": 0.077877544800801,
+    "margin_permutation_p_value": 0.000999000999000999,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": 0.01652101144616744,
+    "margin_bootstrap_upper": 0.12334636707394822,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": true,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.9070603828195365,
+    "rho_partner": 0.08474040415305516,
+    "difference": 0.8223199786664813,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.5723731658292961,
+    "bootstrap_upper": 1.0694150578670005,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 4500,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.8427368538041448,
+     "cylinder": 0.9147700025210734,
+     "mobius": 0.6924856499897363,
+     "torus": 0.7919283208803138,
+     "klein_bottle": 0.6659966672740288
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "flat_grid",
+    "margin": 0.07203314871692867,
+    "margin_permutation_p_value": 0.000999000999000999,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": 0.0158450135306668,
+    "margin_bootstrap_upper": 0.12261097029956008,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": true,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.9153684752493738,
+    "rho_partner": 0.0688697597686738,
+    "difference": 0.8464987154807,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.5824254677318036,
+    "bootstrap_upper": 1.0997466728325063,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 5000,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.8374212666363545,
+     "cylinder": 0.9132540087821904,
+     "mobius": 0.695247540581041,
+     "torus": 0.7964128971680148,
+     "klein_bottle": 0.6741273262355246
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "flat_grid",
+    "margin": 0.07583274214583591,
+    "margin_permutation_p_value": 0.000999000999000999,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": 0.015140270825495312,
+    "margin_bootstrap_upper": 0.12496987214011628,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": true,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.9181209442869618,
+    "rho_partner": 0.08324465839970942,
+    "difference": 0.8348762858872524,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.5877778840477375,
+    "bootstrap_upper": 1.1066631975131025,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 5500,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.8364026746861744,
+     "cylinder": 0.9236060787933943,
+     "mobius": 0.7000991728110175,
+     "torus": 0.801391282763454,
+     "klein_bottle": 0.6740359997432213
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "flat_grid",
+    "margin": 0.08720340410721994,
+    "margin_permutation_p_value": 0.000999000999000999,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": 0.026475123027365443,
+    "margin_bootstrap_upper": 0.12944948716609708,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": true,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.932622278090464,
+    "rho_partner": 0.08681246501106155,
+    "difference": 0.8458098130794025,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.5799894660855117,
+    "bootstrap_upper": 1.1032474928663343,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 6000,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.8407922268326811,
+     "cylinder": 0.9240298176666659,
+     "mobius": 0.701178348034676,
+     "torus": 0.7980898175386223,
+     "klein_bottle": 0.6713872212379437
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "flat_grid",
+    "margin": 0.08323759083398485,
+    "margin_permutation_p_value": 0.000999000999000999,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": 0.021709714229107058,
+    "margin_bootstrap_upper": 0.13142199194721582,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": true,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.9313418330330551,
+    "rho_partner": 0.07382871804471938,
+    "difference": 0.8575131149883357,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.6011461615872359,
+    "bootstrap_upper": 1.1090040334980644,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 6500,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.8409627939247382,
+     "cylinder": 0.9299616535287719,
+     "mobius": 0.7069451464638358,
+     "torus": 0.8043662691790752,
+     "klein_bottle": 0.6766205848164908
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "flat_grid",
+    "margin": 0.08899885960403375,
+    "margin_permutation_p_value": 0.000999000999000999,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": 0.028694325614973915,
+    "margin_bootstrap_upper": 0.13988074313445542,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": true,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.936475147686397,
+    "rho_partner": 0.09388995643850918,
+    "difference": 0.8425851912478878,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.6008495957032182,
+    "bootstrap_upper": 1.0804804053070582,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 7000,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.8374246697247117,
+     "cylinder": 0.9272933352514052,
+     "mobius": 0.7064838187439316,
+     "torus": 0.8059928833656904,
+     "klein_bottle": 0.6797050672926264
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "flat_grid",
+    "margin": 0.08986866552669348,
+    "margin_permutation_p_value": 0.000999000999000999,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": 0.025237776191063852,
+    "margin_bootstrap_upper": 0.13551087437515216,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": true,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.9325559241476401,
+    "rho_partner": 0.0969632877910089,
+    "difference": 0.8355926363566312,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.5891572153795256,
+    "bootstrap_upper": 1.0822495441871847,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 7500,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.8357997105095063,
+     "cylinder": 0.9295975114319123,
+     "mobius": 0.709279841504842,
+     "torus": 0.8109862299964636,
+     "klein_bottle": 0.6865443882666624
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "flat_grid",
+    "margin": 0.09379780092240597,
+    "margin_permutation_p_value": 0.000999000999000999,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": 0.02846682947349385,
+    "margin_bootstrap_upper": 0.13780909030198876,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": true,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.937759892313933,
+    "rho_partner": 0.1029637031525002,
+    "difference": 0.8347961891614328,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.5792322434607443,
+    "bootstrap_upper": 1.0846089668825185,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 8000,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.8356695530651637,
+     "cylinder": 0.9260621611393685,
+     "mobius": 0.7066185181708772,
+     "torus": 0.8139296055759023,
+     "klein_bottle": 0.6895146589340281
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "flat_grid",
+    "margin": 0.0903926080742048,
+    "margin_permutation_p_value": 0.000999000999000999,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": 0.02812520287452612,
+    "margin_bootstrap_upper": 0.1365055817771548,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": true,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.9294354284439971,
+    "rho_partner": 0.09769192641820595,
+    "difference": 0.8317435020257911,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.5913424518523559,
+    "bootstrap_upper": 1.0644229915946857,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 8500,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.836947143768082,
+     "cylinder": 0.9299091501992647,
+     "mobius": 0.7069728821923998,
+     "torus": 0.813273032572154,
+     "klein_bottle": 0.6866769274195897
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "flat_grid",
+    "margin": 0.09296200643118269,
+    "margin_permutation_p_value": 0.000999000999000999,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": 0.0296073798315944,
+    "margin_bootstrap_upper": 0.1369629101468051,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": true,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.9364474071906741,
+    "rho_partner": 0.0949642667953905,
+    "difference": 0.8414831403952836,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.5884249140288365,
+    "bootstrap_upper": 1.0973391570964146,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 9000,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.8385702356325082,
+     "cylinder": 0.9325812457371079,
+     "mobius": 0.7071190738323587,
+     "torus": 0.8143461360222736,
+     "klein_bottle": 0.685732496465998
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "flat_grid",
+    "margin": 0.09401101010459967,
+    "margin_permutation_p_value": 0.000999000999000999,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": 0.03209393535632311,
+    "margin_bootstrap_upper": 0.13602111100918313,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": true,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.9377539804050082,
+    "rho_partner": 0.08966248630810153,
+    "difference": 0.8480914940969067,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.5921296522834666,
+    "bootstrap_upper": 1.1025332807536683,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 9500,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.8365946197759014,
+     "cylinder": 0.9282878956195197,
+     "mobius": 0.7061741407227765,
+     "torus": 0.8168690803448564,
+     "klein_bottle": 0.6917475403638258
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "flat_grid",
+    "margin": 0.0916932758436183,
+    "margin_permutation_p_value": 0.000999000999000999,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": 0.030734236628242935,
+    "margin_bootstrap_upper": 0.13240996657527046,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": true,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.933732972811901,
+    "rho_partner": 0.08642379907666695,
+    "difference": 0.8473091737352341,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.5879791037244524,
+    "bootstrap_upper": 1.110291801375068,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 10000,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.8242355814905218,
+     "cylinder": 0.9094850299046304,
+     "mobius": 0.6904421563421415,
+     "torus": 0.81933584348229,
+     "klein_bottle": 0.6975397447567859
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "flat_grid",
+    "margin": 0.08524944841410864,
+    "margin_permutation_p_value": 0.000999000999000999,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": 0.020014409336120843,
+    "margin_bootstrap_upper": 0.11499874231859376,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": true,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.9122204044180897,
+    "rho_partner": 0.07532278761074693,
+    "difference": 0.8368976168073428,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.5586971168438081,
+    "bootstrap_upper": 1.1133775392459517,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 10500,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.8292325974363703,
+     "cylinder": 0.919268087249952,
+     "mobius": 0.695888414084719,
+     "torus": 0.8197740186697647,
+     "klein_bottle": 0.6938292689317866
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "flat_grid",
+    "margin": 0.09003548981358167,
+    "margin_permutation_p_value": 0.000999000999000999,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": 0.026344137909816778,
+    "margin_bootstrap_upper": 0.12503173602664114,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": true,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.9248710213340816,
+    "rho_partner": 0.08012870998464595,
+    "difference": 0.8447423113494357,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.5983543648345611,
+    "bootstrap_upper": 1.1006510249125638,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 11000,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.8245133274428703,
+     "cylinder": 0.9145884043691038,
+     "mobius": 0.6941460817484804,
+     "torus": 0.8203766225333335,
+     "klein_bottle": 0.6969685186668293
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "flat_grid",
+    "margin": 0.09007507692623351,
+    "margin_permutation_p_value": 0.000999000999000999,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": 0.02424126966676215,
+    "margin_bootstrap_upper": 0.12341652956382428,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": true,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.9204989373033043,
+    "rho_partner": 0.0832734050122156,
+    "difference": 0.8372255322910888,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.5866714865101568,
+    "bootstrap_upper": 1.0840953909604403,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 11500,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.8220036566326937,
+     "cylinder": 0.9133290456280321,
+     "mobius": 0.6949671959139284,
+     "torus": 0.8202610253445851,
+     "klein_bottle": 0.6985442645809342
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "flat_grid",
+    "margin": 0.09132538899533837,
+    "margin_permutation_p_value": 0.000999000999000999,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": 0.02576891205593208,
+    "margin_bootstrap_upper": 0.12226465980348383,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": true,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.923223211082945,
+    "rho_partner": 0.09102476564624007,
+    "difference": 0.832198445436705,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.5589078476221705,
+    "bootstrap_upper": 1.085825284303873,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 12000,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.8156696646919522,
+     "cylinder": 0.9036204872088284,
+     "mobius": 0.6875628848216413,
+     "torus": 0.8213169081435413,
+     "klein_bottle": 0.702111390983601
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "torus",
+    "margin": 0.08230357906528707,
+    "margin_permutation_p_value": 0.000999000999000999,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": 0.018553773445512824,
+    "margin_bootstrap_upper": 0.11216079668784888,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": true,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.9109616225793971,
+    "rho_partner": 0.08425288507157297,
+    "difference": 0.8267087375078241,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.5802152109442871,
+    "bootstrap_upper": 1.0888032977035864,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 12500,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.819553216361665,
+     "cylinder": 0.9056455539872479,
+     "mobius": 0.6903279231508773,
+     "torus": 0.8210528423020831,
+     "klein_bottle": 0.7020995068463742
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "torus",
+    "margin": 0.0845927116851648,
+    "margin_permutation_p_value": 0.000999000999000999,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": 0.01859265749985719,
+    "margin_bootstrap_upper": 0.11583100903747093,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": true,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.9157492352577277,
+    "rho_partner": 0.09171753386482892,
+    "difference": 0.8240317013928987,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.575378709704203,
+    "bootstrap_upper": 1.0837957169922172,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 13000,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.8138199292063175,
+     "cylinder": 0.9049077586634708,
+     "mobius": 0.6912359208223566,
+     "torus": 0.8247203890767152,
+     "klein_bottle": 0.7069797349576874
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "torus",
+    "margin": 0.08018736958675565,
+    "margin_permutation_p_value": 0.000999000999000999,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": 0.02098258123093156,
+    "margin_bootstrap_upper": 0.11014605917705482,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": true,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.9116105682744169,
+    "rho_partner": 0.10075612254982177,
+    "difference": 0.8108544457245951,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.5713366802458558,
+    "bootstrap_upper": 1.0387170560117702,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 13500,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.817802332560394,
+     "cylinder": 0.9041219820825883,
+     "mobius": 0.6917705076882649,
+     "torus": 0.8235109237576459,
+     "klein_bottle": 0.7065725958708866
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "torus",
+    "margin": 0.08061105832494242,
+    "margin_permutation_p_value": 0.000999000999000999,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": 0.01672413401454953,
+    "margin_bootstrap_upper": 0.11079918819742986,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": true,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.911526065184615,
+    "rho_partner": 0.0963406680116843,
+    "difference": 0.8151853971729307,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.5794507371116984,
+    "bootstrap_upper": 1.0622125153461173,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 14000,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.8134954508478949,
+     "cylinder": 0.9009866667282423,
+     "mobius": 0.6883611689783953,
+     "torus": 0.8262599248048924,
+     "klein_bottle": 0.7089840018601099
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "torus",
+    "margin": 0.07472674192334994,
+    "margin_permutation_p_value": 0.000999000999000999,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": 0.018752030883137264,
+    "margin_bootstrap_upper": 0.10557422200341189,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": true,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.905748559168605,
+    "rho_partner": 0.0935692179951824,
+    "difference": 0.8121793411734226,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.5399419045828803,
+    "bootstrap_upper": 1.065304141110407,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 14500,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.8097352651841752,
+     "cylinder": 0.8981244313461151,
+     "mobius": 0.6873918854433071,
+     "torus": 0.8252982798787389,
+     "klein_bottle": 0.7094628991811295
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "torus",
+    "margin": 0.07282615146737614,
+    "margin_permutation_p_value": 0.000999000999000999,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": 0.016818032681856422,
+    "margin_bootstrap_upper": 0.10745971994427184,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": true,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.9028879807475376,
+    "rho_partner": 0.09455540280381233,
+    "difference": 0.8083325779437253,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.5704370781430931,
+    "bootstrap_upper": 1.0596671396313424,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 15000,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.8067349085317295,
+     "cylinder": 0.8918942037287518,
+     "mobius": 0.682534682311105,
+     "torus": 0.8264505888100382,
+     "klein_bottle": 0.7115083787441758
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "torus",
+    "margin": 0.06544361491871364,
+    "margin_permutation_p_value": 0.000999000999000999,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": 0.01526761722659664,
+    "margin_bootstrap_upper": 0.10007265784570513,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": true,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.8945387116653317,
+    "rho_partner": 0.0901878453182908,
+    "difference": 0.8043508663470409,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.575795466343935,
+    "bootstrap_upper": 1.0595598379106828,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 15500,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.8051139507824787,
+     "cylinder": 0.887092241645676,
+     "mobius": 0.6784111040472464,
+     "torus": 0.8253819094498585,
+     "klein_bottle": 0.7113078279625408
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "torus",
+    "margin": 0.06171033219581756,
+    "margin_permutation_p_value": 0.000999000999000999,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": 0.012841791516697044,
+    "margin_bootstrap_upper": 0.09495093114920213,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": true,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.888564334947934,
+    "rho_partner": 0.08711095206774008,
+    "difference": 0.8014533828801939,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.5591761095080588,
+    "bootstrap_upper": 1.0338287040567489,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 16000,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.8023419886689407,
+     "cylinder": 0.8813207649732655,
+     "mobius": 0.6731226964532296,
+     "torus": 0.824409584865732,
+     "klein_bottle": 0.7107828736438347
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "torus",
+    "margin": 0.05691118010753349,
+    "margin_permutation_p_value": 0.000999000999000999,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": 0.009856606291482665,
+    "margin_bootstrap_upper": 0.09021826145773125,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": true,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.8786782175974811,
+    "rho_partner": 0.08080324966614999,
+    "difference": 0.7978749679313311,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.5557047270241825,
+    "bootstrap_upper": 1.0558683917856255,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 16500,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.8024066768244535,
+     "cylinder": 0.879406893886285,
+     "mobius": 0.6726440324181908,
+     "torus": 0.8242682756273876,
+     "klein_bottle": 0.7120212818795494
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "torus",
+    "margin": 0.05513861825889743,
+    "margin_permutation_p_value": 0.000999000999000999,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": 0.011201019745286395,
+    "margin_bootstrap_upper": 0.08872471490470833,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": true,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.8767209623232686,
+    "rho_partner": 0.08122543934690751,
+    "difference": 0.7954955229763611,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.5451621357645855,
+    "bootstrap_upper": 1.0215418868841708,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 17000,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.7990321691037983,
+     "cylinder": 0.8751185505599707,
+     "mobius": 0.6678711827234187,
+     "torus": 0.8243053333269903,
+     "klein_bottle": 0.7118977393525951
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "torus",
+    "margin": 0.05081321723298038,
+    "margin_permutation_p_value": 0.000999000999000999,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": 0.005117932311329296,
+    "margin_bootstrap_upper": 0.08406630922550559,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": true,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.8710267604784675,
+    "rho_partner": 0.07493483405596255,
+    "difference": 0.7960919264225049,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.5643531384549969,
+    "bootstrap_upper": 1.0245628410132928,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 17500,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.7968514438503163,
+     "cylinder": 0.8752450503631067,
+     "mobius": 0.6685380458519781,
+     "torus": 0.8249610976261258,
+     "klein_bottle": 0.7126588014096991
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "torus",
+    "margin": 0.05028395273698094,
+    "margin_permutation_p_value": 0.000999000999000999,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": 0.00798389699035981,
+    "margin_bootstrap_upper": 0.08455666421361135,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": true,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.8723564025402135,
+    "rho_partner": 0.08061987477354507,
+    "difference": 0.7917365277666685,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.5487488167252503,
+    "bootstrap_upper": 1.029345768106496,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 18000,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.7962384236875676,
+     "cylinder": 0.8746301135397214,
+     "mobius": 0.6680554144793203,
+     "torus": 0.8268365787645674,
+     "klein_bottle": 0.7144469822426658
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "torus",
+    "margin": 0.04779353477515402,
+    "margin_permutation_p_value": 0.000999000999000999,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": 0.009304323747014702,
+    "margin_bootstrap_upper": 0.08474210506848145,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": true,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.868799748520812,
+    "rho_partner": 0.07949762545936484,
+    "difference": 0.7893021230614472,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.551513358820083,
+    "bootstrap_upper": 1.0346814434463256,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 18500,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.7939032020546506,
+     "cylinder": 0.8719376834540842,
+     "mobius": 0.6666880014872083,
+     "torus": 0.8261898529287497,
+     "klein_bottle": 0.714973678613616
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "torus",
+    "margin": 0.04574783052533449,
+    "margin_permutation_p_value": 0.000999000999000999,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": 0.006061420793497288,
+    "margin_bootstrap_upper": 0.07863857668478091,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": true,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.8671699220485714,
+    "rho_partner": 0.08219892703660252,
+    "difference": 0.7849709950119689,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.5442595942031612,
+    "bootstrap_upper": 1.0281599898423552,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 19000,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.7933996908876166,
+     "cylinder": 0.8705029924391421,
+     "mobius": 0.6659579519740245,
+     "torus": 0.8258805947707025,
+     "klein_bottle": 0.7150248185856583
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "torus",
+    "margin": 0.04462239766843956,
+    "margin_permutation_p_value": 0.000999000999000999,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": 0.0032956711266347756,
+    "margin_bootstrap_upper": 0.0824758293701507,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": true,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.8656942186285723,
+    "rho_partner": 0.08288029718142792,
+    "difference": 0.7828139214471443,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.5368945054240627,
+    "bootstrap_upper": 1.0250518341663295,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 19500,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.7923590459226739,
+     "cylinder": 0.8680461652812431,
+     "mobius": 0.6639787256323811,
+     "torus": 0.8262513382647406,
+     "klein_bottle": 0.7158876117210715
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "torus",
+    "margin": 0.0417948270165025,
+    "margin_permutation_p_value": 0.000999000999000999,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": 0.003189493344345335,
+    "margin_bootstrap_upper": 0.07631683443121548,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": true,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.8621165628627819,
+    "rho_partner": 0.08201639023765663,
+    "difference": 0.7801001726251253,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.560914864916508,
+    "bootstrap_upper": 1.0159283255340124,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  },
+  {
+   "step": 20000,
+   "global": {
+    "own_topology": "cylinder",
+    "rho_by_candidate": {
+     "flat_grid": 0.7923716147998972,
+     "cylinder": 0.8673441623083067,
+     "mobius": 0.6627191315731075,
+     "torus": 0.8258989571224957,
+     "klein_bottle": 0.7150226469862857
+    },
+    "argmax_candidate": "cylinder",
+    "best_other_candidate": "torus",
+    "margin": 0.04144520518581096,
+    "margin_permutation_p_value": 0.000999000999000999,
+    "own_rho_permutation_p_value": 0.000999000999000999,
+    "margin_bootstrap_lower": 0.00327634365338907,
+    "margin_bootstrap_upper": 0.07863388976573688,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   },
+   "selected": true,
+   "related": true,
+   "argmax_class": "correct",
+   "seam_selected": true,
+   "seam": {
+    "own_topology": "cylinder",
+    "partner_topology": "mobius",
+    "num_differing_pairs": 664,
+    "rho_own": 0.8592307658092391,
+    "rho_partner": 0.0765300196219571,
+    "difference": 0.7827007461872819,
+    "permutation_p_value": 0.000999000999000999,
+    "bootstrap_lower": 0.5597589073917073,
+    "bootstrap_upper": 1.0293075080952523,
+    "confidence_level": 0.95,
+    "num_permutations": 1000,
+    "num_bootstrap_resamples": 1000
+   }
+  }
+ ],
+ "all_sites_step0_and_final": {
+  "blocks.0.hook_resid_pre": {
+   "0": {
+    "global": {
+     "own_topology": "cylinder",
+     "rho_by_candidate": {
+      "flat_grid": 0.05275524461175067,
+      "cylinder": 0.058064751483184684,
+      "mobius": 0.0619280912338781,
+      "torus": 0.015713511190558513,
+      "klein_bottle": 0.021991762984339296
+     },
+     "argmax_candidate": "mobius",
+     "best_other_candidate": "mobius",
+     "margin": -0.0038633397506934175,
+     "margin_permutation_p_value": 0.23276723276723277,
+     "own_rho_permutation_p_value": 0.04395604395604396,
+     "margin_bootstrap_lower": -0.07116998539022262,
+     "margin_bootstrap_upper": 0.03127993942852086,
+     "confidence_level": 0.95,
+     "num_permutations": 1000,
+     "num_bootstrap_resamples": 1000
+    },
+    "selected": false,
+    "related": false,
+    "argmax_class": "gluing_confused",
+    "seam_selected": false,
+    "seam": {
+     "own_topology": "cylinder",
+     "partner_topology": "mobius",
+     "num_differing_pairs": 664,
+     "rho_own": 0.05206667800228148,
+     "rho_partner": 0.07647554353411737,
+     "difference": -0.02440886553183589,
+     "permutation_p_value": 0.7022977022977023,
+     "bootstrap_lower": -0.20768629648156528,
+     "bootstrap_upper": 0.16365531861245072,
+     "confidence_level": 0.95,
+     "num_permutations": 1000,
+     "num_bootstrap_resamples": 1000
+    }
+   },
+   "20000": {
+    "global": {
+     "own_topology": "cylinder",
+     "rho_by_candidate": {
+      "flat_grid": 0.7923716147998972,
+      "cylinder": 0.8673441623083067,
+      "mobius": 0.6627191315731075,
+      "torus": 0.8258989571224957,
+      "klein_bottle": 0.7150226469862857
+     },
+     "argmax_candidate": "cylinder",
+     "best_other_candidate": "torus",
+     "margin": 0.04144520518581096,
+     "margin_permutation_p_value": 0.000999000999000999,
+     "own_rho_permutation_p_value": 0.000999000999000999,
+     "margin_bootstrap_lower": 0.00327634365338907,
+     "margin_bootstrap_upper": 0.07863388976573688,
+     "confidence_level": 0.95,
+     "num_permutations": 1000,
+     "num_bootstrap_resamples": 1000
+    },
+    "selected": true,
+    "related": true,
+    "argmax_class": "correct",
+    "seam_selected": true,
+    "seam": {
+     "own_topology": "cylinder",
+     "partner_topology": "mobius",
+     "num_differing_pairs": 664,
+     "rho_own": 0.8592307658092391,
+     "rho_partner": 0.0765300196219571,
+     "difference": 0.7827007461872819,
+     "permutation_p_value": 0.000999000999000999,
+     "bootstrap_lower": 0.5597589073917073,
+     "bootstrap_upper": 1.0293075080952523,
+     "confidence_level": 0.95,
+     "num_permutations": 1000,
+     "num_bootstrap_resamples": 1000
+    }
+   }
+  },
+  "blocks.0.hook_resid_post": {
+   "0": {
+    "global": {
+     "own_topology": "cylinder",
+     "rho_by_candidate": {
+      "flat_grid": 0.13545428873234314,
+      "cylinder": 0.19021977560814968,
+      "mobius": 0.15148248853450588,
+      "torus": 0.13043563397740895,
+      "klein_bottle": 0.11674425159481239
+     },
+     "argmax_candidate": "cylinder",
+     "best_other_candidate": "mobius",
+     "margin": 0.038737287073643795,
+     "margin_permutation_p_value": 0.000999000999000999,
+     "own_rho_permutation_p_value": 0.000999000999000999,
+     "margin_bootstrap_lower": -0.02365595782643207,
+     "margin_bootstrap_upper": 0.08067059754971632,
+     "confidence_level": 0.95,
+     "num_permutations": 1000,
+     "num_bootstrap_resamples": 1000
+    },
+    "selected": false,
+    "related": true,
+    "argmax_class": "correct",
+    "seam_selected": false,
+    "seam": {
+     "own_topology": "cylinder",
+     "partner_topology": "mobius",
+     "num_differing_pairs": 664,
+     "rho_own": 0.23012101354398554,
+     "rho_partner": 0.08305453685314901,
+     "difference": 0.14706647669083653,
+     "permutation_p_value": 0.001998001998001998,
+     "bootstrap_lower": -0.04519919801252077,
+     "bootstrap_upper": 0.35262801790365844,
+     "confidence_level": 0.95,
+     "num_permutations": 1000,
+     "num_bootstrap_resamples": 1000
+    }
+   },
+   "20000": {
+    "global": {
+     "own_topology": "cylinder",
+     "rho_by_candidate": {
+      "flat_grid": 0.5102116284074721,
+      "cylinder": 0.5885849045821779,
+      "mobius": 0.5389446596307443,
+      "torus": 0.4525210126671669,
+      "klein_bottle": 0.4350324455135526
+     },
+     "argmax_candidate": "cylinder",
+     "best_other_candidate": "mobius",
+     "margin": 0.0496402449514336,
+     "margin_permutation_p_value": 0.000999000999000999,
+     "own_rho_permutation_p_value": 0.000999000999000999,
+     "margin_bootstrap_lower": 0.0005104288543161764,
+     "margin_bootstrap_upper": 0.10128575852001663,
+     "confidence_level": 0.95,
+     "num_permutations": 1000,
+     "num_bootstrap_resamples": 1000
+    },
+    "selected": true,
+    "related": true,
+    "argmax_class": "correct",
+    "seam_selected": true,
+    "seam": {
+     "own_topology": "cylinder",
+     "partner_topology": "mobius",
+     "num_differing_pairs": 664,
+     "rho_own": 0.5607239318202386,
+     "rho_partner": 0.35806411776471503,
+     "difference": 0.20265981405552358,
+     "permutation_p_value": 0.000999000999000999,
+     "bootstrap_lower": 0.042064398537926276,
+     "bootstrap_upper": 0.3519842784386275,
+     "confidence_level": 0.95,
+     "num_permutations": 1000,
+     "num_bootstrap_resamples": 1000
+    }
+   }
+  },
+  "blocks.1.hook_resid_post": {
+   "0": {
+    "global": {
+     "own_topology": "cylinder",
+     "rho_by_candidate": {
+      "flat_grid": 0.14946321175492633,
+      "cylinder": 0.19579408401263487,
+      "mobius": 0.1517159200281862,
+      "torus": 0.13418048339883784,
+      "klein_bottle": 0.1137142500128309
+     },
+     "argmax_candidate": "cylinder",
+     "best_other_candidate": "mobius",
+     "margin": 0.044078163984448665,
+     "margin_permutation_p_value": 0.000999000999000999,
+     "own_rho_permutation_p_value": 0.000999000999000999,
+     "margin_bootstrap_lower": -0.02013463503394962,
+     "margin_bootstrap_upper": 0.07849270923186667,
+     "confidence_level": 0.95,
+     "num_permutations": 1000,
+     "num_bootstrap_resamples": 1000
+    },
+    "selected": false,
+    "related": true,
+    "argmax_class": "correct",
+    "seam_selected": false,
+    "seam": {
+     "own_topology": "cylinder",
+     "partner_topology": "mobius",
+     "num_differing_pairs": 664,
+     "rho_own": 0.20650727830277146,
+     "rho_partner": 0.050298484281982025,
+     "difference": 0.15620879402078944,
+     "permutation_p_value": 0.002997002997002997,
+     "bootstrap_lower": -0.04704373243779762,
+     "bootstrap_upper": 0.3556734612821066,
+     "confidence_level": 0.95,
+     "num_permutations": 1000,
+     "num_bootstrap_resamples": 1000
+    }
+   },
+   "20000": {
+    "global": {
+     "own_topology": "cylinder",
+     "rho_by_candidate": {
+      "flat_grid": 0.5880733600258198,
+      "cylinder": 0.6846675817835753,
+      "mobius": 0.6018396528093137,
+      "torus": 0.5302721575280649,
+      "klein_bottle": 0.4996247358945961
+     },
+     "argmax_candidate": "cylinder",
+     "best_other_candidate": "mobius",
+     "margin": 0.08282792897426161,
+     "margin_permutation_p_value": 0.000999000999000999,
+     "own_rho_permutation_p_value": 0.000999000999000999,
+     "margin_bootstrap_lower": 0.021876136700701498,
+     "margin_bootstrap_upper": 0.12202770716670049,
+     "confidence_level": 0.95,
+     "num_permutations": 1000,
+     "num_bootstrap_resamples": 1000
+    },
+    "selected": true,
+    "related": true,
+    "argmax_class": "correct",
+    "seam_selected": true,
+    "seam": {
+     "own_topology": "cylinder",
+     "partner_topology": "mobius",
+     "num_differing_pairs": 664,
+     "rho_own": 0.6596068925695424,
+     "rho_partner": 0.3455719127294185,
+     "difference": 0.3140349798401239,
+     "permutation_p_value": 0.000999000999000999,
+     "bootstrap_lower": 0.12845464604141002,
+     "bootstrap_upper": 0.5342182998041037,
+     "confidence_level": 0.95,
+     "num_permutations": 1000,
+     "num_bootstrap_resamples": 1000
+    }
+   }
+  }
+ },
+ "map_forcing": {
+  "mid_path": {
+   "chance_accuracy": 0.015625,
+   "seam": {
+    "num_edges": 4,
+    "num_inferred": 4,
+    "inferred": true,
+    "walk_accuracy": 0.99609375,
+    "num_walks": 512,
+    "walk_binomial_p_value_vs_chance": 0.0,
+    "walk_level_above_chance": true,
+    "edges": [
+     {
+      "edge": [
+       16,
+       23
+      ],
+      "accuracy": 0.9921875,
+      "directed_accuracies": {
+       "16->23": 1.0,
+       "23->16": 0.984375
+      },
+      "inferred": true
+     },
+     {
+      "edge": [
+       32,
+       39
+      ],
+      "accuracy": 1.0,
+      "directed_accuracies": {
+       "32->39": 1.0,
+       "39->32": 1.0
+      },
+      "inferred": true
+     },
+     {
+      "edge": [
+       40,
+       47
+      ],
+      "accuracy": 1.0,
+      "directed_accuracies": {
+       "40->47": 1.0,
+       "47->40": 1.0
+      },
+      "inferred": true
+     },
+     {
+      "edge": [
+       56,
+       63
+      ],
+      "accuracy": 0.9921875,
+      "directed_accuracies": {
+       "56->63": 1.0,
+       "63->56": 0.984375
+      },
+      "inferred": true
+     }
+    ]
+   },
+   "non_seam": {
+    "num_edges": 4,
+    "num_inferred": 4,
+    "inferred": true,
+    "walk_accuracy": 1.0,
+    "num_walks": 512,
+    "walk_binomial_p_value_vs_chance": 0.0,
+    "walk_level_above_chance": true,
+    "edges": [
+     {
+      "edge": [
+       0,
+       1
+      ],
+      "accuracy": 1.0,
+      "directed_accuracies": {
+       "0->1": 1.0,
+       "1->0": 1.0
+      },
+      "inferred": true
+     },
+     {
+      "edge": [
+       2,
+       10
+      ],
+      "accuracy": 1.0,
+      "directed_accuracies": {
+       "2->10": 1.0,
+       "10->2": 1.0
+      },
+      "inferred": true
+     },
+     {
+      "edge": [
+       14,
+       22
+      ],
+      "accuracy": 1.0,
+      "directed_accuracies": {
+       "14->22": 1.0,
+       "22->14": 1.0
+      },
+      "inferred": true
+     },
+     {
+      "edge": [
+       49,
+       57
+      ],
+      "accuracy": 1.0,
+      "directed_accuracies": {
+       "49->57": 1.0,
+       "57->49": 1.0
+      },
+      "inferred": true
+     }
+    ]
+   },
+   "valid": true
+  },
+  "mid_path_inferred_steps": {
+   "seam": 750,
+   "non_seam": 300
+  },
+  "single_move_final_move_test": {
+   "seam": {
+    "num_edges": 4,
+    "num_inferred": 4,
+    "inferred": true,
+    "edges": [
+     {
+      "edge": [
+       16,
+       23
+      ],
+      "num_walks": 70,
+      "accuracy": 1.0,
+      "inferred": true
+     },
+     {
+      "edge": [
+       32,
+       39
+      ],
+      "num_walks": 63,
+      "accuracy": 1.0,
+      "inferred": true
+     },
+     {
+      "edge": [
+       40,
+       47
+      ],
+      "num_walks": 58,
+      "accuracy": 1.0,
+      "inferred": true
+     },
+     {
+      "edge": [
+       56,
+       63
+      ],
+      "num_walks": 67,
+      "accuracy": 1.0,
+      "inferred": true
+     }
+    ]
+   },
+   "non_seam": {
+    "num_edges": 4,
+    "num_inferred": 4,
+    "inferred": true,
+    "edges": [
+     {
+      "edge": [
+       0,
+       1
+      ],
+      "num_walks": 60,
+      "accuracy": 1.0,
+      "inferred": true
+     },
+     {
+      "edge": [
+       2,
+       10
+      ],
+      "num_walks": 74,
+      "accuracy": 1.0,
+      "inferred": true
+     },
+     {
+      "edge": [
+       14,
+       22
+      ],
+      "num_walks": 68,
+      "accuracy": 1.0,
+      "inferred": true
+     },
+     {
+      "edge": [
+       49,
+       57
+      ],
+      "num_walks": 68,
+      "accuracy": 1.0,
+      "inferred": true
+     }
+    ]
+   }
+  },
+  "inference_step_non_seam": 750,
+  "inference_order": "BEHAVIOUR_FIRST",
+  "location_sites": {
+   "blocks.0.hook_resid_post": {
+    "final_statistics": {
+     "global": {
+      "own_topology": "cylinder",
+      "rho_by_candidate": {
+       "flat_grid": 0.7667773129844312,
+       "cylinder": 0.8286377584559229,
+       "mobius": 0.6658960900149828,
+       "torus": 0.9069385565781336,
+       "klein_bottle": 0.8061993943877888
+      },
+      "argmax_candidate": "torus",
+      "best_other_candidate": "torus",
+      "margin": -0.07830079812221069,
+      "margin_permutation_p_value": 1.0,
+      "own_rho_permutation_p_value": 0.000999000999000999,
+      "margin_bootstrap_lower": -0.1209013957701389,
+      "margin_bootstrap_upper": -0.041244264737870115,
+      "confidence_level": 0.95,
+      "num_permutations": 1000,
+      "num_bootstrap_resamples": 1000
+     },
+     "selected": false,
+     "related": true,
+     "argmax_class": "other",
+     "seam_selected": true,
+     "seam": {
+      "own_topology": "cylinder",
+      "partner_topology": "mobius",
+      "num_differing_pairs": 664,
+      "rho_own": 0.6351089755369423,
+      "rho_partner": 0.13012439102760537,
+      "difference": 0.504984584509337,
+      "permutation_p_value": 0.000999000999000999,
+      "bootstrap_lower": 0.30366438317069705,
+      "bootstrap_upper": 0.7076192777817791,
+      "confidence_level": 0.95,
+      "num_permutations": 1000,
+      "num_bootstrap_resamples": 1000
+     }
+    },
+    "paired_step0_margin": {
+     "statistic": "global_margin",
+     "final_value": -0.07830079812221069,
+     "step0_value": 0.000275469043444887,
+     "difference": -0.07857626716565558,
+     "bootstrap_lower": -0.15455445085541583,
+     "bootstrap_upper": 0.004391179278498011,
+     "confidence_level": 0.95,
+     "num_bootstrap_resamples": 1000
+    },
+    "location_selected": false,
+    "paired_step0_seam": {
+     "statistic": "seam_difference",
+     "final_value": 0.504984584509337,
+     "step0_value": 0.38800775269575016,
+     "difference": 0.11697683181358687,
+     "bootstrap_lower": -0.11084763777969073,
+     "bootstrap_upper": 0.3371070546797106,
+     "confidence_level": 0.95,
+     "num_bootstrap_resamples": 1000
+    },
+    "location_seam_selected": false
+   },
+   "blocks.1.hook_resid_post": {
+    "final_statistics": {
+     "global": {
+      "own_topology": "cylinder",
+      "rho_by_candidate": {
+       "flat_grid": 0.2728401860388103,
+       "cylinder": 0.21159797042268907,
+       "mobius": 0.22804719292283493,
+       "torus": 0.08418869521727576,
+       "klein_bottle": 0.12033376217562937
+      },
+      "argmax_candidate": "flat_grid",
+      "best_other_candidate": "flat_grid",
+      "margin": -0.0612422156161212,
+      "margin_permutation_p_value": 0.994005994005994,
+      "own_rho_permutation_p_value": 0.000999000999000999,
+      "margin_bootstrap_lower": -0.10934698667774877,
+      "margin_bootstrap_upper": -0.024774460146798134,
+      "confidence_level": 0.95,
+      "num_permutations": 1000,
+      "num_bootstrap_resamples": 1000
+     },
+     "selected": false,
+     "related": true,
+     "argmax_class": "gluing_omitted",
+     "seam_selected": false,
+     "seam": {
+      "own_topology": "cylinder",
+      "partner_topology": "mobius",
+      "num_differing_pairs": 664,
+      "rho_own": 0.03725019397688106,
+      "rho_partner": 0.11398903476100612,
+      "difference": -0.07673884078412506,
+      "permutation_p_value": 0.9400599400599401,
+      "bootstrap_lower": -0.22567761601982045,
+      "bootstrap_upper": 0.08065174096666307,
+      "confidence_level": 0.95,
+      "num_permutations": 1000,
+      "num_bootstrap_resamples": 1000
+     }
+    },
+    "paired_step0_margin": {
+     "statistic": "global_margin",
+     "final_value": -0.0612422156161212,
+     "step0_value": 0.017940727434351267,
+     "difference": -0.07918294305047247,
+     "bootstrap_lower": -0.15746323634761533,
+     "bootstrap_upper": -0.013184411450131413,
+     "confidence_level": 0.95,
+     "num_bootstrap_resamples": 1000
+    },
+    "location_selected": false,
+    "paired_step0_seam": {
+     "statistic": "seam_difference",
+     "final_value": -0.07673884078412506,
+     "step0_value": 0.43179335069381186,
+     "difference": -0.5085321914779369,
+     "bootstrap_lower": -0.8418711068033635,
+     "bootstrap_upper": -0.2346777690596871,
+     "confidence_level": 0.95,
+     "num_bootstrap_resamples": 1000
+    },
+    "location_seam_selected": false
+   }
+  }
+ }
+}

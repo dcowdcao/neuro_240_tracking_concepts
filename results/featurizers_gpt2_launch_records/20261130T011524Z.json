@@ -1,0 +1,2575 @@
+{
+  "app": "neuro240-featurizers",
+  "mode": "preregistered",
+  "jobs_pattern": "",
+  "results_volume": "neuro240-results",
+  "containers": {
+    "gpu": {
+      "name": "gpu",
+      "gpu": "A100-40GB",
+      "cpu_cores": 2.0,
+      "memory_gib": 16
+    },
+    "cpu": {
+      "name": "cpu",
+      "gpu": null,
+      "cpu_cores": 4.0,
+      "memory_gib": 8
+    }
+  },
+  "usd_per_second": {
+    "gpu": 0.00064472,
+    "cpu": 7.015999999999999e-05
+  },
+  "budget_item": "sae_bsf",
+  "estimated_worst_case_total_usd": 20.4,
+  "estimated_typical_total_usd": 12.41,
+  "confirm_estimate_usd": 20.4,
+  "timing_profile": {
+    "source": "MEASURED: results/featurizers_gpt2_timing/timing_run.json",
+    "measured": true,
+    "gpu_container_startup_seconds": 20.0,
+    "cpu_container_startup_seconds": 20.0,
+    "stream_tokens_per_second": 117135.80710152356,
+    "cache_tokens_per_second": 101519.27424130839,
+    "featurizer_step_seconds": {
+      "batchtopk_sae": {
+        "8": -0.0029784393310546874,
+        "16": 0.026454448699951172,
+        "32": 0.06481977462768555
+      },
+      "vanilla_bsf": {
+        "8": 0.0027199940794096255,
+        "16": 0.013461738120852496,
+        "32": 0.047083144676028275
+      }
+    },
+    "heldout_eval_seconds_per_million_tokens": {
+      "batchtopk_sae": 2.048299336728417,
+      "vanilla_bsf": 1.6110719047387143
+    },
+    "gpu_model_load_seconds": {
+      "base": 2.8718857765197754,
+      "lora": 3.7118442058563232,
+      "full": 5.189336061477661
+    },
+    "cpu_model_load_seconds": {
+      "base": 3.0806262493133545,
+      "lora": 4.052855491638184,
+      "full": 6.148247480392456
+    },
+    "token_set_seconds_per_million_tokens": 3.819339686315261,
+    "concept_activation_seconds_cpu": 5.711282730102539,
+    "manifold_metrics_seconds_per_featurizer": {
+      "batchtopk_sae": 175.99538850784302,
+      "vanilla_bsf": 192.9531168937683
+    },
+    "volume_commit_seconds": 2.6504199504852295
+  },
+  "budget_before_launch": {
+    "item": "sae_bsf",
+    "estimated_cost_usd": 20.4,
+    "item_cap_usd": 25.0,
+    "spent_on_item_usd": 1.77,
+    "total_spent_usd": 19.314000000000004,
+    "total_budget_usd": 250.0,
+    "reserve_usd": 150.0,
+    "num_pending_rows": 0,
+    "violations": []
+  },
+  "git_commit": "f6001cc1e531c704944876a11a4cb6e37690720f",
+  "provenance": {
+    "git_commit": "f6001cc1e531c704944876a11a4cb6e37690720f",
+    "git_branch": "HEAD",
+    "git_tree_dirty": false,
+    "git_dirty_paths": [],
+    "git_untracked_paths": [],
+    "utc_timestamp": "2026-11-30T01:15:15+00:00",
+    "python_version": "3.11.14",
+    "platform": "macOS-15.3.1-arm64-arm-64bit"
+  },
+  "waves": [
+    [
+      "G3_seed1",
+      "G3_seed2",
+      "G5_chain__T-lora4__april_august",
+      "G5_chain__T-lora16__april_august",
+      "G5_chain__T-lora64__april_august",
+      "G5_chain__T-full__april_august",
+      "G5_chain__T-lora16__tuesday_friday",
+      "NC_chain__NC-true-full__months",
+      "NC_chain__NC-true-lora64__months",
+      "NC_chain__NC-true-full__days_of_week",
+      "NC_chain__NC-true-lora64__days_of_week",
+      "G6_chain__base_null"
+    ],
+    [
+      "G4_manifold",
+      "G5_metrics__T-lora4__april_august",
+      "G5_metrics__T-lora16__april_august",
+      "G5_metrics__T-lora64__april_august",
+      "G5_metrics__T-full__april_august",
+      "G5_metrics__T-lora16__tuesday_friday",
+      "NC_metrics__NC-true-full__months",
+      "NC_metrics__NC-true-lora64__months",
+      "NC_metrics__NC-true-full__days_of_week",
+      "NC_metrics__NC-true-lora64__days_of_week",
+      "G6_metrics__base_null"
+    ]
+  ],
+  "already_complete": [
+    "G1_sweep"
+  ],
+  "jobs": [
+    {
+      "job_id": "G3_seed1",
+      "resource": "gpu",
+      "typical_seconds": 1418.9,
+      "worst_case_seconds": 2340,
+      "usd_per_second": 0.00064472,
+      "typical_usd": 0.9148,
+      "worst_case_usd": 1.5086,
+      "job": {
+        "job_id": "G3_seed1",
+        "block": "G3",
+        "operation": "seeds",
+        "resource": "gpu",
+        "budget_item": "sae_bsf",
+        "output_dir": "featurizers_gpt2",
+        "depends_on": [
+          "G1_sweep"
+        ],
+        "seeds": [
+          1
+        ],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": null,
+        "links": [],
+        "smoke_test": false
+      }
+    },
+    {
+      "job_id": "G3_seed2",
+      "resource": "gpu",
+      "typical_seconds": 1418.9,
+      "worst_case_seconds": 2340,
+      "usd_per_second": 0.00064472,
+      "typical_usd": 0.9148,
+      "worst_case_usd": 1.5086,
+      "job": {
+        "job_id": "G3_seed2",
+        "block": "G3",
+        "operation": "seeds",
+        "resource": "gpu",
+        "budget_item": "sae_bsf",
+        "output_dir": "featurizers_gpt2",
+        "depends_on": [
+          "G1_sweep"
+        ],
+        "seeds": [
+          2
+        ],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": null,
+        "links": [],
+        "smoke_test": false
+      }
+    },
+    {
+      "job_id": "G5_chain__T-lora4__april_august",
+      "resource": "gpu",
+      "typical_seconds": 878.4,
+      "worst_case_seconds": 1500,
+      "usd_per_second": 0.00064472,
+      "typical_usd": 0.5663,
+      "worst_case_usd": 0.9671,
+      "job": {
+        "job_id": "G5_chain__T-lora4__april_august",
+        "block": "G5",
+        "operation": "chain_fits",
+        "resource": "gpu",
+        "budget_item": "sae_bsf",
+        "output_dir": "featurizers_gpt2",
+        "depends_on": [
+          "G1_sweep"
+        ],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": "seeds__T-lora4__april_august__seed0",
+        "links": [
+          {
+            "index": 1,
+            "step": 100,
+            "checkpoint_dir": "gate_runs/seeds__T-lora4__april_august__seed0/checkpoint_weights/step00100",
+            "model_type": "lora",
+            "label_template": "g5__seeds__T-lora4__april_august__seed0__step00100__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 2,
+            "step": 200,
+            "checkpoint_dir": "gate_runs/seeds__T-lora4__april_august__seed0/checkpoint_weights/step00200",
+            "model_type": "lora",
+            "label_template": "g5__seeds__T-lora4__april_august__seed0__step00200__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 3,
+            "step": 300,
+            "checkpoint_dir": "gate_runs/seeds__T-lora4__april_august__seed0/checkpoint_weights/step00300",
+            "model_type": "lora",
+            "label_template": "g5__seeds__T-lora4__april_august__seed0__step00300__l{active_blocks}__fseed0"
+          }
+        ],
+        "smoke_test": false
+      }
+    },
+    {
+      "job_id": "G5_chain__T-lora16__april_august",
+      "resource": "gpu",
+      "typical_seconds": 592.2,
+      "worst_case_seconds": 1080,
+      "usd_per_second": 0.00064472,
+      "typical_usd": 0.3818,
+      "worst_case_usd": 0.6963,
+      "job": {
+        "job_id": "G5_chain__T-lora16__april_august",
+        "block": "G5",
+        "operation": "chain_fits",
+        "resource": "gpu",
+        "budget_item": "sae_bsf",
+        "output_dir": "featurizers_gpt2",
+        "depends_on": [
+          "G1_sweep"
+        ],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": "seeds__T-lora16__april_august__seed0",
+        "links": [
+          {
+            "index": 1,
+            "step": 100,
+            "checkpoint_dir": "gate_runs/seeds__T-lora16__april_august__seed0/checkpoint_weights/step00100",
+            "model_type": "lora",
+            "label_template": "g5__seeds__T-lora16__april_august__seed0__step00100__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 2,
+            "step": 200,
+            "checkpoint_dir": "gate_runs/seeds__T-lora16__april_august__seed0/checkpoint_weights/step00200",
+            "model_type": "lora",
+            "label_template": "g5__seeds__T-lora16__april_august__seed0__step00200__l{active_blocks}__fseed0"
+          }
+        ],
+        "smoke_test": false
+      }
+    },
+    {
+      "job_id": "G5_chain__T-lora64__april_august",
+      "resource": "gpu",
+      "typical_seconds": 1450.6,
+      "worst_case_seconds": 2400,
+      "usd_per_second": 0.00064472,
+      "typical_usd": 0.9352,
+      "worst_case_usd": 1.5473,
+      "job": {
+        "job_id": "G5_chain__T-lora64__april_august",
+        "block": "G5",
+        "operation": "chain_fits",
+        "resource": "gpu",
+        "budget_item": "sae_bsf",
+        "output_dir": "featurizers_gpt2",
+        "depends_on": [
+          "G1_sweep"
+        ],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": "seeds__T-lora64__april_august__seed0",
+        "links": [
+          {
+            "index": 1,
+            "step": 100,
+            "checkpoint_dir": "gate_runs/seeds__T-lora64__april_august__seed0/checkpoint_weights/step00100",
+            "model_type": "lora",
+            "label_template": "g5__seeds__T-lora64__april_august__seed0__step00100__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 2,
+            "step": 200,
+            "checkpoint_dir": "gate_runs/seeds__T-lora64__april_august__seed0/checkpoint_weights/step00200",
+            "model_type": "lora",
+            "label_template": "g5__seeds__T-lora64__april_august__seed0__step00200__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 3,
+            "step": 300,
+            "checkpoint_dir": "gate_runs/seeds__T-lora64__april_august__seed0/checkpoint_weights/step00300",
+            "model_type": "lora",
+            "label_template": "g5__seeds__T-lora64__april_august__seed0__step00300__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 4,
+            "step": 400,
+            "checkpoint_dir": "gate_runs/seeds__T-lora64__april_august__seed0/checkpoint_weights/step00400",
+            "model_type": "lora",
+            "label_template": "g5__seeds__T-lora64__april_august__seed0__step00400__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 5,
+            "step": 500,
+            "checkpoint_dir": "gate_runs/seeds__T-lora64__april_august__seed0/checkpoint_weights/step00500",
+            "model_type": "lora",
+            "label_template": "g5__seeds__T-lora64__april_august__seed0__step00500__l{active_blocks}__fseed0"
+          }
+        ],
+        "smoke_test": false
+      }
+    },
+    {
+      "job_id": "G5_chain__T-full__april_august",
+      "resource": "gpu",
+      "typical_seconds": 2033.2,
+      "worst_case_seconds": 3240,
+      "usd_per_second": 0.00064472,
+      "typical_usd": 1.3109,
+      "worst_case_usd": 2.0889,
+      "job": {
+        "job_id": "G5_chain__T-full__april_august",
+        "block": "G5",
+        "operation": "chain_fits",
+        "resource": "gpu",
+        "budget_item": "sae_bsf",
+        "output_dir": "featurizers_gpt2",
+        "depends_on": [
+          "G1_sweep"
+        ],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": "seeds__T-full__april_august__seed0",
+        "links": [
+          {
+            "index": 1,
+            "step": 100,
+            "checkpoint_dir": "gate_runs/seeds__T-full__april_august__seed0/checkpoint_weights/step00100",
+            "model_type": "full",
+            "label_template": "g5__seeds__T-full__april_august__seed0__step00100__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 2,
+            "step": 200,
+            "checkpoint_dir": "gate_runs/seeds__T-full__april_august__seed0/checkpoint_weights/step00200",
+            "model_type": "full",
+            "label_template": "g5__seeds__T-full__april_august__seed0__step00200__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 3,
+            "step": 300,
+            "checkpoint_dir": "gate_runs/seeds__T-full__april_august__seed0/checkpoint_weights/step00300",
+            "model_type": "full",
+            "label_template": "g5__seeds__T-full__april_august__seed0__step00300__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 4,
+            "step": 400,
+            "checkpoint_dir": "gate_runs/seeds__T-full__april_august__seed0/checkpoint_weights/step00400",
+            "model_type": "full",
+            "label_template": "g5__seeds__T-full__april_august__seed0__step00400__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 5,
+            "step": 500,
+            "checkpoint_dir": "gate_runs/seeds__T-full__april_august__seed0/checkpoint_weights/step00500",
+            "model_type": "full",
+            "label_template": "g5__seeds__T-full__april_august__seed0__step00500__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 6,
+            "step": 600,
+            "checkpoint_dir": "gate_runs/seeds__T-full__april_august__seed0/checkpoint_weights/step00600",
+            "model_type": "full",
+            "label_template": "g5__seeds__T-full__april_august__seed0__step00600__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 7,
+            "step": 700,
+            "checkpoint_dir": "gate_runs/seeds__T-full__april_august__seed0/checkpoint_weights/step00700",
+            "model_type": "full",
+            "label_template": "g5__seeds__T-full__april_august__seed0__step00700__l{active_blocks}__fseed0"
+          }
+        ],
+        "smoke_test": false
+      }
+    },
+    {
+      "job_id": "G5_chain__T-lora16__tuesday_friday",
+      "resource": "gpu",
+      "typical_seconds": 1450.6,
+      "worst_case_seconds": 2400,
+      "usd_per_second": 0.00064472,
+      "typical_usd": 0.9352,
+      "worst_case_usd": 1.5473,
+      "job": {
+        "job_id": "G5_chain__T-lora16__tuesday_friday",
+        "block": "G5",
+        "operation": "chain_fits",
+        "resource": "gpu",
+        "budget_item": "sae_bsf",
+        "output_dir": "featurizers_gpt2",
+        "depends_on": [
+          "G1_sweep"
+        ],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": "seeds__T-lora16__tuesday_friday__seed0",
+        "links": [
+          {
+            "index": 1,
+            "step": 100,
+            "checkpoint_dir": "gate_runs/seeds__T-lora16__tuesday_friday__seed0/checkpoint_weights/step00100",
+            "model_type": "lora",
+            "label_template": "g5__seeds__T-lora16__tuesday_friday__seed0__step00100__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 2,
+            "step": 200,
+            "checkpoint_dir": "gate_runs/seeds__T-lora16__tuesday_friday__seed0/checkpoint_weights/step00200",
+            "model_type": "lora",
+            "label_template": "g5__seeds__T-lora16__tuesday_friday__seed0__step00200__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 3,
+            "step": 300,
+            "checkpoint_dir": "gate_runs/seeds__T-lora16__tuesday_friday__seed0/checkpoint_weights/step00300",
+            "model_type": "lora",
+            "label_template": "g5__seeds__T-lora16__tuesday_friday__seed0__step00300__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 4,
+            "step": 400,
+            "checkpoint_dir": "gate_runs/seeds__T-lora16__tuesday_friday__seed0/checkpoint_weights/step00400",
+            "model_type": "lora",
+            "label_template": "g5__seeds__T-lora16__tuesday_friday__seed0__step00400__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 5,
+            "step": 500,
+            "checkpoint_dir": "gate_runs/seeds__T-lora16__tuesday_friday__seed0/checkpoint_weights/step00500",
+            "model_type": "lora",
+            "label_template": "g5__seeds__T-lora16__tuesday_friday__seed0__step00500__l{active_blocks}__fseed0"
+          }
+        ],
+        "smoke_test": false
+      }
+    },
+    {
+      "job_id": "NC_chain__NC-true-full__months",
+      "resource": "gpu",
+      "typical_seconds": 2033.2,
+      "worst_case_seconds": 3240,
+      "usd_per_second": 0.00064472,
+      "typical_usd": 1.3109,
+      "worst_case_usd": 2.0889,
+      "job": {
+        "job_id": "NC_chain__NC-true-full__months",
+        "block": "NC",
+        "operation": "chain_fits",
+        "resource": "gpu",
+        "budget_item": "sae_bsf",
+        "output_dir": "featurizers_gpt2",
+        "depends_on": [
+          "G1_sweep"
+        ],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": "seeds__NC-true-full__months__seed0",
+        "links": [
+          {
+            "index": 1,
+            "step": 100,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-full__months__seed0/checkpoint_weights/step00100",
+            "model_type": "full",
+            "label_template": "nc__seeds__NC-true-full__months__seed0__step00100__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 2,
+            "step": 200,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-full__months__seed0/checkpoint_weights/step00200",
+            "model_type": "full",
+            "label_template": "nc__seeds__NC-true-full__months__seed0__step00200__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 3,
+            "step": 300,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-full__months__seed0/checkpoint_weights/step00300",
+            "model_type": "full",
+            "label_template": "nc__seeds__NC-true-full__months__seed0__step00300__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 4,
+            "step": 400,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-full__months__seed0/checkpoint_weights/step00400",
+            "model_type": "full",
+            "label_template": "nc__seeds__NC-true-full__months__seed0__step00400__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 5,
+            "step": 500,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-full__months__seed0/checkpoint_weights/step00500",
+            "model_type": "full",
+            "label_template": "nc__seeds__NC-true-full__months__seed0__step00500__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 6,
+            "step": 600,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-full__months__seed0/checkpoint_weights/step00600",
+            "model_type": "full",
+            "label_template": "nc__seeds__NC-true-full__months__seed0__step00600__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 7,
+            "step": 700,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-full__months__seed0/checkpoint_weights/step00700",
+            "model_type": "full",
+            "label_template": "nc__seeds__NC-true-full__months__seed0__step00700__l{active_blocks}__fseed0"
+          }
+        ],
+        "smoke_test": false
+      }
+    },
+    {
+      "job_id": "NC_chain__NC-true-lora64__months",
+      "resource": "gpu",
+      "typical_seconds": 1450.6,
+      "worst_case_seconds": 2400,
+      "usd_per_second": 0.00064472,
+      "typical_usd": 0.9352,
+      "worst_case_usd": 1.5473,
+      "job": {
+        "job_id": "NC_chain__NC-true-lora64__months",
+        "block": "NC",
+        "operation": "chain_fits",
+        "resource": "gpu",
+        "budget_item": "sae_bsf",
+        "output_dir": "featurizers_gpt2",
+        "depends_on": [
+          "G1_sweep"
+        ],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": "seeds__NC-true-lora64__months__seed0",
+        "links": [
+          {
+            "index": 1,
+            "step": 100,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-lora64__months__seed0/checkpoint_weights/step00100",
+            "model_type": "lora",
+            "label_template": "nc__seeds__NC-true-lora64__months__seed0__step00100__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 2,
+            "step": 200,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-lora64__months__seed0/checkpoint_weights/step00200",
+            "model_type": "lora",
+            "label_template": "nc__seeds__NC-true-lora64__months__seed0__step00200__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 3,
+            "step": 300,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-lora64__months__seed0/checkpoint_weights/step00300",
+            "model_type": "lora",
+            "label_template": "nc__seeds__NC-true-lora64__months__seed0__step00300__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 4,
+            "step": 400,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-lora64__months__seed0/checkpoint_weights/step00400",
+            "model_type": "lora",
+            "label_template": "nc__seeds__NC-true-lora64__months__seed0__step00400__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 5,
+            "step": 500,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-lora64__months__seed0/checkpoint_weights/step00500",
+            "model_type": "lora",
+            "label_template": "nc__seeds__NC-true-lora64__months__seed0__step00500__l{active_blocks}__fseed0"
+          }
+        ],
+        "smoke_test": false
+      }
+    },
+    {
+      "job_id": "NC_chain__NC-true-full__days_of_week",
+      "resource": "gpu",
+      "typical_seconds": 1170.4,
+      "worst_case_seconds": 1980,
+      "usd_per_second": 0.00064472,
+      "typical_usd": 0.7546,
+      "worst_case_usd": 1.2765,
+      "job": {
+        "job_id": "NC_chain__NC-true-full__days_of_week",
+        "block": "NC",
+        "operation": "chain_fits",
+        "resource": "gpu",
+        "budget_item": "sae_bsf",
+        "output_dir": "featurizers_gpt2",
+        "depends_on": [
+          "G1_sweep"
+        ],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": "seeds__NC-true-full__days_of_week__seed0",
+        "links": [
+          {
+            "index": 1,
+            "step": 100,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-full__days_of_week__seed0/checkpoint_weights/step00100",
+            "model_type": "full",
+            "label_template": "nc__seeds__NC-true-full__days_of_week__seed0__step00100__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 2,
+            "step": 200,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-full__days_of_week__seed0/checkpoint_weights/step00200",
+            "model_type": "full",
+            "label_template": "nc__seeds__NC-true-full__days_of_week__seed0__step00200__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 3,
+            "step": 300,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-full__days_of_week__seed0/checkpoint_weights/step00300",
+            "model_type": "full",
+            "label_template": "nc__seeds__NC-true-full__days_of_week__seed0__step00300__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 4,
+            "step": 400,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-full__days_of_week__seed0/checkpoint_weights/step00400",
+            "model_type": "full",
+            "label_template": "nc__seeds__NC-true-full__days_of_week__seed0__step00400__l{active_blocks}__fseed0"
+          }
+        ],
+        "smoke_test": false
+      }
+    },
+    {
+      "job_id": "NC_chain__NC-true-lora64__days_of_week",
+      "resource": "gpu",
+      "typical_seconds": 1164.5,
+      "worst_case_seconds": 1980,
+      "usd_per_second": 0.00064472,
+      "typical_usd": 0.7508,
+      "worst_case_usd": 1.2765,
+      "job": {
+        "job_id": "NC_chain__NC-true-lora64__days_of_week",
+        "block": "NC",
+        "operation": "chain_fits",
+        "resource": "gpu",
+        "budget_item": "sae_bsf",
+        "output_dir": "featurizers_gpt2",
+        "depends_on": [
+          "G1_sweep"
+        ],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": "seeds__NC-true-lora64__days_of_week__seed0",
+        "links": [
+          {
+            "index": 1,
+            "step": 100,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-lora64__days_of_week__seed0/checkpoint_weights/step00100",
+            "model_type": "lora",
+            "label_template": "nc__seeds__NC-true-lora64__days_of_week__seed0__step00100__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 2,
+            "step": 200,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-lora64__days_of_week__seed0/checkpoint_weights/step00200",
+            "model_type": "lora",
+            "label_template": "nc__seeds__NC-true-lora64__days_of_week__seed0__step00200__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 3,
+            "step": 300,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-lora64__days_of_week__seed0/checkpoint_weights/step00300",
+            "model_type": "lora",
+            "label_template": "nc__seeds__NC-true-lora64__days_of_week__seed0__step00300__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 4,
+            "step": 400,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-lora64__days_of_week__seed0/checkpoint_weights/step00400",
+            "model_type": "lora",
+            "label_template": "nc__seeds__NC-true-lora64__days_of_week__seed0__step00400__l{active_blocks}__fseed0"
+          }
+        ],
+        "smoke_test": false
+      }
+    },
+    {
+      "job_id": "G6_chain__base_null",
+      "resource": "gpu",
+      "typical_seconds": 2017.0,
+      "worst_case_seconds": 3240,
+      "usd_per_second": 0.00064472,
+      "typical_usd": 1.3004,
+      "worst_case_usd": 2.0889,
+      "job": {
+        "job_id": "G6_chain__base_null",
+        "block": "G6",
+        "operation": "chain_fits",
+        "resource": "gpu",
+        "budget_item": "sae_bsf",
+        "output_dir": "featurizers_gpt2",
+        "depends_on": [
+          "G1_sweep"
+        ],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": null,
+        "links": [
+          {
+            "index": 1,
+            "step": null,
+            "checkpoint_dir": null,
+            "model_type": "base",
+            "label_template": "g6__base_null_chain__link01__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 2,
+            "step": null,
+            "checkpoint_dir": null,
+            "model_type": "base",
+            "label_template": "g6__base_null_chain__link02__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 3,
+            "step": null,
+            "checkpoint_dir": null,
+            "model_type": "base",
+            "label_template": "g6__base_null_chain__link03__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 4,
+            "step": null,
+            "checkpoint_dir": null,
+            "model_type": "base",
+            "label_template": "g6__base_null_chain__link04__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 5,
+            "step": null,
+            "checkpoint_dir": null,
+            "model_type": "base",
+            "label_template": "g6__base_null_chain__link05__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 6,
+            "step": null,
+            "checkpoint_dir": null,
+            "model_type": "base",
+            "label_template": "g6__base_null_chain__link06__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 7,
+            "step": null,
+            "checkpoint_dir": null,
+            "model_type": "base",
+            "label_template": "g6__base_null_chain__link07__l{active_blocks}__fseed0"
+          }
+        ],
+        "smoke_test": false
+      }
+    },
+    {
+      "job_id": "G4_manifold",
+      "resource": "cpu",
+      "typical_seconds": 1135.6,
+      "worst_case_seconds": 1920,
+      "usd_per_second": 7.015999999999999e-05,
+      "typical_usd": 0.0797,
+      "worst_case_usd": 0.1347,
+      "job": {
+        "job_id": "G4_manifold",
+        "block": "G4",
+        "operation": "manifold",
+        "resource": "cpu",
+        "budget_item": "sae_bsf",
+        "output_dir": "featurizers_gpt2",
+        "depends_on": [
+          "G1_sweep",
+          "G3_seed1",
+          "G3_seed2"
+        ],
+        "seeds": [
+          1,
+          2
+        ],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": null,
+        "links": [],
+        "smoke_test": false
+      }
+    },
+    {
+      "job_id": "G5_metrics__T-lora4__april_august",
+      "resource": "cpu",
+      "typical_seconds": 1156.1,
+      "worst_case_seconds": 1920,
+      "usd_per_second": 7.015999999999999e-05,
+      "typical_usd": 0.0811,
+      "worst_case_usd": 0.1347,
+      "job": {
+        "job_id": "G5_metrics__T-lora4__april_august",
+        "block": "G5",
+        "operation": "chain_metrics",
+        "resource": "cpu",
+        "budget_item": "sae_bsf",
+        "output_dir": "featurizers_gpt2",
+        "depends_on": [
+          "G5_chain__T-lora4__april_august"
+        ],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": "seeds__T-lora4__april_august__seed0",
+        "links": [
+          {
+            "index": 1,
+            "step": 100,
+            "checkpoint_dir": "gate_runs/seeds__T-lora4__april_august__seed0/checkpoint_weights/step00100",
+            "model_type": "lora",
+            "label_template": "g5__seeds__T-lora4__april_august__seed0__step00100__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 2,
+            "step": 200,
+            "checkpoint_dir": "gate_runs/seeds__T-lora4__april_august__seed0/checkpoint_weights/step00200",
+            "model_type": "lora",
+            "label_template": "g5__seeds__T-lora4__april_august__seed0__step00200__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 3,
+            "step": 300,
+            "checkpoint_dir": "gate_runs/seeds__T-lora4__april_august__seed0/checkpoint_weights/step00300",
+            "model_type": "lora",
+            "label_template": "g5__seeds__T-lora4__april_august__seed0__step00300__l{active_blocks}__fseed0"
+          }
+        ],
+        "smoke_test": false
+      }
+    },
+    {
+      "job_id": "G5_metrics__T-lora16__april_august",
+      "resource": "cpu",
+      "typical_seconds": 777.4,
+      "worst_case_seconds": 1380,
+      "usd_per_second": 7.015999999999999e-05,
+      "typical_usd": 0.0545,
+      "worst_case_usd": 0.0968,
+      "job": {
+        "job_id": "G5_metrics__T-lora16__april_august",
+        "block": "G5",
+        "operation": "chain_metrics",
+        "resource": "cpu",
+        "budget_item": "sae_bsf",
+        "output_dir": "featurizers_gpt2",
+        "depends_on": [
+          "G5_chain__T-lora16__april_august"
+        ],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": "seeds__T-lora16__april_august__seed0",
+        "links": [
+          {
+            "index": 1,
+            "step": 100,
+            "checkpoint_dir": "gate_runs/seeds__T-lora16__april_august__seed0/checkpoint_weights/step00100",
+            "model_type": "lora",
+            "label_template": "g5__seeds__T-lora16__april_august__seed0__step00100__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 2,
+            "step": 200,
+            "checkpoint_dir": "gate_runs/seeds__T-lora16__april_august__seed0/checkpoint_weights/step00200",
+            "model_type": "lora",
+            "label_template": "g5__seeds__T-lora16__april_august__seed0__step00200__l{active_blocks}__fseed0"
+          }
+        ],
+        "smoke_test": false
+      }
+    },
+    {
+      "job_id": "G5_metrics__T-lora64__april_august",
+      "resource": "cpu",
+      "typical_seconds": 1913.6,
+      "worst_case_seconds": 3060,
+      "usd_per_second": 7.015999999999999e-05,
+      "typical_usd": 0.1343,
+      "worst_case_usd": 0.2147,
+      "job": {
+        "job_id": "G5_metrics__T-lora64__april_august",
+        "block": "G5",
+        "operation": "chain_metrics",
+        "resource": "cpu",
+        "budget_item": "sae_bsf",
+        "output_dir": "featurizers_gpt2",
+        "depends_on": [
+          "G5_chain__T-lora64__april_august"
+        ],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": "seeds__T-lora64__april_august__seed0",
+        "links": [
+          {
+            "index": 1,
+            "step": 100,
+            "checkpoint_dir": "gate_runs/seeds__T-lora64__april_august__seed0/checkpoint_weights/step00100",
+            "model_type": "lora",
+            "label_template": "g5__seeds__T-lora64__april_august__seed0__step00100__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 2,
+            "step": 200,
+            "checkpoint_dir": "gate_runs/seeds__T-lora64__april_august__seed0/checkpoint_weights/step00200",
+            "model_type": "lora",
+            "label_template": "g5__seeds__T-lora64__april_august__seed0__step00200__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 3,
+            "step": 300,
+            "checkpoint_dir": "gate_runs/seeds__T-lora64__april_august__seed0/checkpoint_weights/step00300",
+            "model_type": "lora",
+            "label_template": "g5__seeds__T-lora64__april_august__seed0__step00300__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 4,
+            "step": 400,
+            "checkpoint_dir": "gate_runs/seeds__T-lora64__april_august__seed0/checkpoint_weights/step00400",
+            "model_type": "lora",
+            "label_template": "g5__seeds__T-lora64__april_august__seed0__step00400__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 5,
+            "step": 500,
+            "checkpoint_dir": "gate_runs/seeds__T-lora64__april_august__seed0/checkpoint_weights/step00500",
+            "model_type": "lora",
+            "label_template": "g5__seeds__T-lora64__april_august__seed0__step00500__l{active_blocks}__fseed0"
+          }
+        ],
+        "smoke_test": false
+      }
+    },
+    {
+      "job_id": "G5_metrics__T-full__april_august",
+      "resource": "cpu",
+      "typical_seconds": 2685.7,
+      "worst_case_seconds": 4260,
+      "usd_per_second": 7.015999999999999e-05,
+      "typical_usd": 0.1884,
+      "worst_case_usd": 0.2989,
+      "job": {
+        "job_id": "G5_metrics__T-full__april_august",
+        "block": "G5",
+        "operation": "chain_metrics",
+        "resource": "cpu",
+        "budget_item": "sae_bsf",
+        "output_dir": "featurizers_gpt2",
+        "depends_on": [
+          "G5_chain__T-full__april_august"
+        ],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": "seeds__T-full__april_august__seed0",
+        "links": [
+          {
+            "index": 1,
+            "step": 100,
+            "checkpoint_dir": "gate_runs/seeds__T-full__april_august__seed0/checkpoint_weights/step00100",
+            "model_type": "full",
+            "label_template": "g5__seeds__T-full__april_august__seed0__step00100__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 2,
+            "step": 200,
+            "checkpoint_dir": "gate_runs/seeds__T-full__april_august__seed0/checkpoint_weights/step00200",
+            "model_type": "full",
+            "label_template": "g5__seeds__T-full__april_august__seed0__step00200__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 3,
+            "step": 300,
+            "checkpoint_dir": "gate_runs/seeds__T-full__april_august__seed0/checkpoint_weights/step00300",
+            "model_type": "full",
+            "label_template": "g5__seeds__T-full__april_august__seed0__step00300__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 4,
+            "step": 400,
+            "checkpoint_dir": "gate_runs/seeds__T-full__april_august__seed0/checkpoint_weights/step00400",
+            "model_type": "full",
+            "label_template": "g5__seeds__T-full__april_august__seed0__step00400__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 5,
+            "step": 500,
+            "checkpoint_dir": "gate_runs/seeds__T-full__april_august__seed0/checkpoint_weights/step00500",
+            "model_type": "full",
+            "label_template": "g5__seeds__T-full__april_august__seed0__step00500__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 6,
+            "step": 600,
+            "checkpoint_dir": "gate_runs/seeds__T-full__april_august__seed0/checkpoint_weights/step00600",
+            "model_type": "full",
+            "label_template": "g5__seeds__T-full__april_august__seed0__step00600__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 7,
+            "step": 700,
+            "checkpoint_dir": "gate_runs/seeds__T-full__april_august__seed0/checkpoint_weights/step00700",
+            "model_type": "full",
+            "label_template": "g5__seeds__T-full__april_august__seed0__step00700__l{active_blocks}__fseed0"
+          }
+        ],
+        "smoke_test": false
+      }
+    },
+    {
+      "job_id": "G5_metrics__T-lora16__tuesday_friday",
+      "resource": "cpu",
+      "typical_seconds": 1913.6,
+      "worst_case_seconds": 3060,
+      "usd_per_second": 7.015999999999999e-05,
+      "typical_usd": 0.1343,
+      "worst_case_usd": 0.2147,
+      "job": {
+        "job_id": "G5_metrics__T-lora16__tuesday_friday",
+        "block": "G5",
+        "operation": "chain_metrics",
+        "resource": "cpu",
+        "budget_item": "sae_bsf",
+        "output_dir": "featurizers_gpt2",
+        "depends_on": [
+          "G5_chain__T-lora16__tuesday_friday"
+        ],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": "seeds__T-lora16__tuesday_friday__seed0",
+        "links": [
+          {
+            "index": 1,
+            "step": 100,
+            "checkpoint_dir": "gate_runs/seeds__T-lora16__tuesday_friday__seed0/checkpoint_weights/step00100",
+            "model_type": "lora",
+            "label_template": "g5__seeds__T-lora16__tuesday_friday__seed0__step00100__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 2,
+            "step": 200,
+            "checkpoint_dir": "gate_runs/seeds__T-lora16__tuesday_friday__seed0/checkpoint_weights/step00200",
+            "model_type": "lora",
+            "label_template": "g5__seeds__T-lora16__tuesday_friday__seed0__step00200__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 3,
+            "step": 300,
+            "checkpoint_dir": "gate_runs/seeds__T-lora16__tuesday_friday__seed0/checkpoint_weights/step00300",
+            "model_type": "lora",
+            "label_template": "g5__seeds__T-lora16__tuesday_friday__seed0__step00300__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 4,
+            "step": 400,
+            "checkpoint_dir": "gate_runs/seeds__T-lora16__tuesday_friday__seed0/checkpoint_weights/step00400",
+            "model_type": "lora",
+            "label_template": "g5__seeds__T-lora16__tuesday_friday__seed0__step00400__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 5,
+            "step": 500,
+            "checkpoint_dir": "gate_runs/seeds__T-lora16__tuesday_friday__seed0/checkpoint_weights/step00500",
+            "model_type": "lora",
+            "label_template": "g5__seeds__T-lora16__tuesday_friday__seed0__step00500__l{active_blocks}__fseed0"
+          }
+        ],
+        "smoke_test": false
+      }
+    },
+    {
+      "job_id": "NC_metrics__NC-true-full__months",
+      "resource": "cpu",
+      "typical_seconds": 2685.7,
+      "worst_case_seconds": 4260,
+      "usd_per_second": 7.015999999999999e-05,
+      "typical_usd": 0.1884,
+      "worst_case_usd": 0.2989,
+      "job": {
+        "job_id": "NC_metrics__NC-true-full__months",
+        "block": "NC",
+        "operation": "chain_metrics",
+        "resource": "cpu",
+        "budget_item": "sae_bsf",
+        "output_dir": "featurizers_gpt2",
+        "depends_on": [
+          "NC_chain__NC-true-full__months"
+        ],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": "seeds__NC-true-full__months__seed0",
+        "links": [
+          {
+            "index": 1,
+            "step": 100,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-full__months__seed0/checkpoint_weights/step00100",
+            "model_type": "full",
+            "label_template": "nc__seeds__NC-true-full__months__seed0__step00100__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 2,
+            "step": 200,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-full__months__seed0/checkpoint_weights/step00200",
+            "model_type": "full",
+            "label_template": "nc__seeds__NC-true-full__months__seed0__step00200__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 3,
+            "step": 300,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-full__months__seed0/checkpoint_weights/step00300",
+            "model_type": "full",
+            "label_template": "nc__seeds__NC-true-full__months__seed0__step00300__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 4,
+            "step": 400,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-full__months__seed0/checkpoint_weights/step00400",
+            "model_type": "full",
+            "label_template": "nc__seeds__NC-true-full__months__seed0__step00400__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 5,
+            "step": 500,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-full__months__seed0/checkpoint_weights/step00500",
+            "model_type": "full",
+            "label_template": "nc__seeds__NC-true-full__months__seed0__step00500__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 6,
+            "step": 600,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-full__months__seed0/checkpoint_weights/step00600",
+            "model_type": "full",
+            "label_template": "nc__seeds__NC-true-full__months__seed0__step00600__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 7,
+            "step": 700,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-full__months__seed0/checkpoint_weights/step00700",
+            "model_type": "full",
+            "label_template": "nc__seeds__NC-true-full__months__seed0__step00700__l{active_blocks}__fseed0"
+          }
+        ],
+        "smoke_test": false
+      }
+    },
+    {
+      "job_id": "NC_metrics__NC-true-lora64__months",
+      "resource": "cpu",
+      "typical_seconds": 1913.6,
+      "worst_case_seconds": 3060,
+      "usd_per_second": 7.015999999999999e-05,
+      "typical_usd": 0.1343,
+      "worst_case_usd": 0.2147,
+      "job": {
+        "job_id": "NC_metrics__NC-true-lora64__months",
+        "block": "NC",
+        "operation": "chain_metrics",
+        "resource": "cpu",
+        "budget_item": "sae_bsf",
+        "output_dir": "featurizers_gpt2",
+        "depends_on": [
+          "NC_chain__NC-true-lora64__months"
+        ],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": "seeds__NC-true-lora64__months__seed0",
+        "links": [
+          {
+            "index": 1,
+            "step": 100,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-lora64__months__seed0/checkpoint_weights/step00100",
+            "model_type": "lora",
+            "label_template": "nc__seeds__NC-true-lora64__months__seed0__step00100__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 2,
+            "step": 200,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-lora64__months__seed0/checkpoint_weights/step00200",
+            "model_type": "lora",
+            "label_template": "nc__seeds__NC-true-lora64__months__seed0__step00200__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 3,
+            "step": 300,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-lora64__months__seed0/checkpoint_weights/step00300",
+            "model_type": "lora",
+            "label_template": "nc__seeds__NC-true-lora64__months__seed0__step00300__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 4,
+            "step": 400,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-lora64__months__seed0/checkpoint_weights/step00400",
+            "model_type": "lora",
+            "label_template": "nc__seeds__NC-true-lora64__months__seed0__step00400__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 5,
+            "step": 500,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-lora64__months__seed0/checkpoint_weights/step00500",
+            "model_type": "lora",
+            "label_template": "nc__seeds__NC-true-lora64__months__seed0__step00500__l{active_blocks}__fseed0"
+          }
+        ],
+        "smoke_test": false
+      }
+    },
+    {
+      "job_id": "NC_metrics__NC-true-full__days_of_week",
+      "resource": "cpu",
+      "typical_seconds": 1543.2,
+      "worst_case_seconds": 2520,
+      "usd_per_second": 7.015999999999999e-05,
+      "typical_usd": 0.1083,
+      "worst_case_usd": 0.1768,
+      "job": {
+        "job_id": "NC_metrics__NC-true-full__days_of_week",
+        "block": "NC",
+        "operation": "chain_metrics",
+        "resource": "cpu",
+        "budget_item": "sae_bsf",
+        "output_dir": "featurizers_gpt2",
+        "depends_on": [
+          "NC_chain__NC-true-full__days_of_week"
+        ],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": "seeds__NC-true-full__days_of_week__seed0",
+        "links": [
+          {
+            "index": 1,
+            "step": 100,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-full__days_of_week__seed0/checkpoint_weights/step00100",
+            "model_type": "full",
+            "label_template": "nc__seeds__NC-true-full__days_of_week__seed0__step00100__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 2,
+            "step": 200,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-full__days_of_week__seed0/checkpoint_weights/step00200",
+            "model_type": "full",
+            "label_template": "nc__seeds__NC-true-full__days_of_week__seed0__step00200__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 3,
+            "step": 300,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-full__days_of_week__seed0/checkpoint_weights/step00300",
+            "model_type": "full",
+            "label_template": "nc__seeds__NC-true-full__days_of_week__seed0__step00300__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 4,
+            "step": 400,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-full__days_of_week__seed0/checkpoint_weights/step00400",
+            "model_type": "full",
+            "label_template": "nc__seeds__NC-true-full__days_of_week__seed0__step00400__l{active_blocks}__fseed0"
+          }
+        ],
+        "smoke_test": false
+      }
+    },
+    {
+      "job_id": "NC_metrics__NC-true-lora64__days_of_week",
+      "resource": "cpu",
+      "typical_seconds": 1534.9,
+      "worst_case_seconds": 2520,
+      "usd_per_second": 7.015999999999999e-05,
+      "typical_usd": 0.1077,
+      "worst_case_usd": 0.1768,
+      "job": {
+        "job_id": "NC_metrics__NC-true-lora64__days_of_week",
+        "block": "NC",
+        "operation": "chain_metrics",
+        "resource": "cpu",
+        "budget_item": "sae_bsf",
+        "output_dir": "featurizers_gpt2",
+        "depends_on": [
+          "NC_chain__NC-true-lora64__days_of_week"
+        ],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": "seeds__NC-true-lora64__days_of_week__seed0",
+        "links": [
+          {
+            "index": 1,
+            "step": 100,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-lora64__days_of_week__seed0/checkpoint_weights/step00100",
+            "model_type": "lora",
+            "label_template": "nc__seeds__NC-true-lora64__days_of_week__seed0__step00100__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 2,
+            "step": 200,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-lora64__days_of_week__seed0/checkpoint_weights/step00200",
+            "model_type": "lora",
+            "label_template": "nc__seeds__NC-true-lora64__days_of_week__seed0__step00200__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 3,
+            "step": 300,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-lora64__days_of_week__seed0/checkpoint_weights/step00300",
+            "model_type": "lora",
+            "label_template": "nc__seeds__NC-true-lora64__days_of_week__seed0__step00300__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 4,
+            "step": 400,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-lora64__days_of_week__seed0/checkpoint_weights/step00400",
+            "model_type": "lora",
+            "label_template": "nc__seeds__NC-true-lora64__days_of_week__seed0__step00400__l{active_blocks}__fseed0"
+          }
+        ],
+        "smoke_test": false
+      }
+    },
+    {
+      "job_id": "G6_metrics__base_null",
+      "resource": "cpu",
+      "typical_seconds": 2664.2,
+      "worst_case_seconds": 4200,
+      "usd_per_second": 7.015999999999999e-05,
+      "typical_usd": 0.1869,
+      "worst_case_usd": 0.2947,
+      "job": {
+        "job_id": "G6_metrics__base_null",
+        "block": "G6",
+        "operation": "chain_metrics",
+        "resource": "cpu",
+        "budget_item": "sae_bsf",
+        "output_dir": "featurizers_gpt2",
+        "depends_on": [
+          "G6_chain__base_null"
+        ],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": null,
+        "links": [
+          {
+            "index": 1,
+            "step": null,
+            "checkpoint_dir": null,
+            "model_type": "base",
+            "label_template": "g6__base_null_chain__link01__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 2,
+            "step": null,
+            "checkpoint_dir": null,
+            "model_type": "base",
+            "label_template": "g6__base_null_chain__link02__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 3,
+            "step": null,
+            "checkpoint_dir": null,
+            "model_type": "base",
+            "label_template": "g6__base_null_chain__link03__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 4,
+            "step": null,
+            "checkpoint_dir": null,
+            "model_type": "base",
+            "label_template": "g6__base_null_chain__link04__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 5,
+            "step": null,
+            "checkpoint_dir": null,
+            "model_type": "base",
+            "label_template": "g6__base_null_chain__link05__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 6,
+            "step": null,
+            "checkpoint_dir": null,
+            "model_type": "base",
+            "label_template": "g6__base_null_chain__link06__l{active_blocks}__fseed0"
+          },
+          {
+            "index": 7,
+            "step": null,
+            "checkpoint_dir": null,
+            "model_type": "base",
+            "label_template": "g6__base_null_chain__link07__l{active_blocks}__fseed0"
+          }
+        ],
+        "smoke_test": false
+      }
+    }
+  ],
+  "status": "finished",
+  "results": [
+    {
+      "job_id": "G3_seed1",
+      "output_dir_on_volume": "featurizers_gpt2",
+      "app": "neuro240-featurizers",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "cpu_count": 18,
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8N0AQVVTK7HK2Q1GAVM6E8R",
+      "smoke_test": false,
+      "status": "completed",
+      "stage_seconds": {
+        "seeds": 890.6430990695953,
+        "total": 890.6704459190369
+      },
+      "text_source": "openwebtext",
+      "wall_clock_seconds": 898.2482919692993,
+      "local_wall_clock_seconds": 903.6763939857483
+    },
+    {
+      "job_id": "G3_seed2",
+      "output_dir_on_volume": "featurizers_gpt2",
+      "app": "neuro240-featurizers",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "cpu_count": 18,
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8N0AQVV8QAKQ4XW64A9VF6R",
+      "smoke_test": false,
+      "status": "completed",
+      "stage_seconds": {
+        "seeds": 926.8686833381653,
+        "total": 926.893196105957
+      },
+      "text_source": "openwebtext",
+      "wall_clock_seconds": 946.9696526527405,
+      "local_wall_clock_seconds": 967.4032602310181
+    },
+    {
+      "job_id": "G5_chain__T-lora4__april_august",
+      "output_dir_on_volume": "featurizers_gpt2",
+      "app": "neuro240-featurizers",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "cpu_count": 18,
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8N0AR0G5EPA8M00AYDMW7JR",
+      "smoke_test": false,
+      "status": "completed",
+      "links": [
+        {
+          "link": 1,
+          "step": 100,
+          "fitted": [
+            "batchtopk_sae",
+            "vanilla_bsf"
+          ],
+          "seconds": 250.6
+        },
+        {
+          "link": 2,
+          "step": 200,
+          "fitted": [
+            "batchtopk_sae",
+            "vanilla_bsf"
+          ],
+          "seconds": 217.2
+        },
+        {
+          "link": 3,
+          "step": 300,
+          "fitted": [
+            "batchtopk_sae",
+            "vanilla_bsf"
+          ],
+          "seconds": 218.2
+        }
+      ],
+      "wall_clock_seconds": 703.785053730011,
+      "local_wall_clock_seconds": 967.0811588764191
+    },
+    {
+      "job_id": "G5_chain__T-lora16__april_august",
+      "output_dir_on_volume": "featurizers_gpt2",
+      "app": "neuro240-featurizers",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "cpu_count": 18,
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8N0ARJVCFHTD7VGQ1F5RHYR",
+      "smoke_test": false,
+      "status": "completed",
+      "links": [
+        {
+          "link": 1,
+          "step": 100,
+          "fitted": [
+            "batchtopk_sae",
+            "vanilla_bsf"
+          ],
+          "seconds": 247.8
+        },
+        {
+          "link": 2,
+          "step": 200,
+          "fitted": [
+            "batchtopk_sae",
+            "vanilla_bsf"
+          ],
+          "seconds": 216.5
+        }
+      ],
+      "wall_clock_seconds": 479.9952812194824,
+      "local_wall_clock_seconds": 966.7700219154358
+    },
+    {
+      "job_id": "G5_chain__T-lora64__april_august",
+      "output_dir_on_volume": "featurizers_gpt2",
+      "app": "neuro240-featurizers",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "cpu_count": 18,
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8N1DRWA15QSMBHTZC63G03R",
+      "smoke_test": false,
+      "status": "completed",
+      "links": [
+        {
+          "link": 1,
+          "step": 100,
+          "fitted": [],
+          "seconds": 0.0
+        },
+        {
+          "link": 2,
+          "step": 200,
+          "fitted": [],
+          "seconds": 0.0
+        },
+        {
+          "link": 3,
+          "step": 300,
+          "fitted": [],
+          "seconds": 0.0
+        },
+        {
+          "link": 4,
+          "step": 400,
+          "fitted": [],
+          "seconds": 0.0
+        },
+        {
+          "link": 5,
+          "step": 500,
+          "fitted": [
+            "batchtopk_sae",
+            "vanilla_bsf"
+          ],
+          "seconds": 199.7
+        }
+      ],
+      "wall_clock_seconds": 207.76716995239258,
+      "local_wall_clock_seconds": 1362.0778498649597
+    },
+    {
+      "job_id": "G5_chain__T-full__april_august",
+      "output_dir_on_volume": "featurizers_gpt2",
+      "app": "neuro240-featurizers",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "cpu_count": 18,
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8N1A4GWV28BR74FBN2A883R",
+      "smoke_test": false,
+      "status": "completed",
+      "links": [
+        {
+          "link": 1,
+          "step": 100,
+          "fitted": [],
+          "seconds": 0.0
+        },
+        {
+          "link": 2,
+          "step": 200,
+          "fitted": [],
+          "seconds": 0.0
+        },
+        {
+          "link": 3,
+          "step": 300,
+          "fitted": [],
+          "seconds": 0.0
+        },
+        {
+          "link": 4,
+          "step": 400,
+          "fitted": [],
+          "seconds": 0.0
+        },
+        {
+          "link": 5,
+          "step": 500,
+          "fitted": [
+            "batchtopk_sae",
+            "vanilla_bsf"
+          ],
+          "seconds": 205.3
+        },
+        {
+          "link": 6,
+          "step": 600,
+          "fitted": [
+            "batchtopk_sae",
+            "vanilla_bsf"
+          ],
+          "seconds": 202.8
+        },
+        {
+          "link": 7,
+          "step": 700,
+          "fitted": [
+            "batchtopk_sae",
+            "vanilla_bsf"
+          ],
+          "seconds": 202.8
+        }
+      ],
+      "wall_clock_seconds": 618.7144000530243,
+      "local_wall_clock_seconds": 1651.5534999370575
+    },
+    {
+      "job_id": "G5_chain__T-lora16__tuesday_friday",
+      "output_dir_on_volume": "featurizers_gpt2",
+      "app": "neuro240-featurizers",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "cpu_count": 18,
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8N19QMCSTDTF3P24VBQMRMR",
+      "smoke_test": false,
+      "status": "completed",
+      "links": [
+        {
+          "link": 1,
+          "step": 100,
+          "fitted": [],
+          "seconds": 0.0
+        },
+        {
+          "link": 2,
+          "step": 200,
+          "fitted": [],
+          "seconds": 0.0
+        },
+        {
+          "link": 3,
+          "step": 300,
+          "fitted": [],
+          "seconds": 0.0
+        },
+        {
+          "link": 4,
+          "step": 400,
+          "fitted": [],
+          "seconds": 0.0
+        },
+        {
+          "link": 5,
+          "step": 500,
+          "fitted": [
+            "batchtopk_sae",
+            "vanilla_bsf"
+          ],
+          "seconds": 196.9
+        }
+      ],
+      "wall_clock_seconds": 204.54346203804016,
+      "local_wall_clock_seconds": 1651.5085730552673
+    },
+    {
+      "job_id": "NC_chain__NC-true-full__months",
+      "output_dir_on_volume": "featurizers_gpt2",
+      "app": "neuro240-featurizers",
+      "gpu_name": "NVIDIA A100 80GB PCIe",
+      "cpu_count": 18,
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8N1A4GWX4XS1TCJ5Q2XNB0R",
+      "smoke_test": false,
+      "status": "completed",
+      "links": [
+        {
+          "link": 1,
+          "step": 100,
+          "fitted": [],
+          "seconds": 0.0
+        },
+        {
+          "link": 2,
+          "step": 200,
+          "fitted": [],
+          "seconds": 0.0
+        },
+        {
+          "link": 3,
+          "step": 300,
+          "fitted": [],
+          "seconds": 0.0
+        },
+        {
+          "link": 4,
+          "step": 400,
+          "fitted": [],
+          "seconds": 0.0
+        },
+        {
+          "link": 5,
+          "step": 500,
+          "fitted": [
+            "batchtopk_sae",
+            "vanilla_bsf"
+          ],
+          "seconds": 206.7
+        },
+        {
+          "link": 6,
+          "step": 600,
+          "fitted": [
+            "batchtopk_sae",
+            "vanilla_bsf"
+          ],
+          "seconds": 203.3
+        },
+        {
+          "link": 7,
+          "step": 700,
+          "fitted": [
+            "batchtopk_sae",
+            "vanilla_bsf"
+          ],
+          "seconds": 201.8
+        }
+      ],
+      "wall_clock_seconds": 622.5747039318085,
+      "local_wall_clock_seconds": 1656.1653459072113
+    },
+    {
+      "job_id": "NC_chain__NC-true-lora64__months",
+      "output_dir_on_volume": "featurizers_gpt2",
+      "app": "neuro240-featurizers",
+      "gpu_name": "NVIDIA A100 80GB PCIe",
+      "cpu_count": 18,
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8N1912HG77G1PE5X6Y52QBR",
+      "smoke_test": false,
+      "status": "completed",
+      "links": [
+        {
+          "link": 1,
+          "step": 100,
+          "fitted": [
+            "batchtopk_sae",
+            "vanilla_bsf"
+          ],
+          "seconds": 204.3
+        },
+        {
+          "link": 2,
+          "step": 200,
+          "fitted": [
+            "batchtopk_sae",
+            "vanilla_bsf"
+          ],
+          "seconds": 193.8
+        },
+        {
+          "link": 3,
+          "step": 300,
+          "fitted": [
+            "batchtopk_sae",
+            "vanilla_bsf"
+          ],
+          "seconds": 193.1
+        },
+        {
+          "link": 4,
+          "step": 400,
+          "fitted": [
+            "batchtopk_sae",
+            "vanilla_bsf"
+          ],
+          "seconds": 192.1
+        },
+        {
+          "link": 5,
+          "step": 500,
+          "fitted": [
+            "batchtopk_sae",
+            "vanilla_bsf"
+          ],
+          "seconds": 191.5
+        }
+      ],
+      "wall_clock_seconds": 980.3636972904205,
+      "local_wall_clock_seconds": 1975.6321918964386
+    },
+    {
+      "job_id": "NC_chain__NC-true-full__days_of_week",
+      "output_dir_on_volume": "featurizers_gpt2",
+      "app": "neuro240-featurizers",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "cpu_count": 18,
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8N0ASRPHSDEKG2BFTEQJ98R",
+      "smoke_test": false,
+      "status": "completed",
+      "links": [
+        {
+          "link": 1,
+          "step": 100,
+          "fitted": [
+            "batchtopk_sae",
+            "vanilla_bsf"
+          ],
+          "seconds": 247.8
+        },
+        {
+          "link": 2,
+          "step": 200,
+          "fitted": [
+            "batchtopk_sae",
+            "vanilla_bsf"
+          ],
+          "seconds": 218.4
+        },
+        {
+          "link": 3,
+          "step": 300,
+          "fitted": [
+            "batchtopk_sae",
+            "vanilla_bsf"
+          ],
+          "seconds": 224.9
+        },
+        {
+          "link": 4,
+          "step": 400,
+          "fitted": [
+            "batchtopk_sae",
+            "vanilla_bsf"
+          ],
+          "seconds": 218.0
+        }
+      ],
+      "wall_clock_seconds": 922.9876792430878,
+      "local_wall_clock_seconds": 1975.37278008461
+    },
+    {
+      "job_id": "NC_chain__NC-true-lora64__days_of_week",
+      "output_dir_on_volume": "featurizers_gpt2",
+      "app": "neuro240-featurizers",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "cpu_count": 18,
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8N10M02M97MJFST2638T6PR",
+      "smoke_test": false,
+      "status": "completed",
+      "links": [
+        {
+          "link": 1,
+          "step": 100,
+          "fitted": [
+            "batchtopk_sae",
+            "vanilla_bsf"
+          ],
+          "seconds": 215.8
+        },
+        {
+          "link": 2,
+          "step": 200,
+          "fitted": [
+            "batchtopk_sae",
+            "vanilla_bsf"
+          ],
+          "seconds": 212.0
+        },
+        {
+          "link": 3,
+          "step": 300,
+          "fitted": [
+            "batchtopk_sae",
+            "vanilla_bsf"
+          ],
+          "seconds": 204.9
+        },
+        {
+          "link": 4,
+          "step": 400,
+          "fitted": [
+            "batchtopk_sae",
+            "vanilla_bsf"
+          ],
+          "seconds": 204.9
+        }
+      ],
+      "wall_clock_seconds": 846.0739526748657,
+      "local_wall_clock_seconds": 1975.2836201190948
+    },
+    {
+      "job_id": "G6_chain__base_null",
+      "output_dir_on_volume": "featurizers_gpt2",
+      "app": "neuro240-featurizers",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "cpu_count": 18,
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8N0CEFSHPQ8AX3553VFXKJR",
+      "smoke_test": false,
+      "status": "completed",
+      "links": [
+        {
+          "link": 1,
+          "step": null,
+          "fitted": [
+            "batchtopk_sae",
+            "vanilla_bsf"
+          ],
+          "seconds": 206.9
+        },
+        {
+          "link": 2,
+          "step": null,
+          "fitted": [
+            "batchtopk_sae",
+            "vanilla_bsf"
+          ],
+          "seconds": 192.1
+        },
+        {
+          "link": 3,
+          "step": null,
+          "fitted": [
+            "batchtopk_sae",
+            "vanilla_bsf"
+          ],
+          "seconds": 193.7
+        },
+        {
+          "link": 4,
+          "step": null,
+          "fitted": [
+            "batchtopk_sae",
+            "vanilla_bsf"
+          ],
+          "seconds": 194.4
+        },
+        {
+          "link": 5,
+          "step": null,
+          "fitted": [
+            "batchtopk_sae",
+            "vanilla_bsf"
+          ],
+          "seconds": 190.5
+        },
+        {
+          "link": 6,
+          "step": null,
+          "fitted": [
+            "batchtopk_sae",
+            "vanilla_bsf"
+          ],
+          "seconds": 194.3
+        },
+        {
+          "link": 7,
+          "step": null,
+          "fitted": [
+            "batchtopk_sae",
+            "vanilla_bsf"
+          ],
+          "seconds": 198.2
+        }
+      ],
+      "wall_clock_seconds": 1375.903377532959,
+      "local_wall_clock_seconds": 1975.2322978973389
+    },
+    {
+      "job_id": "G4_manifold",
+      "output_dir_on_volume": "featurizers_gpt2",
+      "app": "neuro240-featurizers",
+      "gpu_name": null,
+      "cpu_count": 20,
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8N272YEFTC82722G7RMQJ2R",
+      "smoke_test": false,
+      "status": "completed",
+      "stage_seconds": {
+        "manifold": 1631.2956862449646,
+        "total": 1631.3301877975464
+      },
+      "wall_clock_seconds": 1643.7204580307007,
+      "local_wall_clock_seconds": 1651.3035728931427
+    },
+    {
+      "job_id": "G5_metrics__T-lora4__april_august",
+      "output_dir_on_volume": "featurizers_gpt2",
+      "app": "neuro240-featurizers",
+      "gpu_name": null,
+      "cpu_count": 20,
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8N272YEQZ97KD0J91E2E8MR",
+      "smoke_test": false,
+      "status": "completed",
+      "links": [
+        {
+          "link": 1,
+          "step": 100,
+          "reused": false,
+          "seconds": 478.0
+        },
+        {
+          "link": 2,
+          "step": 200,
+          "reused": false,
+          "seconds": 495.8
+        },
+        {
+          "link": 3,
+          "step": 300,
+          "reused": false,
+          "seconds": 475.2
+        }
+      ],
+      "wall_clock_seconds": 1459.5170476436615,
+      "local_wall_clock_seconds": 1651.2903339862823
+    },
+    {
+      "job_id": "G5_metrics__T-lora16__april_august",
+      "output_dir_on_volume": "featurizers_gpt2",
+      "app": "neuro240-featurizers",
+      "gpu_name": null,
+      "cpu_count": 20,
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8N273Z3AKYZ1BXWF5RHE6AR",
+      "smoke_test": false,
+      "status": "completed",
+      "links": [
+        {
+          "link": 1,
+          "step": 100,
+          "reused": false,
+          "seconds": 404.7
+        },
+        {
+          "link": 2,
+          "step": 200,
+          "reused": false,
+          "seconds": 403.8
+        }
+      ],
+      "wall_clock_seconds": 815.8737347126007,
+      "local_wall_clock_seconds": 1651.13281416893
+    },
+    {
+      "job_id": "G5_metrics__T-lora64__april_august",
+      "output_dir_on_volume": "featurizers_gpt2",
+      "app": "neuro240-featurizers",
+      "gpu_name": null,
+      "cpu_count": 20,
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8N273FKABXY7N3H7SYTGNVR",
+      "smoke_test": false,
+      "status": "completed",
+      "links": [
+        {
+          "link": 1,
+          "step": 100,
+          "reused": false,
+          "seconds": 493.4
+        },
+        {
+          "link": 2,
+          "step": 200,
+          "reused": false,
+          "seconds": 517.3
+        },
+        {
+          "link": 3,
+          "step": 300,
+          "reused": false,
+          "seconds": 545.1
+        },
+        {
+          "link": 4,
+          "step": 400,
+          "reused": false,
+          "seconds": 509.0
+        },
+        {
+          "link": 5,
+          "step": 500,
+          "reused": false,
+          "seconds": 474.6
+        }
+      ],
+      "wall_clock_seconds": 2550.794981479645,
+      "local_wall_clock_seconds": 2560.142757177353
+    },
+    {
+      "job_id": "G5_metrics__T-full__april_august",
+      "output_dir_on_volume": "featurizers_gpt2",
+      "app": "neuro240-featurizers",
+      "gpu_name": null,
+      "cpu_count": 20,
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8N274BWJYYPQDRJVPRQN0WR",
+      "smoke_test": false,
+      "status": "completed",
+      "links": [
+        {
+          "link": 1,
+          "step": 100,
+          "reused": false,
+          "seconds": 447.6
+        },
+        {
+          "link": 2,
+          "step": 200,
+          "reused": false,
+          "seconds": 479.4
+        },
+        {
+          "link": 3,
+          "step": 300,
+          "reused": false,
+          "seconds": 494.8
+        },
+        {
+          "link": 4,
+          "step": 400,
+          "reused": false,
+          "seconds": 551.0
+        },
+        {
+          "link": 5,
+          "step": 500,
+          "reused": false,
+          "seconds": 485.0
+        },
+        {
+          "link": 6,
+          "step": 600,
+          "reused": false,
+          "seconds": 509.5
+        },
+        {
+          "link": 7,
+          "step": 700,
+          "reused": false,
+          "seconds": 461.2
+        }
+      ],
+      "wall_clock_seconds": 3437.725566625595,
+      "local_wall_clock_seconds": 3443.95578289032
+    },
+    {
+      "job_id": "G5_metrics__T-lora16__tuesday_friday",
+      "output_dir_on_volume": "featurizers_gpt2",
+      "app": "neuro240-featurizers",
+      "gpu_name": null,
+      "cpu_count": 20,
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8N273WH7AEPAVCTZZQ9YK9R",
+      "smoke_test": false,
+      "status": "completed",
+      "links": [
+        {
+          "link": 1,
+          "step": 100,
+          "reused": false,
+          "seconds": 465.5
+        },
+        {
+          "link": 2,
+          "step": 200,
+          "reused": false,
+          "seconds": 458.6
+        },
+        {
+          "link": 3,
+          "step": 300,
+          "reused": false,
+          "seconds": 439.7
+        },
+        {
+          "link": 4,
+          "step": 400,
+          "reused": false,
+          "seconds": 417.1
+        },
+        {
+          "link": 5,
+          "step": 500,
+          "reused": false,
+          "seconds": 439.6
+        }
+      ],
+      "wall_clock_seconds": 2228.396833181381,
+      "local_wall_clock_seconds": 3443.94868016243
+    },
+    {
+      "job_id": "NC_metrics__NC-true-full__months",
+      "output_dir_on_volume": "featurizers_gpt2",
+      "app": "neuro240-featurizers",
+      "gpu_name": null,
+      "cpu_count": 20,
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8N27449XS3PT6CVQ9YFPY9R",
+      "smoke_test": false,
+      "status": "completed",
+      "links": [
+        {
+          "link": 1,
+          "step": 100,
+          "reused": false,
+          "seconds": 459.2
+        },
+        {
+          "link": 2,
+          "step": 200,
+          "reused": false,
+          "seconds": 440.9
+        },
+        {
+          "link": 3,
+          "step": 300,
+          "reused": false,
+          "seconds": 454.2
+        },
+        {
+          "link": 4,
+          "step": 400,
+          "reused": false,
+          "seconds": 443.6
+        },
+        {
+          "link": 5,
+          "step": 500,
+          "reused": false,
+          "seconds": 438.7
+        },
+        {
+          "link": 6,
+          "step": 600,
+          "reused": false,
+          "seconds": 443.5
+        },
+        {
+          "link": 7,
+          "step": 700,
+          "reused": false,
+          "seconds": 440.7
+        }
+      ],
+      "wall_clock_seconds": 3131.685050010681,
+      "local_wall_clock_seconds": 3443.945338010788
+    },
+    {
+      "job_id": "NC_metrics__NC-true-lora64__months",
+      "output_dir_on_volume": "featurizers_gpt2",
+      "app": "neuro240-featurizers",
+      "gpu_name": null,
+      "cpu_count": 20,
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8N274CHX8F1F2T8KG8KKYKR",
+      "smoke_test": false,
+      "status": "completed",
+      "links": [
+        {
+          "link": 1,
+          "step": 100,
+          "reused": false,
+          "seconds": 519.9
+        },
+        {
+          "link": 2,
+          "step": 200,
+          "reused": false,
+          "seconds": 480.8
+        },
+        {
+          "link": 3,
+          "step": 300,
+          "reused": false,
+          "seconds": 495.9
+        },
+        {
+          "link": 4,
+          "step": 400,
+          "reused": false,
+          "seconds": 467.6
+        },
+        {
+          "link": 5,
+          "step": 500,
+          "reused": false,
+          "seconds": 458.5
+        }
+      ],
+      "wall_clock_seconds": 2433.7620730400085,
+      "local_wall_clock_seconds": 3443.922847032547
+    },
+    {
+      "job_id": "NC_metrics__NC-true-full__days_of_week",
+      "output_dir_on_volume": "featurizers_gpt2",
+      "app": "neuro240-featurizers",
+      "gpu_name": null,
+      "cpu_count": 20,
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8N2747MPMVA6HKX6K9C6CMR",
+      "smoke_test": false,
+      "status": "completed",
+      "links": [
+        {
+          "link": 1,
+          "step": 100,
+          "reused": false,
+          "seconds": 413.4
+        },
+        {
+          "link": 2,
+          "step": 200,
+          "reused": false,
+          "seconds": 412.1
+        },
+        {
+          "link": 3,
+          "step": 300,
+          "reused": false,
+          "seconds": 412.0
+        },
+        {
+          "link": 4,
+          "step": 400,
+          "reused": false,
+          "seconds": 414.1
+        }
+      ],
+      "wall_clock_seconds": 1659.3328220844269,
+      "local_wall_clock_seconds": 3443.812016248703
+    },
+    {
+      "job_id": "NC_metrics__NC-true-lora64__days_of_week",
+      "output_dir_on_volume": "featurizers_gpt2",
+      "app": "neuro240-featurizers",
+      "gpu_name": null,
+      "cpu_count": 20,
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8N2740XDR77DGHAAG4PNTVR",
+      "smoke_test": false,
+      "status": "completed",
+      "links": [
+        {
+          "link": 1,
+          "step": 100,
+          "reused": false,
+          "seconds": 551.1
+        },
+        {
+          "link": 2,
+          "step": 200,
+          "reused": false,
+          "seconds": 571.4
+        },
+        {
+          "link": 3,
+          "step": 300,
+          "reused": false,
+          "seconds": 569.8
+        },
+        {
+          "link": 4,
+          "step": 400,
+          "reused": false,
+          "seconds": 543.1
+        }
+      ],
+      "wall_clock_seconds": 2247.5404081344604,
+      "local_wall_clock_seconds": 3443.796486854553
+    },
+    {
+      "job_id": "G6_metrics__base_null",
+      "output_dir_on_volume": "featurizers_gpt2",
+      "app": "neuro240-featurizers",
+      "gpu_name": null,
+      "cpu_count": 20,
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8N274TY96YPJTAFRDT07Z4R",
+      "smoke_test": false,
+      "status": "completed",
+      "links": [
+        {
+          "link": 1,
+          "step": null,
+          "reused": false,
+          "seconds": 491.4
+        },
+        {
+          "link": 2,
+          "step": null,
+          "reused": false,
+          "seconds": 470.7
+        },
+        {
+          "link": 3,
+          "step": null,
+          "reused": false,
+          "seconds": 463.4
+        },
+        {
+          "link": 4,
+          "step": null,
+          "reused": false,
+          "seconds": 468.3
+        },
+        {
+          "link": 5,
+          "step": null,
+          "reused": false,
+          "seconds": 469.7
+        },
+        {
+          "link": 6,
+          "step": null,
+          "reused": false,
+          "seconds": 489.3
+        },
+        {
+          "link": 7,
+          "step": null,
+          "reused": false,
+          "seconds": 470.6
+        }
+      ],
+      "wall_clock_seconds": 3334.661063671112,
+      "local_wall_clock_seconds": 3443.672218799591
+    }
+  ],
+  "launch_wall_clock_seconds": 5422.975555181503,
+  "finished_utc": "2026-11-30T02:45:47+00:00"
+}

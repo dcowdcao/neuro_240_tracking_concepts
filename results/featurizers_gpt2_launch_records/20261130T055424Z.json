@@ -1,0 +1,738 @@
+{
+  "app": "neuro240-featurizers",
+  "mode": "preregistered",
+  "experiment": "prereg08",
+  "p08_winner": null,
+  "jobs_pattern": "P08_*",
+  "results_volume": "neuro240-results",
+  "containers": {
+    "gpu": {
+      "name": "gpu",
+      "gpu": "A100-40GB",
+      "cpu_cores": 2.0,
+      "memory_gib": 16
+    },
+    "cpu": {
+      "name": "cpu",
+      "gpu": null,
+      "cpu_cores": 4.0,
+      "memory_gib": 8
+    }
+  },
+  "usd_per_second": {
+    "gpu": 0.00064472,
+    "cpu": 7.015999999999999e-05
+  },
+  "budget_item": "sae_bsf",
+  "estimated_worst_case_total_usd": 7.93,
+  "estimated_typical_total_usd": 4.88,
+  "confirm_estimate_usd": 7.93,
+  "timing_profile": {
+    "source": "MEASURED: results/featurizers_gpt2_timing/timing_run.json",
+    "measured": true,
+    "gpu_container_startup_seconds": 20.0,
+    "cpu_container_startup_seconds": 20.0,
+    "stream_tokens_per_second": 117135.80710152356,
+    "cache_tokens_per_second": 101519.27424130839,
+    "featurizer_step_seconds": {
+      "batchtopk_sae": {
+        "8": -0.0029784393310546874,
+        "16": 0.026454448699951172,
+        "32": 0.06481977462768555
+      },
+      "vanilla_bsf": {
+        "8": 0.0027199940794096255,
+        "16": 0.013461738120852496,
+        "32": 0.047083144676028275
+      }
+    },
+    "heldout_eval_seconds_per_million_tokens": {
+      "batchtopk_sae": 2.048299336728417,
+      "vanilla_bsf": 1.6110719047387143
+    },
+    "gpu_model_load_seconds": {
+      "base": 2.8718857765197754,
+      "lora": 3.7118442058563232,
+      "full": 5.189336061477661
+    },
+    "cpu_model_load_seconds": {
+      "base": 3.0806262493133545,
+      "lora": 4.052855491638184,
+      "full": 6.148247480392456
+    },
+    "token_set_seconds_per_million_tokens": 3.819339686315261,
+    "concept_activation_seconds_cpu": 5.711282730102539,
+    "manifold_metrics_seconds_per_featurizer": {
+      "batchtopk_sae": 175.99538850784302,
+      "vanilla_bsf": 192.9531168937683
+    },
+    "volume_commit_seconds": 2.6504199504852295
+  },
+  "budget_before_launch": {
+    "item": "sae_bsf",
+    "estimated_cost_usd": 7.93,
+    "item_cap_usd": 25.0,
+    "spent_on_item_usd": 12.1,
+    "total_spent_usd": 99.364,
+    "total_budget_usd": 250.0,
+    "reserve_usd": 125.0,
+    "num_pending_rows": 2,
+    "violations": []
+  },
+  "git_commit": "903bea57196cee971d79a5397308ba5708fe6af9",
+  "provenance": {
+    "git_commit": "903bea57196cee971d79a5397308ba5708fe6af9",
+    "git_branch": "HEAD",
+    "git_tree_dirty": false,
+    "git_dirty_paths": [],
+    "git_untracked_paths": [],
+    "utc_timestamp": "2026-11-30T05:54:22+00:00",
+    "python_version": "3.11.14",
+    "platform": "macOS-15.3.1-arm64-arm-64bit"
+  },
+  "waves": [
+    [
+      "P08_fit__sae_family",
+      "P08_fit__bsf_family"
+    ],
+    [
+      "P08_metrics__sae",
+      "P08_metrics__msae",
+      "P08_metrics__bsf3",
+      "P08_metrics__bsf2",
+      "P08_links__T-lora4__april_august+T-lora16__april_august+T-lora64__april_august",
+      "P08_links__T-full__april_august+NC-true-full__months+NC-true-lora64__months"
+    ],
+    [
+      "P08_swap__T-lora4__april_august+T-lora16__april_august+T-lora64__april_august",
+      "P08_swap__T-full__april_august+NC-true-full__months+NC-true-lora64__months"
+    ]
+  ],
+  "already_complete": [],
+  "jobs": [
+    {
+      "job_id": "P08_fit__sae_family",
+      "resource": "gpu",
+      "typical_seconds": 1628.6,
+      "worst_case_seconds": 2640,
+      "usd_per_second": 0.00064472,
+      "typical_usd": 1.05,
+      "worst_case_usd": 1.7021,
+      "job": {
+        "job_id": "P08_fit__sae_family",
+        "block": "P08",
+        "operation": "p08_fit",
+        "resource": "gpu",
+        "budget_item": "sae_bsf",
+        "output_dir": "featurizers_gpt2_prereg08",
+        "depends_on": [],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": null,
+        "links": [],
+        "smoke_test": false,
+        "config_ids": [
+          "sae_k24_cal5",
+          "sae_k48_cal5",
+          "msae_k48_owt"
+        ]
+      }
+    },
+    {
+      "job_id": "P08_fit__bsf_family",
+      "resource": "gpu",
+      "typical_seconds": 2191.5,
+      "worst_case_seconds": 3480,
+      "usd_per_second": 0.00064472,
+      "typical_usd": 1.4129,
+      "worst_case_usd": 2.2436,
+      "job": {
+        "job_id": "P08_fit__bsf_family",
+        "block": "P08",
+        "operation": "p08_fit",
+        "resource": "gpu",
+        "budget_item": "sae_bsf",
+        "output_dir": "featurizers_gpt2_prereg08",
+        "depends_on": [],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": null,
+        "links": [],
+        "smoke_test": false,
+        "config_ids": [
+          "bsf3_l8_cal5",
+          "bsf3_l16_cal5",
+          "bsf2_l12_owt",
+          "bsf2_l12_cal5",
+          "bsf2_l24_owt",
+          "bsf2_l24_cal5"
+        ]
+      }
+    },
+    {
+      "job_id": "P08_metrics__sae",
+      "resource": "cpu",
+      "typical_seconds": 1373.8,
+      "worst_case_seconds": 2280,
+      "usd_per_second": 7.015999999999999e-05,
+      "typical_usd": 0.0964,
+      "worst_case_usd": 0.16,
+      "job": {
+        "job_id": "P08_metrics__sae",
+        "block": "P08",
+        "operation": "p08_metrics",
+        "resource": "cpu",
+        "budget_item": "sae_bsf",
+        "output_dir": "featurizers_gpt2_prereg08",
+        "depends_on": [
+          "P08_fit__sae_family"
+        ],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": null,
+        "links": [],
+        "smoke_test": false,
+        "config_ids": [
+          "sae_k24_owt",
+          "sae_k24_cal5",
+          "sae_k48_owt",
+          "sae_k48_cal5",
+          "sae_k96_owt"
+        ]
+      }
+    },
+    {
+      "job_id": "P08_metrics__msae",
+      "resource": "cpu",
+      "typical_seconds": 297.8,
+      "worst_case_seconds": 660,
+      "usd_per_second": 7.015999999999999e-05,
+      "typical_usd": 0.0209,
+      "worst_case_usd": 0.0463,
+      "job": {
+        "job_id": "P08_metrics__msae",
+        "block": "P08",
+        "operation": "p08_metrics",
+        "resource": "cpu",
+        "budget_item": "sae_bsf",
+        "output_dir": "featurizers_gpt2_prereg08",
+        "depends_on": [
+          "P08_fit__sae_family"
+        ],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": null,
+        "links": [],
+        "smoke_test": false,
+        "config_ids": [
+          "msae_k48_owt"
+        ]
+      }
+    },
+    {
+      "job_id": "P08_metrics__bsf3",
+      "resource": "cpu",
+      "typical_seconds": 1500.9,
+      "worst_case_seconds": 2460,
+      "usd_per_second": 7.015999999999999e-05,
+      "typical_usd": 0.1053,
+      "worst_case_usd": 0.1726,
+      "job": {
+        "job_id": "P08_metrics__bsf3",
+        "block": "P08",
+        "operation": "p08_metrics",
+        "resource": "cpu",
+        "budget_item": "sae_bsf",
+        "output_dir": "featurizers_gpt2_prereg08",
+        "depends_on": [
+          "P08_fit__bsf_family"
+        ],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": null,
+        "links": [],
+        "smoke_test": false,
+        "config_ids": [
+          "bsf3_l8_owt",
+          "bsf3_l8_cal5",
+          "bsf3_l16_owt",
+          "bsf3_l16_cal5",
+          "bsf3_l32_owt"
+        ]
+      }
+    },
+    {
+      "job_id": "P08_metrics__bsf2",
+      "resource": "cpu",
+      "typical_seconds": 1206.5,
+      "worst_case_seconds": 2040,
+      "usd_per_second": 7.015999999999999e-05,
+      "typical_usd": 0.0846,
+      "worst_case_usd": 0.1431,
+      "job": {
+        "job_id": "P08_metrics__bsf2",
+        "block": "P08",
+        "operation": "p08_metrics",
+        "resource": "cpu",
+        "budget_item": "sae_bsf",
+        "output_dir": "featurizers_gpt2_prereg08",
+        "depends_on": [
+          "P08_fit__bsf_family"
+        ],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": null,
+        "links": [],
+        "smoke_test": false,
+        "config_ids": [
+          "bsf2_l12_owt",
+          "bsf2_l12_cal5",
+          "bsf2_l24_owt",
+          "bsf2_l24_cal5"
+        ]
+      }
+    },
+    {
+      "job_id": "P08_links__T-lora4__april_august+T-lora16__april_august+T-lora64__april_august",
+      "resource": "gpu",
+      "typical_seconds": 1457.4,
+      "worst_case_seconds": 2400,
+      "usd_per_second": 0.00064472,
+      "typical_usd": 0.9396,
+      "worst_case_usd": 1.5473,
+      "job": {
+        "job_id": "P08_links__T-lora4__april_august+T-lora16__april_august+T-lora64__april_august",
+        "block": "P08",
+        "operation": "p08_links",
+        "resource": "gpu",
+        "budget_item": "sae_bsf",
+        "output_dir": "featurizers_gpt2_prereg08",
+        "depends_on": [
+          "P08_fit__sae_family",
+          "P08_fit__bsf_family"
+        ],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": null,
+        "links": [
+          {
+            "index": 1,
+            "step": 300,
+            "checkpoint_dir": "gate_runs/seeds__T-lora4__april_august__seed0/checkpoint_weights/step00300",
+            "model_type": "lora",
+            "label_template": "seeds__T-lora4__april_august__seed0"
+          },
+          {
+            "index": 2,
+            "step": 200,
+            "checkpoint_dir": "gate_runs/seeds__T-lora16__april_august__seed0/checkpoint_weights/step00200",
+            "model_type": "lora",
+            "label_template": "seeds__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 3,
+            "step": 500,
+            "checkpoint_dir": "gate_runs/seeds__T-lora64__april_august__seed0/checkpoint_weights/step00500",
+            "model_type": "lora",
+            "label_template": "seeds__T-lora64__april_august__seed0"
+          }
+        ],
+        "smoke_test": false,
+        "config_ids": [
+          "sae_k24_owt",
+          "sae_k24_cal5",
+          "sae_k48_owt",
+          "sae_k48_cal5",
+          "msae_k48_owt",
+          "bsf3_l8_owt",
+          "bsf3_l8_cal5",
+          "bsf3_l16_owt",
+          "bsf3_l16_cal5",
+          "bsf2_l12_owt",
+          "bsf2_l12_cal5",
+          "bsf2_l24_owt",
+          "bsf2_l24_cal5"
+        ]
+      }
+    },
+    {
+      "job_id": "P08_links__T-full__april_august+NC-true-full__months+NC-true-lora64__months",
+      "resource": "gpu",
+      "typical_seconds": 1460.3,
+      "worst_case_seconds": 2400,
+      "usd_per_second": 0.00064472,
+      "typical_usd": 0.9415,
+      "worst_case_usd": 1.5473,
+      "job": {
+        "job_id": "P08_links__T-full__april_august+NC-true-full__months+NC-true-lora64__months",
+        "block": "P08",
+        "operation": "p08_links",
+        "resource": "gpu",
+        "budget_item": "sae_bsf",
+        "output_dir": "featurizers_gpt2_prereg08",
+        "depends_on": [
+          "P08_fit__sae_family",
+          "P08_fit__bsf_family"
+        ],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": null,
+        "links": [
+          {
+            "index": 1,
+            "step": 700,
+            "checkpoint_dir": "gate_runs/seeds__T-full__april_august__seed0/checkpoint_weights/step00700",
+            "model_type": "full",
+            "label_template": "seeds__T-full__april_august__seed0"
+          },
+          {
+            "index": 2,
+            "step": 700,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-full__months__seed0/checkpoint_weights/step00700",
+            "model_type": "full",
+            "label_template": "seeds__NC-true-full__months__seed0"
+          },
+          {
+            "index": 3,
+            "step": 500,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-lora64__months__seed0/checkpoint_weights/step00500",
+            "model_type": "lora",
+            "label_template": "seeds__NC-true-lora64__months__seed0"
+          }
+        ],
+        "smoke_test": false,
+        "config_ids": [
+          "sae_k24_owt",
+          "sae_k24_cal5",
+          "sae_k48_owt",
+          "sae_k48_cal5",
+          "msae_k48_owt",
+          "bsf3_l8_owt",
+          "bsf3_l8_cal5",
+          "bsf3_l16_owt",
+          "bsf3_l16_cal5",
+          "bsf2_l12_owt",
+          "bsf2_l12_cal5",
+          "bsf2_l24_owt",
+          "bsf2_l24_cal5"
+        ]
+      }
+    },
+    {
+      "job_id": "P08_swap__T-lora4__april_august+T-lora16__april_august+T-lora64__april_august",
+      "resource": "cpu",
+      "typical_seconds": 1618.1,
+      "worst_case_seconds": 2640,
+      "usd_per_second": 7.015999999999999e-05,
+      "typical_usd": 0.1135,
+      "worst_case_usd": 0.1852,
+      "job": {
+        "job_id": "P08_swap__T-lora4__april_august+T-lora16__april_august+T-lora64__april_august",
+        "block": "P08",
+        "operation": "p08_swap",
+        "resource": "cpu",
+        "budget_item": "sae_bsf",
+        "output_dir": "featurizers_gpt2_prereg08",
+        "depends_on": [
+          "P08_links__T-lora4__april_august+T-lora16__april_august+T-lora64__april_august",
+          "P08_metrics__sae",
+          "P08_metrics__msae",
+          "P08_metrics__bsf3",
+          "P08_metrics__bsf2"
+        ],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": null,
+        "links": [
+          {
+            "index": 1,
+            "step": 300,
+            "checkpoint_dir": "gate_runs/seeds__T-lora4__april_august__seed0/checkpoint_weights/step00300",
+            "model_type": "lora",
+            "label_template": "seeds__T-lora4__april_august__seed0"
+          },
+          {
+            "index": 2,
+            "step": 200,
+            "checkpoint_dir": "gate_runs/seeds__T-lora16__april_august__seed0/checkpoint_weights/step00200",
+            "model_type": "lora",
+            "label_template": "seeds__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 3,
+            "step": 500,
+            "checkpoint_dir": "gate_runs/seeds__T-lora64__april_august__seed0/checkpoint_weights/step00500",
+            "model_type": "lora",
+            "label_template": "seeds__T-lora64__april_august__seed0"
+          }
+        ],
+        "smoke_test": false,
+        "config_ids": [
+          "sae_k24_owt",
+          "sae_k24_cal5",
+          "sae_k48_owt",
+          "sae_k48_cal5",
+          "msae_k48_owt",
+          "bsf3_l8_owt",
+          "bsf3_l8_cal5",
+          "bsf3_l16_owt",
+          "bsf3_l16_cal5",
+          "bsf2_l12_owt",
+          "bsf2_l12_cal5",
+          "bsf2_l24_owt",
+          "bsf2_l24_cal5"
+        ]
+      }
+    },
+    {
+      "job_id": "P08_swap__T-full__april_august+NC-true-full__months+NC-true-lora64__months",
+      "resource": "cpu",
+      "typical_seconds": 1622.3,
+      "worst_case_seconds": 2640,
+      "usd_per_second": 7.015999999999999e-05,
+      "typical_usd": 0.1138,
+      "worst_case_usd": 0.1852,
+      "job": {
+        "job_id": "P08_swap__T-full__april_august+NC-true-full__months+NC-true-lora64__months",
+        "block": "P08",
+        "operation": "p08_swap",
+        "resource": "cpu",
+        "budget_item": "sae_bsf",
+        "output_dir": "featurizers_gpt2_prereg08",
+        "depends_on": [
+          "P08_links__T-full__april_august+NC-true-full__months+NC-true-lora64__months",
+          "P08_metrics__sae",
+          "P08_metrics__msae",
+          "P08_metrics__bsf3",
+          "P08_metrics__bsf2"
+        ],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": null,
+        "links": [
+          {
+            "index": 1,
+            "step": 700,
+            "checkpoint_dir": "gate_runs/seeds__T-full__april_august__seed0/checkpoint_weights/step00700",
+            "model_type": "full",
+            "label_template": "seeds__T-full__april_august__seed0"
+          },
+          {
+            "index": 2,
+            "step": 700,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-full__months__seed0/checkpoint_weights/step00700",
+            "model_type": "full",
+            "label_template": "seeds__NC-true-full__months__seed0"
+          },
+          {
+            "index": 3,
+            "step": 500,
+            "checkpoint_dir": "gate_runs/seeds__NC-true-lora64__months__seed0/checkpoint_weights/step00500",
+            "model_type": "lora",
+            "label_template": "seeds__NC-true-lora64__months__seed0"
+          }
+        ],
+        "smoke_test": false,
+        "config_ids": [
+          "sae_k24_owt",
+          "sae_k24_cal5",
+          "sae_k48_owt",
+          "sae_k48_cal5",
+          "msae_k48_owt",
+          "bsf3_l8_owt",
+          "bsf3_l8_cal5",
+          "bsf3_l16_owt",
+          "bsf3_l16_cal5",
+          "bsf2_l12_owt",
+          "bsf2_l12_cal5",
+          "bsf2_l24_owt",
+          "bsf2_l24_cal5"
+        ]
+      }
+    }
+  ],
+  "status": "finished",
+  "results": [
+    {
+      "job_id": "P08_fit__sae_family",
+      "output_dir_on_volume": "featurizers_gpt2_prereg08",
+      "app": "neuro240-featurizers",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "cpu_count": 18,
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8NG9KNB0J9T8ECHSFGDRW9R",
+      "smoke_test": false,
+      "status": "completed",
+      "stage_seconds": {
+        "fit": 1500.1088938713074
+      },
+      "wall_clock_seconds": 1508.4473469257355,
+      "local_wall_clock_seconds": 1514.3844511508942
+    },
+    {
+      "job_id": "P08_fit__bsf_family",
+      "output_dir_on_volume": "featurizers_gpt2_prereg08",
+      "app": "neuro240-featurizers",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "cpu_count": 18,
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8NG9KXYV2W70JXGRZR18CBR",
+      "smoke_test": false,
+      "status": "completed",
+      "stage_seconds": {
+        "fit": 2404.4559857845306
+      },
+      "wall_clock_seconds": 2412.5633437633514,
+      "local_wall_clock_seconds": 2418.247277021408
+    },
+    {
+      "job_id": "P08_metrics__sae",
+      "output_dir_on_volume": "featurizers_gpt2_prereg08",
+      "app": "neuro240-featurizers",
+      "gpu_name": null,
+      "cpu_count": 20,
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8NJKEC5DHKSZ7HAQEC409PR",
+      "smoke_test": false,
+      "status": "completed",
+      "stage_seconds": {
+        "metrics": 1860.9366722106934
+      },
+      "wall_clock_seconds": 1872.7775321006775,
+      "local_wall_clock_seconds": 1880.9333732128143
+    },
+    {
+      "job_id": "P08_metrics__msae",
+      "output_dir_on_volume": "featurizers_gpt2_prereg08",
+      "app": "neuro240-featurizers",
+      "gpu_name": null,
+      "cpu_count": 20,
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8NJKE19TRTWND4N41HQR2DR",
+      "smoke_test": false,
+      "status": "completed",
+      "stage_seconds": {
+        "metrics": 329.30461955070496
+      },
+      "wall_clock_seconds": 341.47866582870483,
+      "local_wall_clock_seconds": 1880.8032739162445
+    },
+    {
+      "job_id": "P08_metrics__bsf3",
+      "status": "failed",
+      "error": "FunctionTimeoutError: Task's current input in-01M8NJKDWDC244GNWS1SES035K:1796020484005-0 hit its timeout of 2460s",
+      "local_wall_clock_seconds": 2462.520749092102
+    },
+    {
+      "job_id": "P08_metrics__bsf2",
+      "output_dir_on_volume": "featurizers_gpt2_prereg08",
+      "app": "neuro240-featurizers",
+      "gpu_name": null,
+      "cpu_count": 20,
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8NJKES7TPWXZV7F4ZAFR00R",
+      "smoke_test": false,
+      "status": "completed",
+      "stage_seconds": {
+        "metrics": 1562.1837780475616
+      },
+      "wall_clock_seconds": 1573.722609758377,
+      "local_wall_clock_seconds": 2462.347909927368
+    },
+    {
+      "job_id": "P08_links__T-lora4__april_august+T-lora16__april_august+T-lora64__april_august",
+      "output_dir_on_volume": "featurizers_gpt2_prereg08",
+      "app": "neuro240-featurizers",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "cpu_count": 18,
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8NJKER70AE9VFSZM3ZVWYER",
+      "smoke_test": false,
+      "status": "completed",
+      "stage_seconds": {
+        "seeds__T-lora4__april_august__seed0": 570.5927040576935,
+        "seeds__T-lora16__april_august__seed0": 552.2995285987854,
+        "seeds__T-lora64__april_august__seed0": 547.7478098869324
+      },
+      "wall_clock_seconds": 1680.0502243041992,
+      "local_wall_clock_seconds": 2462.1499848365784
+    },
+    {
+      "job_id": "P08_links__T-full__april_august+NC-true-full__months+NC-true-lora64__months",
+      "output_dir_on_volume": "featurizers_gpt2_prereg08",
+      "app": "neuro240-featurizers",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "cpu_count": 18,
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8NJMASG10ZJDPHXXJAHCAAR",
+      "smoke_test": false,
+      "status": "completed",
+      "stage_seconds": {
+        "seeds__T-full__april_august__seed0": 627.4555177688599,
+        "seeds__NC-true-full__months__seed0": 607.9023330211639,
+        "seeds__NC-true-lora64__months__seed0": 606.127641916275
+      },
+      "wall_clock_seconds": 1856.1594188213348,
+      "local_wall_clock_seconds": 2462.140299797058
+    },
+    {
+      "job_id": "P08_swap__T-lora4__april_august+T-lora16__april_august+T-lora64__april_august",
+      "status": "not_run",
+      "error": "dependency failed: ['P08_metrics__bsf3']"
+    },
+    {
+      "job_id": "P08_swap__T-full__april_august+NC-true-full__months+NC-true-lora64__months",
+      "status": "not_run",
+      "error": "dependency failed: ['P08_metrics__bsf3']"
+    }
+  ],
+  "launch_wall_clock_seconds": 4881.993942022324,
+  "finished_utc": "2026-11-30T07:15:46+00:00"
+}

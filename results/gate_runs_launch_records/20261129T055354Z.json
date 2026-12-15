@@ -1,0 +1,3688 @@
+{
+  "app": "neuro240-gate",
+  "smoke_test": false,
+  "grid": "configs/gate_run_grid.yaml",
+  "only": "lr_sweep_v2__*",
+  "gpu": "A100",
+  "usd_per_gpu_second": 0.000583,
+  "budget_item": "gate",
+  "estimated_total_usd": 29.38,
+  "estimated_worst_case_total_usd": 29.38,
+  "estimated_typical_total_usd": 10.07,
+  "confirm_estimate_usd": 29.38,
+  "budget_before_launch": {
+    "item": "gate",
+    "estimated_cost_usd": 29.38,
+    "item_cap_usd": 60.0,
+    "spent_on_item_usd": 4.71,
+    "total_spent_usd": 4.7540000000000004,
+    "total_budget_usd": 250.0,
+    "reserve_usd": 150.0,
+    "num_pending_rows": 0,
+    "violations": []
+  },
+  "git_commit": "ac611720350c69bb90953584850b418053e07992",
+  "provenance": {
+    "git_commit": "ac611720350c69bb90953584850b418053e07992",
+    "git_branch": "gating-and-setup",
+    "git_tree_dirty": false,
+    "git_dirty_paths": [],
+    "git_untracked_paths": [
+      "results/board_walk_experiment_8x8__attempt1_superseded/"
+    ],
+    "utc_timestamp": "2026-11-29T05:53:54+00:00",
+    "python_version": "3.11.14",
+    "platform": "macOS-15.3.1-arm64-arm-64bit"
+  },
+  "results_volume": "neuro240-results",
+  "runs": [
+    {
+      "run_name": "lr_sweep_v2__T-lora4__april_august__lr3e-04__seed0",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 35.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 1.2243,
+      "config": {
+        "num_steps": 10000,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": true,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": 500,
+        "run_name": "lr_sweep_v2__T-lora4__april_august__lr3e-04__seed0",
+        "method": "lora",
+        "data_condition": "counterfactual",
+        "swap_arm": "april_august",
+        "lora_rank": 4,
+        "learning_rate": 0.0003,
+        "seed": 0,
+        "extra": {
+          "phase": "lr_sweep_v2",
+          "condition": "T-lora4",
+          "concept": "months",
+          "arm_label": "april_august",
+          "learning_rate_from": "T-lora4",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7"
+        }
+      }
+    },
+    {
+      "run_name": "lr_sweep_v2__T-lora4__april_august__lr1e-03__seed0",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 35.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 1.2243,
+      "config": {
+        "num_steps": 10000,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": true,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": 500,
+        "run_name": "lr_sweep_v2__T-lora4__april_august__lr1e-03__seed0",
+        "method": "lora",
+        "data_condition": "counterfactual",
+        "swap_arm": "april_august",
+        "lora_rank": 4,
+        "learning_rate": 0.001,
+        "seed": 0,
+        "extra": {
+          "phase": "lr_sweep_v2",
+          "condition": "T-lora4",
+          "concept": "months",
+          "arm_label": "april_august",
+          "learning_rate_from": "T-lora4",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7"
+        }
+      }
+    },
+    {
+      "run_name": "lr_sweep_v2__T-lora4__april_august__lr3e-03__seed0",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 35.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 1.2243,
+      "config": {
+        "num_steps": 10000,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": true,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": 500,
+        "run_name": "lr_sweep_v2__T-lora4__april_august__lr3e-03__seed0",
+        "method": "lora",
+        "data_condition": "counterfactual",
+        "swap_arm": "april_august",
+        "lora_rank": 4,
+        "learning_rate": 0.003,
+        "seed": 0,
+        "extra": {
+          "phase": "lr_sweep_v2",
+          "condition": "T-lora4",
+          "concept": "months",
+          "arm_label": "april_august",
+          "learning_rate_from": "T-lora4",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7"
+        }
+      }
+    },
+    {
+      "run_name": "lr_sweep_v2__T-lora16__april_august__lr3e-04__seed0",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 35.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 1.2243,
+      "config": {
+        "num_steps": 10000,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": true,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": 500,
+        "run_name": "lr_sweep_v2__T-lora16__april_august__lr3e-04__seed0",
+        "method": "lora",
+        "data_condition": "counterfactual",
+        "swap_arm": "april_august",
+        "lora_rank": 16,
+        "learning_rate": 0.0003,
+        "seed": 0,
+        "extra": {
+          "phase": "lr_sweep_v2",
+          "condition": "T-lora16",
+          "concept": "months",
+          "arm_label": "april_august",
+          "learning_rate_from": "T-lora16",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7"
+        }
+      }
+    },
+    {
+      "run_name": "lr_sweep_v2__T-lora16__april_august__lr1e-03__seed0",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 35.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 1.2243,
+      "config": {
+        "num_steps": 10000,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": true,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": 500,
+        "run_name": "lr_sweep_v2__T-lora16__april_august__lr1e-03__seed0",
+        "method": "lora",
+        "data_condition": "counterfactual",
+        "swap_arm": "april_august",
+        "lora_rank": 16,
+        "learning_rate": 0.001,
+        "seed": 0,
+        "extra": {
+          "phase": "lr_sweep_v2",
+          "condition": "T-lora16",
+          "concept": "months",
+          "arm_label": "april_august",
+          "learning_rate_from": "T-lora16",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7"
+        }
+      }
+    },
+    {
+      "run_name": "lr_sweep_v2__T-lora16__april_august__lr3e-03__seed0",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 35.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 1.2243,
+      "config": {
+        "num_steps": 10000,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": true,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": 500,
+        "run_name": "lr_sweep_v2__T-lora16__april_august__lr3e-03__seed0",
+        "method": "lora",
+        "data_condition": "counterfactual",
+        "swap_arm": "april_august",
+        "lora_rank": 16,
+        "learning_rate": 0.003,
+        "seed": 0,
+        "extra": {
+          "phase": "lr_sweep_v2",
+          "condition": "T-lora16",
+          "concept": "months",
+          "arm_label": "april_august",
+          "learning_rate_from": "T-lora16",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7"
+        }
+      }
+    },
+    {
+      "run_name": "lr_sweep_v2__T-lora64__april_august__lr3e-04__seed0",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 35.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 1.2243,
+      "config": {
+        "num_steps": 10000,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": true,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": 500,
+        "run_name": "lr_sweep_v2__T-lora64__april_august__lr3e-04__seed0",
+        "method": "lora",
+        "data_condition": "counterfactual",
+        "swap_arm": "april_august",
+        "lora_rank": 64,
+        "learning_rate": 0.0003,
+        "seed": 0,
+        "extra": {
+          "phase": "lr_sweep_v2",
+          "condition": "T-lora64",
+          "concept": "months",
+          "arm_label": "april_august",
+          "learning_rate_from": "T-lora64",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7"
+        }
+      }
+    },
+    {
+      "run_name": "lr_sweep_v2__T-lora64__april_august__lr1e-03__seed0",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 35.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 1.2243,
+      "config": {
+        "num_steps": 10000,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": true,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": 500,
+        "run_name": "lr_sweep_v2__T-lora64__april_august__lr1e-03__seed0",
+        "method": "lora",
+        "data_condition": "counterfactual",
+        "swap_arm": "april_august",
+        "lora_rank": 64,
+        "learning_rate": 0.001,
+        "seed": 0,
+        "extra": {
+          "phase": "lr_sweep_v2",
+          "condition": "T-lora64",
+          "concept": "months",
+          "arm_label": "april_august",
+          "learning_rate_from": "T-lora64",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7"
+        }
+      }
+    },
+    {
+      "run_name": "lr_sweep_v2__T-lora64__april_august__lr3e-03__seed0",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 35.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 1.2243,
+      "config": {
+        "num_steps": 10000,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": true,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": 500,
+        "run_name": "lr_sweep_v2__T-lora64__april_august__lr3e-03__seed0",
+        "method": "lora",
+        "data_condition": "counterfactual",
+        "swap_arm": "april_august",
+        "lora_rank": 64,
+        "learning_rate": 0.003,
+        "seed": 0,
+        "extra": {
+          "phase": "lr_sweep_v2",
+          "condition": "T-lora64",
+          "concept": "months",
+          "arm_label": "april_august",
+          "learning_rate_from": "T-lora64",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7"
+        }
+      }
+    },
+    {
+      "run_name": "lr_sweep_v2__T-full__april_august__lr3e-05__seed0",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 35.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 1.2243,
+      "config": {
+        "num_steps": 10000,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": true,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": 500,
+        "run_name": "lr_sweep_v2__T-full__april_august__lr3e-05__seed0",
+        "method": "full",
+        "data_condition": "counterfactual",
+        "swap_arm": "april_august",
+        "lora_rank": null,
+        "learning_rate": 3e-05,
+        "seed": 0,
+        "extra": {
+          "phase": "lr_sweep_v2",
+          "condition": "T-full",
+          "concept": "months",
+          "arm_label": "april_august",
+          "learning_rate_from": "T-full",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7"
+        }
+      }
+    },
+    {
+      "run_name": "lr_sweep_v2__T-full__april_august__lr1e-04__seed0",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 35.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 1.2243,
+      "config": {
+        "num_steps": 10000,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": true,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": 500,
+        "run_name": "lr_sweep_v2__T-full__april_august__lr1e-04__seed0",
+        "method": "full",
+        "data_condition": "counterfactual",
+        "swap_arm": "april_august",
+        "lora_rank": null,
+        "learning_rate": 0.0001,
+        "seed": 0,
+        "extra": {
+          "phase": "lr_sweep_v2",
+          "condition": "T-full",
+          "concept": "months",
+          "arm_label": "april_august",
+          "learning_rate_from": "T-full",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7"
+        }
+      }
+    },
+    {
+      "run_name": "lr_sweep_v2__T-full__april_august__lr3e-04__seed0",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 35.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 1.2243,
+      "config": {
+        "num_steps": 10000,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": true,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": 500,
+        "run_name": "lr_sweep_v2__T-full__april_august__lr3e-04__seed0",
+        "method": "full",
+        "data_condition": "counterfactual",
+        "swap_arm": "april_august",
+        "lora_rank": null,
+        "learning_rate": 0.0003,
+        "seed": 0,
+        "extra": {
+          "phase": "lr_sweep_v2",
+          "condition": "T-full",
+          "concept": "months",
+          "arm_label": "april_august",
+          "learning_rate_from": "T-full",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7"
+        }
+      }
+    },
+    {
+      "run_name": "lr_sweep_v2__T-lora4__tuesday_friday__lr3e-04__seed0",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 35.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 1.2243,
+      "config": {
+        "num_steps": 10000,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": true,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": 500,
+        "run_name": "lr_sweep_v2__T-lora4__tuesday_friday__lr3e-04__seed0",
+        "method": "lora",
+        "data_condition": "counterfactual",
+        "swap_arm": "tuesday_friday",
+        "lora_rank": 4,
+        "learning_rate": 0.0003,
+        "seed": 0,
+        "extra": {
+          "phase": "lr_sweep_v2",
+          "condition": "T-lora4",
+          "concept": "days_of_week",
+          "arm_label": "tuesday_friday",
+          "learning_rate_from": "T-lora4",
+          "learning_rate_concept": "days_of_week",
+          "protocol": "amendment7"
+        }
+      }
+    },
+    {
+      "run_name": "lr_sweep_v2__T-lora4__tuesday_friday__lr1e-03__seed0",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 35.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 1.2243,
+      "config": {
+        "num_steps": 10000,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": true,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": 500,
+        "run_name": "lr_sweep_v2__T-lora4__tuesday_friday__lr1e-03__seed0",
+        "method": "lora",
+        "data_condition": "counterfactual",
+        "swap_arm": "tuesday_friday",
+        "lora_rank": 4,
+        "learning_rate": 0.001,
+        "seed": 0,
+        "extra": {
+          "phase": "lr_sweep_v2",
+          "condition": "T-lora4",
+          "concept": "days_of_week",
+          "arm_label": "tuesday_friday",
+          "learning_rate_from": "T-lora4",
+          "learning_rate_concept": "days_of_week",
+          "protocol": "amendment7"
+        }
+      }
+    },
+    {
+      "run_name": "lr_sweep_v2__T-lora4__tuesday_friday__lr3e-03__seed0",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 35.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 1.2243,
+      "config": {
+        "num_steps": 10000,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": true,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": 500,
+        "run_name": "lr_sweep_v2__T-lora4__tuesday_friday__lr3e-03__seed0",
+        "method": "lora",
+        "data_condition": "counterfactual",
+        "swap_arm": "tuesday_friday",
+        "lora_rank": 4,
+        "learning_rate": 0.003,
+        "seed": 0,
+        "extra": {
+          "phase": "lr_sweep_v2",
+          "condition": "T-lora4",
+          "concept": "days_of_week",
+          "arm_label": "tuesday_friday",
+          "learning_rate_from": "T-lora4",
+          "learning_rate_concept": "days_of_week",
+          "protocol": "amendment7"
+        }
+      }
+    },
+    {
+      "run_name": "lr_sweep_v2__T-lora16__tuesday_friday__lr3e-04__seed0",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 35.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 1.2243,
+      "config": {
+        "num_steps": 10000,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": true,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": 500,
+        "run_name": "lr_sweep_v2__T-lora16__tuesday_friday__lr3e-04__seed0",
+        "method": "lora",
+        "data_condition": "counterfactual",
+        "swap_arm": "tuesday_friday",
+        "lora_rank": 16,
+        "learning_rate": 0.0003,
+        "seed": 0,
+        "extra": {
+          "phase": "lr_sweep_v2",
+          "condition": "T-lora16",
+          "concept": "days_of_week",
+          "arm_label": "tuesday_friday",
+          "learning_rate_from": "T-lora16",
+          "learning_rate_concept": "days_of_week",
+          "protocol": "amendment7"
+        }
+      }
+    },
+    {
+      "run_name": "lr_sweep_v2__T-lora16__tuesday_friday__lr1e-03__seed0",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 35.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 1.2243,
+      "config": {
+        "num_steps": 10000,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": true,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": 500,
+        "run_name": "lr_sweep_v2__T-lora16__tuesday_friday__lr1e-03__seed0",
+        "method": "lora",
+        "data_condition": "counterfactual",
+        "swap_arm": "tuesday_friday",
+        "lora_rank": 16,
+        "learning_rate": 0.001,
+        "seed": 0,
+        "extra": {
+          "phase": "lr_sweep_v2",
+          "condition": "T-lora16",
+          "concept": "days_of_week",
+          "arm_label": "tuesday_friday",
+          "learning_rate_from": "T-lora16",
+          "learning_rate_concept": "days_of_week",
+          "protocol": "amendment7"
+        }
+      }
+    },
+    {
+      "run_name": "lr_sweep_v2__T-lora16__tuesday_friday__lr3e-03__seed0",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 35.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 1.2243,
+      "config": {
+        "num_steps": 10000,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": true,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": 500,
+        "run_name": "lr_sweep_v2__T-lora16__tuesday_friday__lr3e-03__seed0",
+        "method": "lora",
+        "data_condition": "counterfactual",
+        "swap_arm": "tuesday_friday",
+        "lora_rank": 16,
+        "learning_rate": 0.003,
+        "seed": 0,
+        "extra": {
+          "phase": "lr_sweep_v2",
+          "condition": "T-lora16",
+          "concept": "days_of_week",
+          "arm_label": "tuesday_friday",
+          "learning_rate_from": "T-lora16",
+          "learning_rate_concept": "days_of_week",
+          "protocol": "amendment7"
+        }
+      }
+    },
+    {
+      "run_name": "lr_sweep_v2__T-lora64__tuesday_friday__lr3e-04__seed0",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 35.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 1.2243,
+      "config": {
+        "num_steps": 10000,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": true,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": 500,
+        "run_name": "lr_sweep_v2__T-lora64__tuesday_friday__lr3e-04__seed0",
+        "method": "lora",
+        "data_condition": "counterfactual",
+        "swap_arm": "tuesday_friday",
+        "lora_rank": 64,
+        "learning_rate": 0.0003,
+        "seed": 0,
+        "extra": {
+          "phase": "lr_sweep_v2",
+          "condition": "T-lora64",
+          "concept": "days_of_week",
+          "arm_label": "tuesday_friday",
+          "learning_rate_from": "T-lora64",
+          "learning_rate_concept": "days_of_week",
+          "protocol": "amendment7"
+        }
+      }
+    },
+    {
+      "run_name": "lr_sweep_v2__T-lora64__tuesday_friday__lr1e-03__seed0",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 35.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 1.2243,
+      "config": {
+        "num_steps": 10000,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": true,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": 500,
+        "run_name": "lr_sweep_v2__T-lora64__tuesday_friday__lr1e-03__seed0",
+        "method": "lora",
+        "data_condition": "counterfactual",
+        "swap_arm": "tuesday_friday",
+        "lora_rank": 64,
+        "learning_rate": 0.001,
+        "seed": 0,
+        "extra": {
+          "phase": "lr_sweep_v2",
+          "condition": "T-lora64",
+          "concept": "days_of_week",
+          "arm_label": "tuesday_friday",
+          "learning_rate_from": "T-lora64",
+          "learning_rate_concept": "days_of_week",
+          "protocol": "amendment7"
+        }
+      }
+    },
+    {
+      "run_name": "lr_sweep_v2__T-lora64__tuesday_friday__lr3e-03__seed0",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 35.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 1.2243,
+      "config": {
+        "num_steps": 10000,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": true,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": 500,
+        "run_name": "lr_sweep_v2__T-lora64__tuesday_friday__lr3e-03__seed0",
+        "method": "lora",
+        "data_condition": "counterfactual",
+        "swap_arm": "tuesday_friday",
+        "lora_rank": 64,
+        "learning_rate": 0.003,
+        "seed": 0,
+        "extra": {
+          "phase": "lr_sweep_v2",
+          "condition": "T-lora64",
+          "concept": "days_of_week",
+          "arm_label": "tuesday_friday",
+          "learning_rate_from": "T-lora64",
+          "learning_rate_concept": "days_of_week",
+          "protocol": "amendment7"
+        }
+      }
+    },
+    {
+      "run_name": "lr_sweep_v2__T-full__tuesday_friday__lr3e-05__seed0",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 35.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 1.2243,
+      "config": {
+        "num_steps": 10000,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": true,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": 500,
+        "run_name": "lr_sweep_v2__T-full__tuesday_friday__lr3e-05__seed0",
+        "method": "full",
+        "data_condition": "counterfactual",
+        "swap_arm": "tuesday_friday",
+        "lora_rank": null,
+        "learning_rate": 3e-05,
+        "seed": 0,
+        "extra": {
+          "phase": "lr_sweep_v2",
+          "condition": "T-full",
+          "concept": "days_of_week",
+          "arm_label": "tuesday_friday",
+          "learning_rate_from": "T-full",
+          "learning_rate_concept": "days_of_week",
+          "protocol": "amendment7"
+        }
+      }
+    },
+    {
+      "run_name": "lr_sweep_v2__T-full__tuesday_friday__lr1e-04__seed0",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 35.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 1.2243,
+      "config": {
+        "num_steps": 10000,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": true,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": 500,
+        "run_name": "lr_sweep_v2__T-full__tuesday_friday__lr1e-04__seed0",
+        "method": "full",
+        "data_condition": "counterfactual",
+        "swap_arm": "tuesday_friday",
+        "lora_rank": null,
+        "learning_rate": 0.0001,
+        "seed": 0,
+        "extra": {
+          "phase": "lr_sweep_v2",
+          "condition": "T-full",
+          "concept": "days_of_week",
+          "arm_label": "tuesday_friday",
+          "learning_rate_from": "T-full",
+          "learning_rate_concept": "days_of_week",
+          "protocol": "amendment7"
+        }
+      }
+    },
+    {
+      "run_name": "lr_sweep_v2__T-full__tuesday_friday__lr3e-04__seed0",
+      "expected_minutes": 12.0,
+      "worst_case_minutes": 35.0,
+      "estimated_usd": 0.4198,
+      "estimated_worst_case_usd": 1.2243,
+      "config": {
+        "num_steps": 10000,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": true,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": 500,
+        "run_name": "lr_sweep_v2__T-full__tuesday_friday__lr3e-04__seed0",
+        "method": "full",
+        "data_condition": "counterfactual",
+        "swap_arm": "tuesday_friday",
+        "lora_rank": null,
+        "learning_rate": 0.0003,
+        "seed": 0,
+        "extra": {
+          "phase": "lr_sweep_v2",
+          "condition": "T-full",
+          "concept": "days_of_week",
+          "arm_label": "tuesday_friday",
+          "learning_rate_from": "T-full",
+          "learning_rate_concept": "days_of_week",
+          "protocol": "amendment7"
+        }
+      }
+    }
+  ],
+  "status": "finished",
+  "results": [
+    {
+      "run_name": "lr_sweep_v2__T-lora4__april_august__lr3e-04__seed0",
+      "output_dir_on_volume": "gate_runs/lr_sweep_v2__T-lora4__april_august__lr3e-04__seed0",
+      "gpu_name": "NVIDIA A100 80GB PCIe",
+      "total_seconds": 179.7286822795868,
+      "final_step": 1000,
+      "stop_reason": "early stopping: validation metric plateaued",
+      "early_stopping_metric": "exact_match__cf_validation__april_august__answer_differs_from_true_order",
+      "best_step": 500,
+      "best_value": 0.9765625,
+      "metric_history": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          0.026041666666666668
+        ],
+        [
+          200,
+          0.1875
+        ],
+        [
+          300,
+          0.7083333333333334
+        ],
+        [
+          400,
+          0.9505208333333334
+        ],
+        [
+          500,
+          0.9765625
+        ],
+        [
+          600,
+          0.96875
+        ],
+        [
+          700,
+          0.9765625
+        ],
+        [
+          800,
+          0.9791666666666666
+        ],
+        [
+          900,
+          0.9791666666666666
+        ],
+        [
+          1000,
+          0.9739583333333334
+        ]
+      ],
+      "primary_analysis_step": 500,
+      "geometry_steps_saved": [
+        0,
+        100,
+        200,
+        300,
+        400,
+        500,
+        1000
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 7,
+      "geometry_metrics_seconds": 52.66,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          17.06
+        ],
+        [
+          200,
+          35.41
+        ],
+        [
+          300,
+          54.09
+        ],
+        [
+          400,
+          72.66
+        ],
+        [
+          500,
+          92.59
+        ],
+        [
+          600,
+          110.91
+        ],
+        [
+          700,
+          124.32
+        ],
+        [
+          800,
+          137.87
+        ],
+        [
+          900,
+          152.27
+        ],
+        [
+          1000,
+          165.55
+        ]
+      ],
+      "wall_clock_seconds": 243.6939513683319
+    },
+    {
+      "run_name": "lr_sweep_v2__T-lora4__april_august__lr1e-03__seed0",
+      "output_dir_on_volume": "gate_runs/lr_sweep_v2__T-lora4__april_august__lr1e-03__seed0",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "total_seconds": 149.4156196117401,
+      "final_step": 800,
+      "stop_reason": "early stopping: validation metric plateaued",
+      "early_stopping_metric": "exact_match__cf_validation__april_august__answer_differs_from_true_order",
+      "best_step": 300,
+      "best_value": 1.0,
+      "metric_history": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          0.16666666666666666
+        ],
+        [
+          200,
+          0.9869791666666666
+        ],
+        [
+          300,
+          1.0
+        ],
+        [
+          400,
+          0.9973958333333334
+        ],
+        [
+          500,
+          1.0
+        ],
+        [
+          600,
+          0.9661458333333334
+        ],
+        [
+          700,
+          0.9817708333333334
+        ],
+        [
+          800,
+          1.0
+        ]
+      ],
+      "primary_analysis_step": 300,
+      "geometry_steps_saved": [
+        0,
+        100,
+        200,
+        300,
+        500,
+        800
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 6,
+      "geometry_metrics_seconds": 52.64,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          17.38
+        ],
+        [
+          200,
+          36.38
+        ],
+        [
+          300,
+          55.54
+        ],
+        [
+          400,
+          77.75
+        ],
+        [
+          500,
+          91.32
+        ],
+        [
+          600,
+          111.5
+        ],
+        [
+          700,
+          125.33
+        ],
+        [
+          800,
+          138.95
+        ]
+      ],
+      "wall_clock_seconds": 214.4789218902588
+    },
+    {
+      "run_name": "lr_sweep_v2__T-lora4__april_august__lr3e-03__seed0",
+      "output_dir_on_volume": "gate_runs/lr_sweep_v2__T-lora4__april_august__lr3e-03__seed0",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "total_seconds": 159.29012608528137,
+      "final_step": 900,
+      "stop_reason": "early stopping: validation metric plateaued",
+      "early_stopping_metric": "exact_match__cf_validation__april_august__answer_differs_from_true_order",
+      "best_step": 400,
+      "best_value": 0.9973958333333334,
+      "metric_history": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          0.3958333333333333
+        ],
+        [
+          200,
+          0.984375
+        ],
+        [
+          300,
+          0.9869791666666666
+        ],
+        [
+          400,
+          0.9973958333333334
+        ],
+        [
+          500,
+          0.953125
+        ],
+        [
+          600,
+          0.9921875
+        ],
+        [
+          700,
+          0.9921875
+        ],
+        [
+          800,
+          1.0
+        ],
+        [
+          900,
+          1.0
+        ]
+      ],
+      "primary_analysis_step": 400,
+      "geometry_steps_saved": [
+        0,
+        100,
+        200,
+        400,
+        500,
+        900
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 6,
+      "geometry_metrics_seconds": 51.85,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          17.06
+        ],
+        [
+          200,
+          36.96
+        ],
+        [
+          300,
+          56.84
+        ],
+        [
+          400,
+          70.22
+        ],
+        [
+          500,
+          90.13
+        ],
+        [
+          600,
+          109.08
+        ],
+        [
+          700,
+          123.53
+        ],
+        [
+          800,
+          137.85
+        ],
+        [
+          900,
+          151.29
+        ]
+      ],
+      "wall_clock_seconds": 224.083514213562
+    },
+    {
+      "run_name": "lr_sweep_v2__T-lora16__april_august__lr3e-04__seed0",
+      "output_dir_on_volume": "gate_runs/lr_sweep_v2__T-lora16__april_august__lr3e-04__seed0",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "total_seconds": 148.3904390335083,
+      "final_step": 800,
+      "stop_reason": "early stopping: validation metric plateaued",
+      "early_stopping_metric": "exact_match__cf_validation__april_august__answer_differs_from_true_order",
+      "best_step": 300,
+      "best_value": 0.9973958333333334,
+      "metric_history": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          0.16666666666666666
+        ],
+        [
+          200,
+          0.6354166666666666
+        ],
+        [
+          300,
+          0.9973958333333334
+        ],
+        [
+          400,
+          0.9921875
+        ],
+        [
+          500,
+          0.9973958333333334
+        ],
+        [
+          600,
+          1.0
+        ],
+        [
+          700,
+          0.9973958333333334
+        ],
+        [
+          800,
+          1.0
+        ]
+      ],
+      "primary_analysis_step": 300,
+      "geometry_steps_saved": [
+        0,
+        100,
+        200,
+        300,
+        500,
+        800
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 6,
+      "geometry_metrics_seconds": 54.07,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          17.88
+        ],
+        [
+          200,
+          37.49
+        ],
+        [
+          300,
+          58.07
+        ],
+        [
+          400,
+          78.9
+        ],
+        [
+          500,
+          92.5
+        ],
+        [
+          600,
+          112.23
+        ],
+        [
+          700,
+          125.88
+        ],
+        [
+          800,
+          139.65
+        ]
+      ],
+      "wall_clock_seconds": 217.3968517780304
+    },
+    {
+      "run_name": "lr_sweep_v2__T-lora16__april_august__lr1e-03__seed0",
+      "output_dir_on_volume": "gate_runs/lr_sweep_v2__T-lora16__april_august__lr1e-03__seed0",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "total_seconds": 142.45293807983398,
+      "final_step": 700,
+      "stop_reason": "early stopping: validation metric plateaued",
+      "early_stopping_metric": "exact_match__cf_validation__april_august__answer_differs_from_true_order",
+      "best_step": 200,
+      "best_value": 1.0,
+      "metric_history": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          0.3307291666666667
+        ],
+        [
+          200,
+          1.0
+        ],
+        [
+          300,
+          0.9895833333333334
+        ],
+        [
+          400,
+          0.9739583333333334
+        ],
+        [
+          500,
+          0.9869791666666666
+        ],
+        [
+          600,
+          1.0
+        ],
+        [
+          700,
+          1.0
+        ]
+      ],
+      "primary_analysis_step": 200,
+      "geometry_steps_saved": [
+        0,
+        100,
+        200,
+        500,
+        700
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 5,
+      "geometry_metrics_seconds": 56.25,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          18.93
+        ],
+        [
+          200,
+          42.84
+        ],
+        [
+          300,
+          65.89
+        ],
+        [
+          400,
+          80.66
+        ],
+        [
+          500,
+          95.66
+        ],
+        [
+          600,
+          118.22
+        ],
+        [
+          700,
+          133.21
+        ]
+      ],
+      "wall_clock_seconds": 216.2164227962494
+    },
+    {
+      "run_name": "lr_sweep_v2__T-lora16__april_august__lr3e-03__seed0",
+      "output_dir_on_volume": "gate_runs/lr_sweep_v2__T-lora16__april_august__lr3e-03__seed0",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "total_seconds": 121.97849655151367,
+      "final_step": 700,
+      "stop_reason": "early stopping: validation metric plateaued",
+      "early_stopping_metric": "exact_match__cf_validation__april_august__answer_differs_from_true_order",
+      "best_step": 200,
+      "best_value": 0.984375,
+      "metric_history": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          0.6119791666666666
+        ],
+        [
+          200,
+          0.984375
+        ],
+        [
+          300,
+          0.8619791666666666
+        ],
+        [
+          400,
+          0.9765625
+        ],
+        [
+          500,
+          0.9583333333333334
+        ],
+        [
+          600,
+          0.9921875
+        ],
+        [
+          700,
+          0.7890625
+        ]
+      ],
+      "primary_analysis_step": 200,
+      "geometry_steps_saved": [
+        0,
+        100,
+        200,
+        500,
+        700
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 5,
+      "geometry_metrics_seconds": 54.16,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          17.85
+        ],
+        [
+          200,
+          36.33
+        ],
+        [
+          300,
+          55.68
+        ],
+        [
+          400,
+          69.06
+        ],
+        [
+          500,
+          83.08
+        ],
+        [
+          600,
+          100.5
+        ],
+        [
+          700,
+          113.99
+        ]
+      ],
+      "wall_clock_seconds": 188.55363774299622
+    },
+    {
+      "run_name": "lr_sweep_v2__T-lora64__april_august__lr3e-04__seed0",
+      "output_dir_on_volume": "gate_runs/lr_sweep_v2__T-lora64__april_august__lr3e-04__seed0",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "total_seconds": 194.36163330078125,
+      "final_step": 1000,
+      "stop_reason": "early stopping: validation metric plateaued",
+      "early_stopping_metric": "exact_match__cf_validation__april_august__answer_differs_from_true_order",
+      "best_step": 500,
+      "best_value": 0.9973958333333334,
+      "metric_history": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          0.3072916666666667
+        ],
+        [
+          200,
+          0.9505208333333334
+        ],
+        [
+          300,
+          0.984375
+        ],
+        [
+          400,
+          0.9817708333333334
+        ],
+        [
+          500,
+          0.9973958333333334
+        ],
+        [
+          600,
+          0.9947916666666666
+        ],
+        [
+          700,
+          1.0
+        ],
+        [
+          800,
+          1.0
+        ],
+        [
+          900,
+          0.9921875
+        ],
+        [
+          1000,
+          0.984375
+        ]
+      ],
+      "primary_analysis_step": 500,
+      "geometry_steps_saved": [
+        0,
+        100,
+        200,
+        300,
+        500,
+        1000
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 6,
+      "geometry_metrics_seconds": 53.09,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          18.05
+        ],
+        [
+          200,
+          38.55
+        ],
+        [
+          300,
+          68.16
+        ],
+        [
+          400,
+          88.44
+        ],
+        [
+          500,
+          103.06
+        ],
+        [
+          600,
+          123.74
+        ],
+        [
+          700,
+          138.67
+        ],
+        [
+          800,
+          153.23
+        ],
+        [
+          900,
+          169.17
+        ],
+        [
+          1000,
+          183.78
+        ]
+      ],
+      "wall_clock_seconds": 260.740788936615
+    },
+    {
+      "run_name": "lr_sweep_v2__T-lora64__april_august__lr1e-03__seed0",
+      "output_dir_on_volume": "gate_runs/lr_sweep_v2__T-lora64__april_august__lr1e-03__seed0",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "total_seconds": 140.1861915588379,
+      "final_step": 700,
+      "stop_reason": "early stopping: validation metric plateaued",
+      "early_stopping_metric": "exact_match__cf_validation__april_august__answer_differs_from_true_order",
+      "best_step": 200,
+      "best_value": 0.9947916666666666,
+      "metric_history": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          0.6692708333333334
+        ],
+        [
+          200,
+          0.9947916666666666
+        ],
+        [
+          300,
+          0.984375
+        ],
+        [
+          400,
+          1.0
+        ],
+        [
+          500,
+          1.0
+        ],
+        [
+          600,
+          1.0
+        ],
+        [
+          700,
+          1.0
+        ]
+      ],
+      "primary_analysis_step": 200,
+      "geometry_steps_saved": [
+        0,
+        100,
+        200,
+        500,
+        700
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 5,
+      "geometry_metrics_seconds": 54.81,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          20.76
+        ],
+        [
+          200,
+          41.13
+        ],
+        [
+          300,
+          62.29
+        ],
+        [
+          400,
+          78.16
+        ],
+        [
+          500,
+          93.94
+        ],
+        [
+          600,
+          114.55
+        ],
+        [
+          700,
+          130.04
+        ]
+      ],
+      "wall_clock_seconds": 210.1258237361908
+    },
+    {
+      "run_name": "lr_sweep_v2__T-lora64__april_august__lr3e-03__seed0",
+      "output_dir_on_volume": "gate_runs/lr_sweep_v2__T-lora64__april_august__lr3e-03__seed0",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "total_seconds": 121.10912418365479,
+      "final_step": 700,
+      "stop_reason": "early stopping: validation metric plateaued",
+      "early_stopping_metric": "exact_match__cf_validation__april_august__answer_differs_from_true_order",
+      "best_step": 200,
+      "best_value": 0.6588541666666666,
+      "metric_history": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          0.09895833333333333
+        ],
+        [
+          200,
+          0.6588541666666666
+        ],
+        [
+          300,
+          0.3098958333333333
+        ],
+        [
+          400,
+          0.2552083333333333
+        ],
+        [
+          500,
+          0.5182291666666666
+        ],
+        [
+          600,
+          0.052083333333333336
+        ],
+        [
+          700,
+          0.18489583333333334
+        ]
+      ],
+      "primary_analysis_step": 200,
+      "geometry_steps_saved": [
+        0,
+        100,
+        200,
+        500,
+        700
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 5,
+      "geometry_metrics_seconds": 54.59,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          17.36
+        ],
+        [
+          200,
+          35.91
+        ],
+        [
+          300,
+          53.75
+        ],
+        [
+          400,
+          68.0
+        ],
+        [
+          500,
+          82.11
+        ],
+        [
+          600,
+          99.69
+        ],
+        [
+          700,
+          113.44
+        ]
+      ],
+      "wall_clock_seconds": 186.84139609336853
+    },
+    {
+      "run_name": "lr_sweep_v2__T-full__april_august__lr3e-05__seed0",
+      "output_dir_on_volume": "gate_runs/lr_sweep_v2__T-full__april_august__lr3e-05__seed0",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "total_seconds": 241.58235359191895,
+      "final_step": 1200,
+      "stop_reason": "early stopping: validation metric plateaued",
+      "early_stopping_metric": "exact_match__cf_validation__april_august__answer_differs_from_true_order",
+      "best_step": 700,
+      "best_value": 1.0,
+      "metric_history": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          0.15885416666666666
+        ],
+        [
+          200,
+          0.6536458333333334
+        ],
+        [
+          300,
+          0.9661458333333334
+        ],
+        [
+          400,
+          0.9869791666666666
+        ],
+        [
+          500,
+          0.9869791666666666
+        ],
+        [
+          600,
+          0.9947916666666666
+        ],
+        [
+          700,
+          1.0
+        ],
+        [
+          800,
+          0.9973958333333334
+        ],
+        [
+          900,
+          0.9895833333333334
+        ],
+        [
+          1000,
+          0.9973958333333334
+        ],
+        [
+          1100,
+          0.9973958333333334
+        ],
+        [
+          1200,
+          1.0
+        ]
+      ],
+      "primary_analysis_step": 700,
+      "geometry_steps_saved": [
+        0,
+        100,
+        200,
+        300,
+        400,
+        500,
+        700,
+        1000,
+        1200
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 9,
+      "geometry_metrics_seconds": 53.51,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          18.51
+        ],
+        [
+          200,
+          39.48
+        ],
+        [
+          300,
+          60.76
+        ],
+        [
+          400,
+          82.25
+        ],
+        [
+          500,
+          104.1
+        ],
+        [
+          600,
+          125.31
+        ],
+        [
+          700,
+          141.06
+        ],
+        [
+          800,
+          163.79
+        ],
+        [
+          900,
+          179.67
+        ],
+        [
+          1000,
+          195.38
+        ],
+        [
+          1100,
+          217.96
+        ],
+        [
+          1200,
+          233.4
+        ]
+      ],
+      "wall_clock_seconds": 307.4673249721527
+    },
+    {
+      "run_name": "lr_sweep_v2__T-full__april_august__lr1e-04__seed0",
+      "output_dir_on_volume": "gate_runs/lr_sweep_v2__T-full__april_august__lr1e-04__seed0",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "total_seconds": 130.95443749427795,
+      "final_step": 700,
+      "stop_reason": "early stopping: validation metric plateaued",
+      "early_stopping_metric": "exact_match__cf_validation__april_august__answer_differs_from_true_order",
+      "best_step": 200,
+      "best_value": 1.0,
+      "metric_history": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          0.4557291666666667
+        ],
+        [
+          200,
+          1.0
+        ],
+        [
+          300,
+          0.9973958333333334
+        ],
+        [
+          400,
+          0.9817708333333334
+        ],
+        [
+          500,
+          0.9765625
+        ],
+        [
+          600,
+          0.9739583333333334
+        ],
+        [
+          700,
+          0.9921875
+        ]
+      ],
+      "primary_analysis_step": 200,
+      "geometry_steps_saved": [
+        0,
+        100,
+        200,
+        500,
+        700
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 5,
+      "geometry_metrics_seconds": 53.74,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          18.53
+        ],
+        [
+          200,
+          37.63
+        ],
+        [
+          300,
+          57.08
+        ],
+        [
+          400,
+          72.55
+        ],
+        [
+          500,
+          89.3
+        ],
+        [
+          600,
+          107.54
+        ],
+        [
+          700,
+          123.3
+        ]
+      ],
+      "wall_clock_seconds": 195.1547474861145
+    },
+    {
+      "run_name": "lr_sweep_v2__T-full__april_august__lr3e-04__seed0",
+      "output_dir_on_volume": "gate_runs/lr_sweep_v2__T-full__april_august__lr3e-04__seed0",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "total_seconds": 152.84611868858337,
+      "final_step": 700,
+      "stop_reason": "early stopping: validation metric plateaued",
+      "early_stopping_metric": "exact_match__cf_validation__april_august__answer_differs_from_true_order",
+      "best_step": 200,
+      "best_value": 0.9947916666666666,
+      "metric_history": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          0.8880208333333334
+        ],
+        [
+          200,
+          0.9947916666666666
+        ],
+        [
+          300,
+          1.0
+        ],
+        [
+          400,
+          0.9973958333333334
+        ],
+        [
+          500,
+          1.0
+        ],
+        [
+          600,
+          0.9869791666666666
+        ],
+        [
+          700,
+          0.9140625
+        ]
+      ],
+      "primary_analysis_step": 200,
+      "geometry_steps_saved": [
+        0,
+        100,
+        200,
+        500,
+        700
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 5,
+      "geometry_metrics_seconds": 56.01,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          19.61
+        ],
+        [
+          200,
+          44.68
+        ],
+        [
+          300,
+          69.59
+        ],
+        [
+          400,
+          86.86
+        ],
+        [
+          500,
+          103.55
+        ],
+        [
+          600,
+          126.87
+        ],
+        [
+          700,
+          143.66
+        ]
+      ],
+      "wall_clock_seconds": 228.2952971458435
+    },
+    {
+      "run_name": "lr_sweep_v2__T-lora4__tuesday_friday__lr3e-04__seed0",
+      "output_dir_on_volume": "gate_runs/lr_sweep_v2__T-lora4__tuesday_friday__lr3e-04__seed0",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "total_seconds": 209.86155915260315,
+      "final_step": 1100,
+      "stop_reason": "early stopping: validation metric plateaued",
+      "early_stopping_metric": "exact_match__cf_validation__tuesday_friday__answer_differs_from_true_order",
+      "best_step": 600,
+      "best_value": 1.0,
+      "metric_history": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          0.2421875
+        ],
+        [
+          200,
+          0.2578125
+        ],
+        [
+          300,
+          0.5807291666666666
+        ],
+        [
+          400,
+          0.4010416666666667
+        ],
+        [
+          500,
+          0.5338541666666666
+        ],
+        [
+          600,
+          1.0
+        ],
+        [
+          700,
+          0.9973958333333334
+        ],
+        [
+          800,
+          1.0
+        ],
+        [
+          900,
+          1.0
+        ],
+        [
+          1000,
+          1.0
+        ],
+        [
+          1100,
+          1.0
+        ]
+      ],
+      "primary_analysis_step": 600,
+      "geometry_steps_saved": [
+        0,
+        100,
+        200,
+        300,
+        500,
+        600,
+        1000,
+        1100
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 8,
+      "geometry_metrics_seconds": 59.65,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          16.55
+        ],
+        [
+          200,
+          37.77
+        ],
+        [
+          300,
+          59.15
+        ],
+        [
+          400,
+          80.72
+        ],
+        [
+          500,
+          94.0
+        ],
+        [
+          600,
+          115.63
+        ],
+        [
+          700,
+          139.54
+        ],
+        [
+          800,
+          153.05
+        ],
+        [
+          900,
+          166.45
+        ],
+        [
+          1000,
+          179.85
+        ],
+        [
+          1100,
+          202.18
+        ]
+      ],
+      "wall_clock_seconds": 286.2590003013611
+    },
+    {
+      "run_name": "lr_sweep_v2__T-lora4__tuesday_friday__lr1e-03__seed0",
+      "output_dir_on_volume": "gate_runs/lr_sweep_v2__T-lora4__tuesday_friday__lr1e-03__seed0",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "total_seconds": 150.26030158996582,
+      "final_step": 900,
+      "stop_reason": "early stopping: validation metric plateaued",
+      "early_stopping_metric": "exact_match__cf_validation__tuesday_friday__answer_differs_from_true_order",
+      "best_step": 400,
+      "best_value": 0.9973958333333334,
+      "metric_history": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          0.2578125
+        ],
+        [
+          200,
+          0.671875
+        ],
+        [
+          300,
+          0.8802083333333334
+        ],
+        [
+          400,
+          0.9973958333333334
+        ],
+        [
+          500,
+          1.0
+        ],
+        [
+          600,
+          1.0
+        ],
+        [
+          700,
+          0.9973958333333334
+        ],
+        [
+          800,
+          0.9973958333333334
+        ],
+        [
+          900,
+          0.9973958333333334
+        ]
+      ],
+      "primary_analysis_step": 400,
+      "geometry_steps_saved": [
+        0,
+        100,
+        200,
+        300,
+        400,
+        500,
+        900
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 7,
+      "geometry_metrics_seconds": 53.92,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          15.13
+        ],
+        [
+          200,
+          33.86
+        ],
+        [
+          300,
+          52.47
+        ],
+        [
+          400,
+          70.72
+        ],
+        [
+          500,
+          89.31
+        ],
+        [
+          600,
+          106.53
+        ],
+        [
+          700,
+          118.82
+        ],
+        [
+          800,
+          131.3
+        ],
+        [
+          900,
+          143.62
+        ]
+      ],
+      "wall_clock_seconds": 215.50236463546753
+    },
+    {
+      "run_name": "lr_sweep_v2__T-lora4__tuesday_friday__lr3e-03__seed0",
+      "output_dir_on_volume": "gate_runs/lr_sweep_v2__T-lora4__tuesday_friday__lr3e-03__seed0",
+      "gpu_name": "NVIDIA A100 80GB PCIe",
+      "total_seconds": 197.14487075805664,
+      "final_step": 1200,
+      "stop_reason": "early stopping: validation metric plateaued",
+      "early_stopping_metric": "exact_match__cf_validation__tuesday_friday__answer_differs_from_true_order",
+      "best_step": 700,
+      "best_value": 1.0,
+      "metric_history": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          0.4166666666666667
+        ],
+        [
+          200,
+          0.7447916666666666
+        ],
+        [
+          300,
+          0.9427083333333334
+        ],
+        [
+          400,
+          0.96875
+        ],
+        [
+          500,
+          0.9713541666666666
+        ],
+        [
+          600,
+          0.9609375
+        ],
+        [
+          700,
+          1.0
+        ],
+        [
+          800,
+          1.0
+        ],
+        [
+          900,
+          1.0
+        ],
+        [
+          1000,
+          1.0
+        ],
+        [
+          1100,
+          0.9947916666666666
+        ],
+        [
+          1200,
+          1.0
+        ]
+      ],
+      "primary_analysis_step": 700,
+      "geometry_steps_saved": [
+        0,
+        100,
+        200,
+        300,
+        400,
+        500,
+        700,
+        1000,
+        1200
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 9,
+      "geometry_metrics_seconds": 52.15,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          15.12
+        ],
+        [
+          200,
+          32.33
+        ],
+        [
+          300,
+          53.77
+        ],
+        [
+          400,
+          72.1
+        ],
+        [
+          500,
+          91.85
+        ],
+        [
+          600,
+          108.36
+        ],
+        [
+          700,
+          120.38
+        ],
+        [
+          800,
+          138.0
+        ],
+        [
+          900,
+          149.9
+        ],
+        [
+          1000,
+          161.8
+        ],
+        [
+          1100,
+          178.98
+        ],
+        [
+          1200,
+          190.9
+        ]
+      ],
+      "wall_clock_seconds": 259.74423694610596
+    },
+    {
+      "run_name": "lr_sweep_v2__T-lora16__tuesday_friday__lr3e-04__seed0",
+      "output_dir_on_volume": "gate_runs/lr_sweep_v2__T-lora16__tuesday_friday__lr3e-04__seed0",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "total_seconds": 165.99029278755188,
+      "final_step": 1000,
+      "stop_reason": "early stopping: validation metric plateaued",
+      "early_stopping_metric": "exact_match__cf_validation__tuesday_friday__answer_differs_from_true_order",
+      "best_step": 500,
+      "best_value": 1.0,
+      "metric_history": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          0.21354166666666666
+        ],
+        [
+          200,
+          0.5078125
+        ],
+        [
+          300,
+          0.6119791666666666
+        ],
+        [
+          400,
+          0.9895833333333334
+        ],
+        [
+          500,
+          1.0
+        ],
+        [
+          600,
+          1.0
+        ],
+        [
+          700,
+          1.0
+        ],
+        [
+          800,
+          1.0
+        ],
+        [
+          900,
+          1.0
+        ],
+        [
+          1000,
+          1.0
+        ]
+      ],
+      "primary_analysis_step": 500,
+      "geometry_steps_saved": [
+        0,
+        100,
+        200,
+        300,
+        400,
+        500,
+        1000
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 7,
+      "geometry_metrics_seconds": 54.28,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          15.35
+        ],
+        [
+          200,
+          34.5
+        ],
+        [
+          300,
+          52.69
+        ],
+        [
+          400,
+          71.39
+        ],
+        [
+          500,
+          92.52
+        ],
+        [
+          600,
+          109.29
+        ],
+        [
+          700,
+          121.29
+        ],
+        [
+          800,
+          133.21
+        ],
+        [
+          900,
+          145.23
+        ],
+        [
+          1000,
+          157.15
+        ]
+      ],
+      "wall_clock_seconds": 230.57239603996277
+    },
+    {
+      "run_name": "lr_sweep_v2__T-lora16__tuesday_friday__lr1e-03__seed0",
+      "output_dir_on_volume": "gate_runs/lr_sweep_v2__T-lora16__tuesday_friday__lr1e-03__seed0",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "total_seconds": 138.22672200202942,
+      "final_step": 900,
+      "stop_reason": "early stopping: validation metric plateaued",
+      "early_stopping_metric": "exact_match__cf_validation__tuesday_friday__answer_differs_from_true_order",
+      "best_step": 400,
+      "best_value": 0.9973958333333334,
+      "metric_history": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          0.3463541666666667
+        ],
+        [
+          200,
+          0.6875
+        ],
+        [
+          300,
+          0.953125
+        ],
+        [
+          400,
+          0.9973958333333334
+        ],
+        [
+          500,
+          1.0
+        ],
+        [
+          600,
+          1.0
+        ],
+        [
+          700,
+          1.0
+        ],
+        [
+          800,
+          0.9973958333333334
+        ],
+        [
+          900,
+          0.9973958333333334
+        ]
+      ],
+      "primary_analysis_step": 400,
+      "geometry_steps_saved": [
+        0,
+        100,
+        200,
+        300,
+        400,
+        500,
+        900
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 7,
+      "geometry_metrics_seconds": 54.15,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          15.7
+        ],
+        [
+          200,
+          32.3
+        ],
+        [
+          300,
+          48.47
+        ],
+        [
+          400,
+          64.44
+        ],
+        [
+          500,
+          80.66
+        ],
+        [
+          600,
+          96.45
+        ],
+        [
+          700,
+          108.67
+        ],
+        [
+          800,
+          120.42
+        ],
+        [
+          900,
+          132.29
+        ]
+      ],
+      "wall_clock_seconds": 204.01722145080566
+    },
+    {
+      "run_name": "lr_sweep_v2__T-lora16__tuesday_friday__lr3e-03__seed0",
+      "output_dir_on_volume": "gate_runs/lr_sweep_v2__T-lora16__tuesday_friday__lr3e-03__seed0",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "total_seconds": 127.97783422470093,
+      "final_step": 800,
+      "stop_reason": "early stopping: validation metric plateaued",
+      "early_stopping_metric": "exact_match__cf_validation__tuesday_friday__answer_differs_from_true_order",
+      "best_step": 300,
+      "best_value": 0.7265625,
+      "metric_history": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          0.4244791666666667
+        ],
+        [
+          200,
+          0.078125
+        ],
+        [
+          300,
+          0.7265625
+        ],
+        [
+          400,
+          0.1875
+        ],
+        [
+          500,
+          0.1796875
+        ],
+        [
+          600,
+          0.3958333333333333
+        ],
+        [
+          700,
+          0.5338541666666666
+        ],
+        [
+          800,
+          0.5104166666666666
+        ]
+      ],
+      "primary_analysis_step": 300,
+      "geometry_steps_saved": [
+        0,
+        100,
+        300,
+        500,
+        800
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 5,
+      "geometry_metrics_seconds": 53.73,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          15.53
+        ],
+        [
+          200,
+          33.8
+        ],
+        [
+          300,
+          45.82
+        ],
+        [
+          400,
+          64.9
+        ],
+        [
+          500,
+          77.57
+        ],
+        [
+          600,
+          96.17
+        ],
+        [
+          700,
+          108.74
+        ],
+        [
+          800,
+          121.32
+        ]
+      ],
+      "wall_clock_seconds": 193.9495449066162
+    },
+    {
+      "run_name": "lr_sweep_v2__T-lora64__tuesday_friday__lr3e-04__seed0",
+      "output_dir_on_volume": "gate_runs/lr_sweep_v2__T-lora64__tuesday_friday__lr3e-04__seed0",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "total_seconds": 158.5123951435089,
+      "final_step": 900,
+      "stop_reason": "early stopping: validation metric plateaued",
+      "early_stopping_metric": "exact_match__cf_validation__tuesday_friday__answer_differs_from_true_order",
+      "best_step": 400,
+      "best_value": 1.0,
+      "metric_history": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          0.2734375
+        ],
+        [
+          200,
+          0.6223958333333334
+        ],
+        [
+          300,
+          0.9557291666666666
+        ],
+        [
+          400,
+          1.0
+        ],
+        [
+          500,
+          1.0
+        ],
+        [
+          600,
+          1.0
+        ],
+        [
+          700,
+          1.0
+        ],
+        [
+          800,
+          1.0
+        ],
+        [
+          900,
+          1.0
+        ]
+      ],
+      "primary_analysis_step": 400,
+      "geometry_steps_saved": [
+        0,
+        100,
+        200,
+        300,
+        400,
+        500,
+        900
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 7,
+      "geometry_metrics_seconds": 52.62,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          16.48
+        ],
+        [
+          200,
+          37.42
+        ],
+        [
+          300,
+          57.5
+        ],
+        [
+          400,
+          75.82
+        ],
+        [
+          500,
+          95.47
+        ],
+        [
+          600,
+          113.56
+        ],
+        [
+          700,
+          126.62
+        ],
+        [
+          800,
+          138.97
+        ],
+        [
+          900,
+          151.4
+        ]
+      ],
+      "wall_clock_seconds": 222.2842607498169
+    },
+    {
+      "run_name": "lr_sweep_v2__T-lora64__tuesday_friday__lr1e-03__seed0",
+      "output_dir_on_volume": "gate_runs/lr_sweep_v2__T-lora64__tuesday_friday__lr1e-03__seed0",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "total_seconds": 155.8721935749054,
+      "final_step": 800,
+      "stop_reason": "early stopping: validation metric plateaued",
+      "early_stopping_metric": "exact_match__cf_validation__tuesday_friday__answer_differs_from_true_order",
+      "best_step": 300,
+      "best_value": 1.0,
+      "metric_history": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          0.5104166666666666
+        ],
+        [
+          200,
+          0.7369791666666666
+        ],
+        [
+          300,
+          1.0
+        ],
+        [
+          400,
+          0.9947916666666666
+        ],
+        [
+          500,
+          0.9869791666666666
+        ],
+        [
+          600,
+          1.0
+        ],
+        [
+          700,
+          0.8046875
+        ],
+        [
+          800,
+          0.9765625
+        ]
+      ],
+      "primary_analysis_step": 300,
+      "geometry_steps_saved": [
+        0,
+        100,
+        200,
+        300,
+        500,
+        800
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 6,
+      "geometry_metrics_seconds": 57.29,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          17.7
+        ],
+        [
+          200,
+          40.53
+        ],
+        [
+          300,
+          63.1
+        ],
+        [
+          400,
+          86.2
+        ],
+        [
+          500,
+          99.95
+        ],
+        [
+          600,
+          120.54
+        ],
+        [
+          700,
+          134.29
+        ],
+        [
+          800,
+          148.04
+        ]
+      ],
+      "wall_clock_seconds": 229.98543190956116
+    },
+    {
+      "run_name": "lr_sweep_v2__T-lora64__tuesday_friday__lr3e-03__seed0",
+      "output_dir_on_volume": "gate_runs/lr_sweep_v2__T-lora64__tuesday_friday__lr3e-03__seed0",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "total_seconds": 296.10482573509216,
+      "final_step": 1800,
+      "stop_reason": "early stopping: validation metric plateaued",
+      "early_stopping_metric": "exact_match__cf_validation__tuesday_friday__answer_differs_from_true_order",
+      "best_step": 1300,
+      "best_value": 0.7916666666666666,
+      "metric_history": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          0.2630208333333333
+        ],
+        [
+          200,
+          0.3177083333333333
+        ],
+        [
+          300,
+          0.13541666666666666
+        ],
+        [
+          400,
+          0.4166666666666667
+        ],
+        [
+          500,
+          0.2838541666666667
+        ],
+        [
+          600,
+          0.08854166666666667
+        ],
+        [
+          700,
+          0.4036458333333333
+        ],
+        [
+          800,
+          0.5494791666666666
+        ],
+        [
+          900,
+          0.3046875
+        ],
+        [
+          1000,
+          0.6380208333333334
+        ],
+        [
+          1100,
+          0.7421875
+        ],
+        [
+          1200,
+          0.7395833333333334
+        ],
+        [
+          1300,
+          0.7916666666666666
+        ],
+        [
+          1400,
+          0.6953125
+        ],
+        [
+          1500,
+          0.7526041666666666
+        ],
+        [
+          1600,
+          0.6380208333333334
+        ],
+        [
+          1700,
+          0.6276041666666666
+        ],
+        [
+          1800,
+          0.6328125
+        ]
+      ],
+      "primary_analysis_step": 1300,
+      "geometry_steps_saved": [
+        0,
+        100,
+        200,
+        400,
+        500,
+        800,
+        1000,
+        1100,
+        1300,
+        1500,
+        1800
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 11,
+      "geometry_metrics_seconds": 57.62,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          15.89
+        ],
+        [
+          200,
+          35.66
+        ],
+        [
+          300,
+          54.49
+        ],
+        [
+          400,
+          67.12
+        ],
+        [
+          500,
+          85.62
+        ],
+        [
+          600,
+          103.96
+        ],
+        [
+          700,
+          116.56
+        ],
+        [
+          800,
+          129.21
+        ],
+        [
+          900,
+          151.89
+        ],
+        [
+          1000,
+          164.72
+        ],
+        [
+          1100,
+          182.34
+        ],
+        [
+          1200,
+          201.21
+        ],
+        [
+          1300,
+          214.38
+        ],
+        [
+          1400,
+          233.21
+        ],
+        [
+          1500,
+          245.73
+        ],
+        [
+          1600,
+          263.66
+        ],
+        [
+          1700,
+          276.37
+        ],
+        [
+          1800,
+          289.29
+        ]
+      ],
+      "wall_clock_seconds": 365.57576036453247
+    },
+    {
+      "run_name": "lr_sweep_v2__T-full__tuesday_friday__lr3e-05__seed0",
+      "output_dir_on_volume": "gate_runs/lr_sweep_v2__T-full__tuesday_friday__lr3e-05__seed0",
+      "gpu_name": "NVIDIA A100 80GB PCIe",
+      "total_seconds": 167.37820529937744,
+      "final_step": 900,
+      "stop_reason": "early stopping: validation metric plateaued",
+      "early_stopping_metric": "exact_match__cf_validation__tuesday_friday__answer_differs_from_true_order",
+      "best_step": 400,
+      "best_value": 1.0,
+      "metric_history": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          0.2552083333333333
+        ],
+        [
+          200,
+          0.3880208333333333
+        ],
+        [
+          300,
+          0.7604166666666666
+        ],
+        [
+          400,
+          1.0
+        ],
+        [
+          500,
+          1.0
+        ],
+        [
+          600,
+          1.0
+        ],
+        [
+          700,
+          1.0
+        ],
+        [
+          800,
+          1.0
+        ],
+        [
+          900,
+          1.0
+        ]
+      ],
+      "primary_analysis_step": 400,
+      "geometry_steps_saved": [
+        0,
+        100,
+        200,
+        300,
+        400,
+        500,
+        900
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 7,
+      "geometry_metrics_seconds": 51.67,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          17.08
+        ],
+        [
+          200,
+          36.21
+        ],
+        [
+          300,
+          58.2
+        ],
+        [
+          400,
+          78.36
+        ],
+        [
+          500,
+          99.07
+        ],
+        [
+          600,
+          117.83
+        ],
+        [
+          700,
+          132.46
+        ],
+        [
+          800,
+          146.76
+        ],
+        [
+          900,
+          161.15
+        ]
+      ],
+      "wall_clock_seconds": 230.85041069984436
+    },
+    {
+      "run_name": "lr_sweep_v2__T-full__tuesday_friday__lr1e-04__seed0",
+      "output_dir_on_volume": "gate_runs/lr_sweep_v2__T-full__tuesday_friday__lr1e-04__seed0",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "total_seconds": 168.51829504966736,
+      "final_step": 800,
+      "stop_reason": "early stopping: validation metric plateaued",
+      "early_stopping_metric": "exact_match__cf_validation__tuesday_friday__answer_differs_from_true_order",
+      "best_step": 300,
+      "best_value": 1.0,
+      "metric_history": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          0.4609375
+        ],
+        [
+          200,
+          0.9010416666666666
+        ],
+        [
+          300,
+          1.0
+        ],
+        [
+          400,
+          1.0
+        ],
+        [
+          500,
+          0.9947916666666666
+        ],
+        [
+          600,
+          0.9921875
+        ],
+        [
+          700,
+          0.9869791666666666
+        ],
+        [
+          800,
+          0.9869791666666666
+        ]
+      ],
+      "primary_analysis_step": 300,
+      "geometry_steps_saved": [
+        0,
+        100,
+        200,
+        300,
+        500,
+        800
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 6,
+      "geometry_metrics_seconds": 59.1,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          19.91
+        ],
+        [
+          200,
+          46.34
+        ],
+        [
+          300,
+          69.24
+        ],
+        [
+          400,
+          93.0
+        ],
+        [
+          500,
+          108.55
+        ],
+        [
+          600,
+          130.33
+        ],
+        [
+          700,
+          145.74
+        ],
+        [
+          800,
+          161.26
+        ]
+      ],
+      "wall_clock_seconds": 245.44866919517517
+    },
+    {
+      "run_name": "lr_sweep_v2__T-full__tuesday_friday__lr3e-04__seed0",
+      "output_dir_on_volume": "gate_runs/lr_sweep_v2__T-full__tuesday_friday__lr3e-04__seed0",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "total_seconds": 133.2543981075287,
+      "final_step": 700,
+      "stop_reason": "early stopping: validation metric plateaued",
+      "early_stopping_metric": "exact_match__cf_validation__tuesday_friday__answer_differs_from_true_order",
+      "best_step": 200,
+      "best_value": 0.984375,
+      "metric_history": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          0.515625
+        ],
+        [
+          200,
+          0.984375
+        ],
+        [
+          300,
+          0.984375
+        ],
+        [
+          400,
+          0.9817708333333334
+        ],
+        [
+          500,
+          0.9895833333333334
+        ],
+        [
+          600,
+          0.9661458333333334
+        ],
+        [
+          700,
+          0.9895833333333334
+        ]
+      ],
+      "primary_analysis_step": 200,
+      "geometry_steps_saved": [
+        0,
+        100,
+        200,
+        500,
+        700
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 5,
+      "geometry_metrics_seconds": 52.0,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          20.1
+        ],
+        [
+          200,
+          40.62
+        ],
+        [
+          300,
+          61.88
+        ],
+        [
+          400,
+          76.31
+        ],
+        [
+          500,
+          90.87
+        ],
+        [
+          600,
+          111.28
+        ],
+        [
+          700,
+          126.47
+        ]
+      ],
+      "wall_clock_seconds": 197.3027594089508
+    }
+  ],
+  "launch_wall_clock_seconds": 874.7799921035767,
+  "finished_utc": "2026-11-29T06:08:29+00:00"
+}

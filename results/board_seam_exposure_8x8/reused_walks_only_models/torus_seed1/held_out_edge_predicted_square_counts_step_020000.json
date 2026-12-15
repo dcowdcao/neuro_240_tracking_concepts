@@ -1,0 +1,106 @@
+{
+ "what": "predicted-square counts on the held-out-edge final-move test walks, recomputed from the saved checkpoint (pre-registration 15, section 4, rule M item 6; secondary)",
+ "recomputed_from_saved_checkpoint": true,
+ "topology": "torus",
+ "seed": 1,
+ "seam_share": "uniform",
+ "hold_out_level": "control",
+ "source_experiment": "board_map_forcing_8x8",
+ "source_run_name": "torus_seed1",
+ "source_run_directory": "/Users/dcao/Downloads/neuro_240/results/board_map_forcing_8x8/torus_seed1",
+ "step": 20000,
+ "held_out_edge_predicted_square_counts_by_directed_edge": {
+  "1->57": {
+   "57": 64
+  },
+  "11->19": {
+   "19": 64
+  },
+  "16->23": {
+   "23": 64
+  },
+  "19->11": {
+   "11": 64
+  },
+  "23->16": {
+   "16": 64
+  },
+  "29->30": {
+   "30": 63,
+   "38": 1
+  },
+  "30->29": {
+   "29": 64
+  },
+  "35->43": {
+   "43": 64
+  },
+  "40->47": {
+   "47": 64
+  },
+  "41->49": {
+   "49": 64
+  },
+  "43->35": {
+   "35": 64
+  },
+  "47->40": {
+   "40": 63,
+   "41": 1
+  },
+  "48->55": {
+   "55": 64
+  },
+  "49->41": {
+   "41": 64
+  },
+  "55->48": {
+   "48": 64
+  },
+  "57->1": {
+   "1": 64
+  }
+ },
+ "recomputed_held_out_edge_accuracy_by_directed_edge": {
+  "1->57": 1.0,
+  "11->19": 1.0,
+  "16->23": 1.0,
+  "19->11": 1.0,
+  "23->16": 1.0,
+  "29->30": 0.984375,
+  "30->29": 1.0,
+  "35->43": 1.0,
+  "40->47": 1.0,
+  "41->49": 1.0,
+  "43->35": 1.0,
+  "47->40": 0.984375,
+  "48->55": 1.0,
+  "49->41": 1.0,
+  "55->48": 1.0,
+  "57->1": 1.0
+ },
+ "equality_check": {
+  "passed": true,
+  "statement": "every recomputed per-directed-edge accuracy equals the accuracy saved in the run's own evaluation record (|difference| <= 1e-12), and every histogram's true-square share equals it",
+  "accuracy_keys_compared": [
+   "held_out_edge_accuracy_by_directed_edge",
+   "held_out_mid_path_edge_accuracy_by_directed_edge"
+  ],
+  "num_accuracies_compared": 32,
+  "num_held_out_directed_edges": 16,
+  "recomputed_minus_saved_validation_destination_accuracy": 0.0
+ },
+ "provenance": {
+  "checkpoint_path": "/Users/dcao/Downloads/neuro_240/results/board_map_forcing_8x8/torus_seed1/checkpoints/step_020000.pt",
+  "checkpoint_sha256": "6d3bd0eef9bb8a6086fa1371363d87f45ceb486c3cde9d9057266ab192eaf68a",
+  "source_run_git_commit": "301fb64d0ed9d0d226e2a3ead17c993d8ceb76d1",
+  "source_run_device": "cuda",
+  "code_git_commit": "b6adfd0d5d2d3ef17537da4b42b683f74ae75d48",
+  "code_git_dirty": false,
+  "device": "cpu",
+  "torch_version": "2.15.0",
+  "numpy_version": "2.4.6",
+  "script": "scripts/compute_held_out_edge_predicted_squares_for_reused_walks_only_models.py",
+  "evaluation_function": "src.training.train_board_walk_transformer.evaluate_sparse_observation_board_walk_model"
+ }
+}

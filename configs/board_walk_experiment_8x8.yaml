@@ -1,0 +1,87 @@
+# =====================================================================================================
+#  Manifold-aware board experiment, 8x8: the configuration fixed by
+#  docs/preregistration/02_board_manifold_formation.md (pre-registration 02).
+#
+#  `preregistered: false` until the lead commits the pre-registration. THE LEAD flips it to `true` in
+#  the same commit that freezes pre-registration 02 (the commit before the first full board run).
+#  While it is false, scripts/run_board_walk_experiment.py refuses non-smoke runs of this file.
+#
+#  Pipeline check (tiny model, seconds on CPU; outputs go to results/*_SMOKE_TEST/, not results):
+#    .venv/bin/python scripts/run_board_walk_experiment.py --config configs/board_walk_experiment_8x8.yaml --smoke-test
+#  Full run, one model (after the flip; 15 models = 5 topologies x 3 seeds, on the laptop's MPS backend):
+#    .venv/bin/python scripts/run_board_walk_experiment.py --config configs/board_walk_experiment_8x8.yaml --topology torus --seed 1
+#  Pre-registered analysis (after all 15 runs):
+#    .venv/bin/python scripts/summarize_board_walk_experiment.py --config configs/board_walk_experiment_8x8.yaml
+# =====================================================================================================
+experiment_name: board_walk_experiment_8x8
+preregistered: true   # frozen with docs/preregistration/02_board_manifold_formation.md (tag prereg-02-frozen)
+preregistration_status: "Pre-registration 02 (docs/preregistration/02_board_manifold_formation.md); DRAFT until the lead's freeze commit"
+
+data:
+  board_size: 8                      # 64 squares; vocab = 64 node + 4 direction + BOS = 69 tokens
+  topologies: [flat_grid, cylinder, mobius, torus, klein_bottle]
+  seeds: [0, 1, 2]                   # one model per (topology, seed); seed fixes labels, split, walks, init, batches
+  walk_length_in_moves: 32           # sequence length 2L + 2 = 66 tokens
+  num_train_walks: 200000            # ~13 epochs at 20k steps x batch 128
+  num_validation_walks: 2000         # fresh seen-edge walks; behaviour (accuracy step) AND representation extraction
+  num_held_out_edges: 8              # undirected edges never traversed in training (both directions removed)
+  seam_edge_fraction: 0.5            # 4 of the 8 are seam-crossing (0 for flat_grid); <= the generator's cap
+                                     # (cylinder / mobius allow at most ~5 of their 8 seam edges at 8x8)
+  num_test_walks_per_held_out_directed_edge: 64   # 16 directed edges x 64 = 1024 test walks per model
+
+model:                               # HookedTransformer: gelu, LayerNorm, causal attention, learned positions
+  n_layers: 2
+  d_model: 128
+  n_heads: 4
+  d_mlp: 512
+
+training:
+  num_steps: 20000
+  batch_size: 128
+  learning_rate: 0.001
+  weight_decay: 0.1                  # on W_* matrices and embeddings only
+  adam_betas: [0.9, 0.98]
+  warmup_steps: 500
+  learning_rate_schedule: cosine     # cosine | constant
+  final_learning_rate_fraction: 0.1
+  gradient_clip_norm: 1.0
+  loss_target_positions: destination_nodes   # destination_nodes | all_tokens (both are always logged)
+  # Checkpoint schedule (pre-registered; it sets the resolution of the formation and accuracy steps):
+  # these steps, plus every 500 steps, plus the final step = 54 checkpoints.
+  log_spaced_checkpoint_steps: [0, 10, 20, 30, 50, 75, 100, 150, 200, 300, 400, 500, 750, 1000, 1250, 1500, 1750, 2000]
+  linear_checkpoint_interval: 500
+  training_log_interval: 50
+  evaluation_batch_size: 512
+  device: mps                        # pre-registered device (laptop). CPU only as the fallback in the pre-registration
+
+geometry:
+  sites: all                         # blocks.0.hook_resid_pre and every blocks.{L}.hook_resid_post
+  primary_site: blocks.0.hook_resid_pre   # PRIMARY site (pre-registration 02, "Primary site"); all others secondary
+  representation_walks: validation   # extract node representations from the validation walks
+  first_position_to_include: 1       # 1 = include the start square (position right after BOS)
+  candidate_topologies: [flat_grid, cylinder, mobius, torus, klein_bottle]
+  seam_pair_comparisons:             # the first two are primary (seam partners); the rest are secondary
+    - [cylinder, mobius]
+    - [torus, klein_bottle]
+    - [flat_grid, cylinder]
+    - [cylinder, torus]
+    - [mobius, klein_bottle]
+  save_node_representations: true    # .npz per checkpoint (gitignored); REQUIRED by the summary script
+  persistent_homology:               # SECONDARY / descriptive only; cannot override RSA
+    coefficient_fields: [2, 3]
+    maxdim: 2
+    persistence_threshold_fraction: 0.43   # fixed: of the largest finite H0 death (validated band ~0.42-0.45)
+    checkpoint_steps: [0, 500, 2000, 5000, 10000]   # the final checkpoint is always included
+
+analysis:                            # read by scripts/summarize_board_walk_experiment.py (pre-registration 02)
+  significance_level: 0.01           # permutation p threshold for every per-model RSA criterion
+  num_node_permutations: 1000
+  num_node_bootstrap_resamples: 1000
+  bootstrap_confidence_level: 0.95
+  analysis_random_seed: 20261129     # per (topology, seed, step, site) streams are derived from this
+  accuracy_step_threshold: 0.90      # seen-edge validation destination accuracy (accuracy step)
+  behavioural_validity_threshold: 0.90   # final-checkpoint validation accuracy for a model to enter Q1/Q3
+  held_out_edge_inferred_threshold: 0.5  # undirected held-out edge: fraction of its test walks correct
+  held_out_class_inferred_fraction: 0.5  # class INFERRED if >= this fraction of its undirected edges are
+  q2_minimum_models_with_both_steps: 6
+  q2_sign_test_significance_level: 0.05

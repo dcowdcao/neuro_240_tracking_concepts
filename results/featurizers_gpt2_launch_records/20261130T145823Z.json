@@ -1,0 +1,2273 @@
+{
+  "app": "neuro240-featurizers",
+  "mode": "preregistered",
+  "experiment": "prereg11",
+  "p08_winner": null,
+  "jobs_pattern": "",
+  "results_volume": "neuro240-results",
+  "containers": {
+    "gpu": {
+      "name": "gpu",
+      "gpu": "A100-40GB",
+      "cpu_cores": 2.0,
+      "memory_gib": 16
+    },
+    "cpu": {
+      "name": "cpu",
+      "gpu": null,
+      "cpu_cores": 4.0,
+      "memory_gib": 8
+    }
+  },
+  "usd_per_second": {
+    "gpu": 0.00064472,
+    "cpu": 7.015999999999999e-05
+  },
+  "budget_item": "sae_bsf_dense",
+  "estimated_worst_case_total_usd": 16.94,
+  "estimated_typical_total_usd": 10.59,
+  "confirm_estimate_usd": 16.94,
+  "timing_profile": {
+    "source": "MEASURED: results/featurizers_gpt2_timing/timing_run.json",
+    "measured": true,
+    "gpu_container_startup_seconds": 20.0,
+    "cpu_container_startup_seconds": 20.0,
+    "stream_tokens_per_second": 117135.80710152356,
+    "cache_tokens_per_second": 101519.27424130839,
+    "featurizer_step_seconds": {
+      "batchtopk_sae": {
+        "8": -0.0029784393310546874,
+        "16": 0.026454448699951172,
+        "32": 0.06481977462768555
+      },
+      "vanilla_bsf": {
+        "8": 0.0027199940794096255,
+        "16": 0.013461738120852496,
+        "32": 0.047083144676028275
+      }
+    },
+    "heldout_eval_seconds_per_million_tokens": {
+      "batchtopk_sae": 2.048299336728417,
+      "vanilla_bsf": 1.6110719047387143
+    },
+    "gpu_model_load_seconds": {
+      "base": 2.8718857765197754,
+      "lora": 3.7118442058563232,
+      "full": 5.189336061477661
+    },
+    "cpu_model_load_seconds": {
+      "base": 3.0806262493133545,
+      "lora": 4.052855491638184,
+      "full": 6.148247480392456
+    },
+    "token_set_seconds_per_million_tokens": 3.819339686315261,
+    "concept_activation_seconds_cpu": 5.711282730102539,
+    "manifold_metrics_seconds_per_featurizer": {
+      "batchtopk_sae": 175.99538850784302,
+      "vanilla_bsf": 192.9531168937683
+    },
+    "volume_commit_seconds": 2.6504199504852295
+  },
+  "budget_before_launch": {
+    "item": "sae_bsf_dense",
+    "estimated_cost_usd": 16.94,
+    "item_cap_usd": 50.0,
+    "spent_on_item_usd": 0,
+    "total_spent_usd": 100.31400000000001,
+    "total_budget_usd": 250.0,
+    "reserve_usd": 125.0,
+    "num_pending_rows": 2,
+    "violations": []
+  },
+  "git_commit": "abb623a9f6747bf51cda0025b4e706c225373d4c",
+  "provenance": {
+    "git_commit": "abb623a9f6747bf51cda0025b4e706c225373d4c",
+    "git_branch": "HEAD",
+    "git_tree_dirty": false,
+    "git_dirty_paths": [],
+    "git_untracked_paths": [],
+    "utc_timestamp": "2026-11-30T14:58:19+00:00",
+    "python_version": "3.11.14",
+    "platform": "macOS-15.3.1-arm64-arm-64bit"
+  },
+  "waves": [
+    [
+      "P11_links__T-lora4__april_august",
+      "P11_links__T-lora16__april_august",
+      "P11_links__T-lora64__april_august",
+      "P11_links__T-full__april_august",
+      "P11_links__NC-true-full__months",
+      "P11_links__NC-true-lora64__months",
+      "P11_links__base_model"
+    ],
+    [
+      "P11_swap__T-lora4__april_august",
+      "P11_swap__T-lora16__april_august",
+      "P11_swap__T-lora64__april_august",
+      "P11_swap__T-full__april_august",
+      "P11_swap__NC-true-full__months",
+      "P11_swap__NC-true-lora64__months",
+      "P11_swap__base_model"
+    ]
+  ],
+  "already_complete": [],
+  "jobs": [
+    {
+      "job_id": "P11_links__T-lora4__april_august",
+      "resource": "gpu",
+      "typical_seconds": 2502.6,
+      "worst_case_seconds": 3960,
+      "usd_per_second": 0.00064472,
+      "typical_usd": 1.6135,
+      "worst_case_usd": 2.5531,
+      "job": {
+        "job_id": "P11_links__T-lora4__april_august",
+        "block": "P11",
+        "operation": "p08_links",
+        "resource": "gpu",
+        "budget_item": "sae_bsf_dense",
+        "output_dir": "featurizers_gpt2_dense_prereg11",
+        "depends_on": [],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": null,
+        "links": [
+          {
+            "index": 1,
+            "step": 10,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora4__april_august__seed0/checkpoint_weights/step00010",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora4__april_august__seed0"
+          },
+          {
+            "index": 2,
+            "step": 20,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora4__april_august__seed0/checkpoint_weights/step00020",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora4__april_august__seed0"
+          },
+          {
+            "index": 3,
+            "step": 30,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora4__april_august__seed0/checkpoint_weights/step00030",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora4__april_august__seed0"
+          },
+          {
+            "index": 4,
+            "step": 40,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora4__april_august__seed0/checkpoint_weights/step00040",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora4__april_august__seed0"
+          },
+          {
+            "index": 5,
+            "step": 50,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora4__april_august__seed0/checkpoint_weights/step00050",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora4__april_august__seed0"
+          },
+          {
+            "index": 6,
+            "step": 60,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora4__april_august__seed0/checkpoint_weights/step00060",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora4__april_august__seed0"
+          },
+          {
+            "index": 7,
+            "step": 70,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora4__april_august__seed0/checkpoint_weights/step00070",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora4__april_august__seed0"
+          },
+          {
+            "index": 8,
+            "step": 80,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora4__april_august__seed0/checkpoint_weights/step00080",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora4__april_august__seed0"
+          },
+          {
+            "index": 9,
+            "step": 90,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora4__april_august__seed0/checkpoint_weights/step00090",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora4__april_august__seed0"
+          },
+          {
+            "index": 10,
+            "step": 100,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora4__april_august__seed0/checkpoint_weights/step00100",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora4__april_august__seed0"
+          },
+          {
+            "index": 11,
+            "step": 110,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora4__april_august__seed0/checkpoint_weights/step00110",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora4__april_august__seed0"
+          },
+          {
+            "index": 12,
+            "step": 120,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora4__april_august__seed0/checkpoint_weights/step00120",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora4__april_august__seed0"
+          },
+          {
+            "index": 13,
+            "step": 130,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora4__april_august__seed0/checkpoint_weights/step00130",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora4__april_august__seed0"
+          },
+          {
+            "index": 14,
+            "step": 140,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora4__april_august__seed0/checkpoint_weights/step00140",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora4__april_august__seed0"
+          },
+          {
+            "index": 15,
+            "step": 150,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora4__april_august__seed0/checkpoint_weights/step00150",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora4__april_august__seed0"
+          },
+          {
+            "index": 16,
+            "step": 160,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora4__april_august__seed0/checkpoint_weights/step00160",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora4__april_august__seed0"
+          },
+          {
+            "index": 17,
+            "step": 170,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora4__april_august__seed0/checkpoint_weights/step00170",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora4__april_august__seed0"
+          },
+          {
+            "index": 18,
+            "step": 180,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora4__april_august__seed0/checkpoint_weights/step00180",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora4__april_august__seed0"
+          },
+          {
+            "index": 19,
+            "step": 190,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora4__april_august__seed0/checkpoint_weights/step00190",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora4__april_august__seed0"
+          },
+          {
+            "index": 20,
+            "step": 200,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora4__april_august__seed0/checkpoint_weights/step00200",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora4__april_august__seed0"
+          }
+        ],
+        "smoke_test": false,
+        "config_ids": [
+          "sae_k48_owt",
+          "bsf3_l16_owt"
+        ]
+      }
+    },
+    {
+      "job_id": "P11_links__T-lora16__april_august",
+      "resource": "gpu",
+      "typical_seconds": 2502.6,
+      "worst_case_seconds": 3960,
+      "usd_per_second": 0.00064472,
+      "typical_usd": 1.6135,
+      "worst_case_usd": 2.5531,
+      "job": {
+        "job_id": "P11_links__T-lora16__april_august",
+        "block": "P11",
+        "operation": "p08_links",
+        "resource": "gpu",
+        "budget_item": "sae_bsf_dense",
+        "output_dir": "featurizers_gpt2_dense_prereg11",
+        "depends_on": [],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": null,
+        "links": [
+          {
+            "index": 1,
+            "step": 10,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora16__april_august__seed0/checkpoint_weights/step00010",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 2,
+            "step": 20,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora16__april_august__seed0/checkpoint_weights/step00020",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 3,
+            "step": 30,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora16__april_august__seed0/checkpoint_weights/step00030",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 4,
+            "step": 40,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora16__april_august__seed0/checkpoint_weights/step00040",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 5,
+            "step": 50,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora16__april_august__seed0/checkpoint_weights/step00050",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 6,
+            "step": 60,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora16__april_august__seed0/checkpoint_weights/step00060",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 7,
+            "step": 70,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora16__april_august__seed0/checkpoint_weights/step00070",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 8,
+            "step": 80,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora16__april_august__seed0/checkpoint_weights/step00080",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 9,
+            "step": 90,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora16__april_august__seed0/checkpoint_weights/step00090",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 10,
+            "step": 100,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora16__april_august__seed0/checkpoint_weights/step00100",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 11,
+            "step": 110,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora16__april_august__seed0/checkpoint_weights/step00110",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 12,
+            "step": 120,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora16__april_august__seed0/checkpoint_weights/step00120",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 13,
+            "step": 130,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora16__april_august__seed0/checkpoint_weights/step00130",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 14,
+            "step": 140,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora16__april_august__seed0/checkpoint_weights/step00140",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 15,
+            "step": 150,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora16__april_august__seed0/checkpoint_weights/step00150",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 16,
+            "step": 160,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora16__april_august__seed0/checkpoint_weights/step00160",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 17,
+            "step": 170,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora16__april_august__seed0/checkpoint_weights/step00170",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 18,
+            "step": 180,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora16__april_august__seed0/checkpoint_weights/step00180",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 19,
+            "step": 190,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora16__april_august__seed0/checkpoint_weights/step00190",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 20,
+            "step": 200,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora16__april_august__seed0/checkpoint_weights/step00200",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora16__april_august__seed0"
+          }
+        ],
+        "smoke_test": false,
+        "config_ids": [
+          "sae_k48_owt",
+          "bsf3_l16_owt"
+        ]
+      }
+    },
+    {
+      "job_id": "P11_links__T-lora64__april_august",
+      "resource": "gpu",
+      "typical_seconds": 2502.6,
+      "worst_case_seconds": 3960,
+      "usd_per_second": 0.00064472,
+      "typical_usd": 1.6135,
+      "worst_case_usd": 2.5531,
+      "job": {
+        "job_id": "P11_links__T-lora64__april_august",
+        "block": "P11",
+        "operation": "p08_links",
+        "resource": "gpu",
+        "budget_item": "sae_bsf_dense",
+        "output_dir": "featurizers_gpt2_dense_prereg11",
+        "depends_on": [],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": null,
+        "links": [
+          {
+            "index": 1,
+            "step": 10,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora64__april_august__seed0/checkpoint_weights/step00010",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora64__april_august__seed0"
+          },
+          {
+            "index": 2,
+            "step": 20,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora64__april_august__seed0/checkpoint_weights/step00020",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora64__april_august__seed0"
+          },
+          {
+            "index": 3,
+            "step": 30,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora64__april_august__seed0/checkpoint_weights/step00030",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora64__april_august__seed0"
+          },
+          {
+            "index": 4,
+            "step": 40,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora64__april_august__seed0/checkpoint_weights/step00040",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora64__april_august__seed0"
+          },
+          {
+            "index": 5,
+            "step": 50,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora64__april_august__seed0/checkpoint_weights/step00050",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora64__april_august__seed0"
+          },
+          {
+            "index": 6,
+            "step": 60,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora64__april_august__seed0/checkpoint_weights/step00060",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora64__april_august__seed0"
+          },
+          {
+            "index": 7,
+            "step": 70,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora64__april_august__seed0/checkpoint_weights/step00070",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora64__april_august__seed0"
+          },
+          {
+            "index": 8,
+            "step": 80,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora64__april_august__seed0/checkpoint_weights/step00080",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora64__april_august__seed0"
+          },
+          {
+            "index": 9,
+            "step": 90,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora64__april_august__seed0/checkpoint_weights/step00090",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora64__april_august__seed0"
+          },
+          {
+            "index": 10,
+            "step": 100,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora64__april_august__seed0/checkpoint_weights/step00100",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora64__april_august__seed0"
+          },
+          {
+            "index": 11,
+            "step": 110,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora64__april_august__seed0/checkpoint_weights/step00110",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora64__april_august__seed0"
+          },
+          {
+            "index": 12,
+            "step": 120,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora64__april_august__seed0/checkpoint_weights/step00120",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora64__april_august__seed0"
+          },
+          {
+            "index": 13,
+            "step": 130,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora64__april_august__seed0/checkpoint_weights/step00130",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora64__april_august__seed0"
+          },
+          {
+            "index": 14,
+            "step": 140,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora64__april_august__seed0/checkpoint_weights/step00140",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora64__april_august__seed0"
+          },
+          {
+            "index": 15,
+            "step": 150,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora64__april_august__seed0/checkpoint_weights/step00150",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora64__april_august__seed0"
+          },
+          {
+            "index": 16,
+            "step": 160,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora64__april_august__seed0/checkpoint_weights/step00160",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora64__april_august__seed0"
+          },
+          {
+            "index": 17,
+            "step": 170,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora64__april_august__seed0/checkpoint_weights/step00170",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora64__april_august__seed0"
+          },
+          {
+            "index": 18,
+            "step": 180,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora64__april_august__seed0/checkpoint_weights/step00180",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora64__april_august__seed0"
+          },
+          {
+            "index": 19,
+            "step": 190,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora64__april_august__seed0/checkpoint_weights/step00190",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora64__april_august__seed0"
+          },
+          {
+            "index": 20,
+            "step": 200,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora64__april_august__seed0/checkpoint_weights/step00200",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora64__april_august__seed0"
+          }
+        ],
+        "smoke_test": false,
+        "config_ids": [
+          "sae_k48_owt",
+          "bsf3_l16_owt"
+        ]
+      }
+    },
+    {
+      "job_id": "P11_links__T-full__april_august",
+      "resource": "gpu",
+      "typical_seconds": 2532.2,
+      "worst_case_seconds": 4020,
+      "usd_per_second": 0.00064472,
+      "typical_usd": 1.6325,
+      "worst_case_usd": 2.5918,
+      "job": {
+        "job_id": "P11_links__T-full__april_august",
+        "block": "P11",
+        "operation": "p08_links",
+        "resource": "gpu",
+        "budget_item": "sae_bsf_dense",
+        "output_dir": "featurizers_gpt2_dense_prereg11",
+        "depends_on": [],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": null,
+        "links": [
+          {
+            "index": 1,
+            "step": 10,
+            "checkpoint_dir": "gate_runs/dense_timing__T-full__april_august__seed0/checkpoint_weights/step00010",
+            "model_type": "full",
+            "label_template": "dense_timing__T-full__april_august__seed0"
+          },
+          {
+            "index": 2,
+            "step": 20,
+            "checkpoint_dir": "gate_runs/dense_timing__T-full__april_august__seed0/checkpoint_weights/step00020",
+            "model_type": "full",
+            "label_template": "dense_timing__T-full__april_august__seed0"
+          },
+          {
+            "index": 3,
+            "step": 30,
+            "checkpoint_dir": "gate_runs/dense_timing__T-full__april_august__seed0/checkpoint_weights/step00030",
+            "model_type": "full",
+            "label_template": "dense_timing__T-full__april_august__seed0"
+          },
+          {
+            "index": 4,
+            "step": 40,
+            "checkpoint_dir": "gate_runs/dense_timing__T-full__april_august__seed0/checkpoint_weights/step00040",
+            "model_type": "full",
+            "label_template": "dense_timing__T-full__april_august__seed0"
+          },
+          {
+            "index": 5,
+            "step": 50,
+            "checkpoint_dir": "gate_runs/dense_timing__T-full__april_august__seed0/checkpoint_weights/step00050",
+            "model_type": "full",
+            "label_template": "dense_timing__T-full__april_august__seed0"
+          },
+          {
+            "index": 6,
+            "step": 60,
+            "checkpoint_dir": "gate_runs/dense_timing__T-full__april_august__seed0/checkpoint_weights/step00060",
+            "model_type": "full",
+            "label_template": "dense_timing__T-full__april_august__seed0"
+          },
+          {
+            "index": 7,
+            "step": 70,
+            "checkpoint_dir": "gate_runs/dense_timing__T-full__april_august__seed0/checkpoint_weights/step00070",
+            "model_type": "full",
+            "label_template": "dense_timing__T-full__april_august__seed0"
+          },
+          {
+            "index": 8,
+            "step": 80,
+            "checkpoint_dir": "gate_runs/dense_timing__T-full__april_august__seed0/checkpoint_weights/step00080",
+            "model_type": "full",
+            "label_template": "dense_timing__T-full__april_august__seed0"
+          },
+          {
+            "index": 9,
+            "step": 90,
+            "checkpoint_dir": "gate_runs/dense_timing__T-full__april_august__seed0/checkpoint_weights/step00090",
+            "model_type": "full",
+            "label_template": "dense_timing__T-full__april_august__seed0"
+          },
+          {
+            "index": 10,
+            "step": 100,
+            "checkpoint_dir": "gate_runs/dense_timing__T-full__april_august__seed0/checkpoint_weights/step00100",
+            "model_type": "full",
+            "label_template": "dense_timing__T-full__april_august__seed0"
+          },
+          {
+            "index": 11,
+            "step": 110,
+            "checkpoint_dir": "gate_runs/dense_timing__T-full__april_august__seed0/checkpoint_weights/step00110",
+            "model_type": "full",
+            "label_template": "dense_timing__T-full__april_august__seed0"
+          },
+          {
+            "index": 12,
+            "step": 120,
+            "checkpoint_dir": "gate_runs/dense_timing__T-full__april_august__seed0/checkpoint_weights/step00120",
+            "model_type": "full",
+            "label_template": "dense_timing__T-full__april_august__seed0"
+          },
+          {
+            "index": 13,
+            "step": 130,
+            "checkpoint_dir": "gate_runs/dense_timing__T-full__april_august__seed0/checkpoint_weights/step00130",
+            "model_type": "full",
+            "label_template": "dense_timing__T-full__april_august__seed0"
+          },
+          {
+            "index": 14,
+            "step": 140,
+            "checkpoint_dir": "gate_runs/dense_timing__T-full__april_august__seed0/checkpoint_weights/step00140",
+            "model_type": "full",
+            "label_template": "dense_timing__T-full__april_august__seed0"
+          },
+          {
+            "index": 15,
+            "step": 150,
+            "checkpoint_dir": "gate_runs/dense_timing__T-full__april_august__seed0/checkpoint_weights/step00150",
+            "model_type": "full",
+            "label_template": "dense_timing__T-full__april_august__seed0"
+          },
+          {
+            "index": 16,
+            "step": 160,
+            "checkpoint_dir": "gate_runs/dense_timing__T-full__april_august__seed0/checkpoint_weights/step00160",
+            "model_type": "full",
+            "label_template": "dense_timing__T-full__april_august__seed0"
+          },
+          {
+            "index": 17,
+            "step": 170,
+            "checkpoint_dir": "gate_runs/dense_timing__T-full__april_august__seed0/checkpoint_weights/step00170",
+            "model_type": "full",
+            "label_template": "dense_timing__T-full__april_august__seed0"
+          },
+          {
+            "index": 18,
+            "step": 180,
+            "checkpoint_dir": "gate_runs/dense_timing__T-full__april_august__seed0/checkpoint_weights/step00180",
+            "model_type": "full",
+            "label_template": "dense_timing__T-full__april_august__seed0"
+          },
+          {
+            "index": 19,
+            "step": 190,
+            "checkpoint_dir": "gate_runs/dense_timing__T-full__april_august__seed0/checkpoint_weights/step00190",
+            "model_type": "full",
+            "label_template": "dense_timing__T-full__april_august__seed0"
+          },
+          {
+            "index": 20,
+            "step": 200,
+            "checkpoint_dir": "gate_runs/dense_timing__T-full__april_august__seed0/checkpoint_weights/step00200",
+            "model_type": "full",
+            "label_template": "dense_timing__T-full__april_august__seed0"
+          }
+        ],
+        "smoke_test": false,
+        "config_ids": [
+          "sae_k48_owt",
+          "bsf3_l16_owt"
+        ]
+      }
+    },
+    {
+      "job_id": "P11_links__NC-true-full__months",
+      "resource": "gpu",
+      "typical_seconds": 2532.2,
+      "worst_case_seconds": 4020,
+      "usd_per_second": 0.00064472,
+      "typical_usd": 1.6325,
+      "worst_case_usd": 2.5918,
+      "job": {
+        "job_id": "P11_links__NC-true-full__months",
+        "block": "P11",
+        "operation": "p08_links",
+        "resource": "gpu",
+        "budget_item": "sae_bsf_dense",
+        "output_dir": "featurizers_gpt2_dense_prereg11",
+        "depends_on": [],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": null,
+        "links": [
+          {
+            "index": 1,
+            "step": 10,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-full__months__seed0/checkpoint_weights/step00010",
+            "model_type": "full",
+            "label_template": "dense_timing__NC-true-full__months__seed0"
+          },
+          {
+            "index": 2,
+            "step": 20,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-full__months__seed0/checkpoint_weights/step00020",
+            "model_type": "full",
+            "label_template": "dense_timing__NC-true-full__months__seed0"
+          },
+          {
+            "index": 3,
+            "step": 30,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-full__months__seed0/checkpoint_weights/step00030",
+            "model_type": "full",
+            "label_template": "dense_timing__NC-true-full__months__seed0"
+          },
+          {
+            "index": 4,
+            "step": 40,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-full__months__seed0/checkpoint_weights/step00040",
+            "model_type": "full",
+            "label_template": "dense_timing__NC-true-full__months__seed0"
+          },
+          {
+            "index": 5,
+            "step": 50,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-full__months__seed0/checkpoint_weights/step00050",
+            "model_type": "full",
+            "label_template": "dense_timing__NC-true-full__months__seed0"
+          },
+          {
+            "index": 6,
+            "step": 60,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-full__months__seed0/checkpoint_weights/step00060",
+            "model_type": "full",
+            "label_template": "dense_timing__NC-true-full__months__seed0"
+          },
+          {
+            "index": 7,
+            "step": 70,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-full__months__seed0/checkpoint_weights/step00070",
+            "model_type": "full",
+            "label_template": "dense_timing__NC-true-full__months__seed0"
+          },
+          {
+            "index": 8,
+            "step": 80,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-full__months__seed0/checkpoint_weights/step00080",
+            "model_type": "full",
+            "label_template": "dense_timing__NC-true-full__months__seed0"
+          },
+          {
+            "index": 9,
+            "step": 90,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-full__months__seed0/checkpoint_weights/step00090",
+            "model_type": "full",
+            "label_template": "dense_timing__NC-true-full__months__seed0"
+          },
+          {
+            "index": 10,
+            "step": 100,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-full__months__seed0/checkpoint_weights/step00100",
+            "model_type": "full",
+            "label_template": "dense_timing__NC-true-full__months__seed0"
+          },
+          {
+            "index": 11,
+            "step": 110,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-full__months__seed0/checkpoint_weights/step00110",
+            "model_type": "full",
+            "label_template": "dense_timing__NC-true-full__months__seed0"
+          },
+          {
+            "index": 12,
+            "step": 120,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-full__months__seed0/checkpoint_weights/step00120",
+            "model_type": "full",
+            "label_template": "dense_timing__NC-true-full__months__seed0"
+          },
+          {
+            "index": 13,
+            "step": 130,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-full__months__seed0/checkpoint_weights/step00130",
+            "model_type": "full",
+            "label_template": "dense_timing__NC-true-full__months__seed0"
+          },
+          {
+            "index": 14,
+            "step": 140,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-full__months__seed0/checkpoint_weights/step00140",
+            "model_type": "full",
+            "label_template": "dense_timing__NC-true-full__months__seed0"
+          },
+          {
+            "index": 15,
+            "step": 150,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-full__months__seed0/checkpoint_weights/step00150",
+            "model_type": "full",
+            "label_template": "dense_timing__NC-true-full__months__seed0"
+          },
+          {
+            "index": 16,
+            "step": 160,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-full__months__seed0/checkpoint_weights/step00160",
+            "model_type": "full",
+            "label_template": "dense_timing__NC-true-full__months__seed0"
+          },
+          {
+            "index": 17,
+            "step": 170,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-full__months__seed0/checkpoint_weights/step00170",
+            "model_type": "full",
+            "label_template": "dense_timing__NC-true-full__months__seed0"
+          },
+          {
+            "index": 18,
+            "step": 180,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-full__months__seed0/checkpoint_weights/step00180",
+            "model_type": "full",
+            "label_template": "dense_timing__NC-true-full__months__seed0"
+          },
+          {
+            "index": 19,
+            "step": 190,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-full__months__seed0/checkpoint_weights/step00190",
+            "model_type": "full",
+            "label_template": "dense_timing__NC-true-full__months__seed0"
+          },
+          {
+            "index": 20,
+            "step": 200,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-full__months__seed0/checkpoint_weights/step00200",
+            "model_type": "full",
+            "label_template": "dense_timing__NC-true-full__months__seed0"
+          }
+        ],
+        "smoke_test": false,
+        "config_ids": [
+          "sae_k48_owt",
+          "bsf3_l16_owt"
+        ]
+      }
+    },
+    {
+      "job_id": "P11_links__NC-true-lora64__months",
+      "resource": "gpu",
+      "typical_seconds": 2502.6,
+      "worst_case_seconds": 3960,
+      "usd_per_second": 0.00064472,
+      "typical_usd": 1.6135,
+      "worst_case_usd": 2.5531,
+      "job": {
+        "job_id": "P11_links__NC-true-lora64__months",
+        "block": "P11",
+        "operation": "p08_links",
+        "resource": "gpu",
+        "budget_item": "sae_bsf_dense",
+        "output_dir": "featurizers_gpt2_dense_prereg11",
+        "depends_on": [],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": null,
+        "links": [
+          {
+            "index": 1,
+            "step": 10,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-lora64__months__seed0/checkpoint_weights/step00010",
+            "model_type": "lora",
+            "label_template": "dense_timing__NC-true-lora64__months__seed0"
+          },
+          {
+            "index": 2,
+            "step": 20,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-lora64__months__seed0/checkpoint_weights/step00020",
+            "model_type": "lora",
+            "label_template": "dense_timing__NC-true-lora64__months__seed0"
+          },
+          {
+            "index": 3,
+            "step": 30,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-lora64__months__seed0/checkpoint_weights/step00030",
+            "model_type": "lora",
+            "label_template": "dense_timing__NC-true-lora64__months__seed0"
+          },
+          {
+            "index": 4,
+            "step": 40,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-lora64__months__seed0/checkpoint_weights/step00040",
+            "model_type": "lora",
+            "label_template": "dense_timing__NC-true-lora64__months__seed0"
+          },
+          {
+            "index": 5,
+            "step": 50,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-lora64__months__seed0/checkpoint_weights/step00050",
+            "model_type": "lora",
+            "label_template": "dense_timing__NC-true-lora64__months__seed0"
+          },
+          {
+            "index": 6,
+            "step": 60,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-lora64__months__seed0/checkpoint_weights/step00060",
+            "model_type": "lora",
+            "label_template": "dense_timing__NC-true-lora64__months__seed0"
+          },
+          {
+            "index": 7,
+            "step": 70,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-lora64__months__seed0/checkpoint_weights/step00070",
+            "model_type": "lora",
+            "label_template": "dense_timing__NC-true-lora64__months__seed0"
+          },
+          {
+            "index": 8,
+            "step": 80,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-lora64__months__seed0/checkpoint_weights/step00080",
+            "model_type": "lora",
+            "label_template": "dense_timing__NC-true-lora64__months__seed0"
+          },
+          {
+            "index": 9,
+            "step": 90,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-lora64__months__seed0/checkpoint_weights/step00090",
+            "model_type": "lora",
+            "label_template": "dense_timing__NC-true-lora64__months__seed0"
+          },
+          {
+            "index": 10,
+            "step": 100,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-lora64__months__seed0/checkpoint_weights/step00100",
+            "model_type": "lora",
+            "label_template": "dense_timing__NC-true-lora64__months__seed0"
+          },
+          {
+            "index": 11,
+            "step": 110,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-lora64__months__seed0/checkpoint_weights/step00110",
+            "model_type": "lora",
+            "label_template": "dense_timing__NC-true-lora64__months__seed0"
+          },
+          {
+            "index": 12,
+            "step": 120,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-lora64__months__seed0/checkpoint_weights/step00120",
+            "model_type": "lora",
+            "label_template": "dense_timing__NC-true-lora64__months__seed0"
+          },
+          {
+            "index": 13,
+            "step": 130,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-lora64__months__seed0/checkpoint_weights/step00130",
+            "model_type": "lora",
+            "label_template": "dense_timing__NC-true-lora64__months__seed0"
+          },
+          {
+            "index": 14,
+            "step": 140,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-lora64__months__seed0/checkpoint_weights/step00140",
+            "model_type": "lora",
+            "label_template": "dense_timing__NC-true-lora64__months__seed0"
+          },
+          {
+            "index": 15,
+            "step": 150,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-lora64__months__seed0/checkpoint_weights/step00150",
+            "model_type": "lora",
+            "label_template": "dense_timing__NC-true-lora64__months__seed0"
+          },
+          {
+            "index": 16,
+            "step": 160,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-lora64__months__seed0/checkpoint_weights/step00160",
+            "model_type": "lora",
+            "label_template": "dense_timing__NC-true-lora64__months__seed0"
+          },
+          {
+            "index": 17,
+            "step": 170,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-lora64__months__seed0/checkpoint_weights/step00170",
+            "model_type": "lora",
+            "label_template": "dense_timing__NC-true-lora64__months__seed0"
+          },
+          {
+            "index": 18,
+            "step": 180,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-lora64__months__seed0/checkpoint_weights/step00180",
+            "model_type": "lora",
+            "label_template": "dense_timing__NC-true-lora64__months__seed0"
+          },
+          {
+            "index": 19,
+            "step": 190,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-lora64__months__seed0/checkpoint_weights/step00190",
+            "model_type": "lora",
+            "label_template": "dense_timing__NC-true-lora64__months__seed0"
+          },
+          {
+            "index": 20,
+            "step": 200,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-lora64__months__seed0/checkpoint_weights/step00200",
+            "model_type": "lora",
+            "label_template": "dense_timing__NC-true-lora64__months__seed0"
+          }
+        ],
+        "smoke_test": false,
+        "config_ids": [
+          "sae_k48_owt",
+          "bsf3_l16_owt"
+        ]
+      }
+    },
+    {
+      "job_id": "P11_links__base_model",
+      "resource": "gpu",
+      "typical_seconds": 143.3,
+      "worst_case_seconds": 420,
+      "usd_per_second": 0.00064472,
+      "typical_usd": 0.0924,
+      "worst_case_usd": 0.2708,
+      "job": {
+        "job_id": "P11_links__base_model",
+        "block": "P11",
+        "operation": "p08_links",
+        "resource": "gpu",
+        "budget_item": "sae_bsf_dense",
+        "output_dir": "featurizers_gpt2_dense_prereg11",
+        "depends_on": [],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": null,
+        "links": [
+          {
+            "index": 1,
+            "step": 0,
+            "checkpoint_dir": null,
+            "model_type": "base",
+            "label_template": "base_model"
+          }
+        ],
+        "smoke_test": false,
+        "config_ids": [
+          "sae_k48_owt",
+          "bsf3_l16_owt"
+        ]
+      }
+    },
+    {
+      "job_id": "P11_swap__T-lora4__april_august",
+      "resource": "cpu",
+      "typical_seconds": 1824.1,
+      "worst_case_seconds": 2940,
+      "usd_per_second": 7.015999999999999e-05,
+      "typical_usd": 0.128,
+      "worst_case_usd": 0.2063,
+      "job": {
+        "job_id": "P11_swap__T-lora4__april_august",
+        "block": "P11",
+        "operation": "p08_swap",
+        "resource": "cpu",
+        "budget_item": "sae_bsf_dense",
+        "output_dir": "featurizers_gpt2_dense_prereg11",
+        "depends_on": [
+          "P11_links__T-lora4__april_august"
+        ],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": null,
+        "links": [
+          {
+            "index": 1,
+            "step": 10,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora4__april_august__seed0/checkpoint_weights/step00010",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora4__april_august__seed0"
+          },
+          {
+            "index": 2,
+            "step": 20,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora4__april_august__seed0/checkpoint_weights/step00020",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora4__april_august__seed0"
+          },
+          {
+            "index": 3,
+            "step": 30,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora4__april_august__seed0/checkpoint_weights/step00030",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora4__april_august__seed0"
+          },
+          {
+            "index": 4,
+            "step": 40,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora4__april_august__seed0/checkpoint_weights/step00040",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora4__april_august__seed0"
+          },
+          {
+            "index": 5,
+            "step": 50,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora4__april_august__seed0/checkpoint_weights/step00050",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora4__april_august__seed0"
+          },
+          {
+            "index": 6,
+            "step": 60,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora4__april_august__seed0/checkpoint_weights/step00060",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora4__april_august__seed0"
+          },
+          {
+            "index": 7,
+            "step": 70,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora4__april_august__seed0/checkpoint_weights/step00070",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora4__april_august__seed0"
+          },
+          {
+            "index": 8,
+            "step": 80,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora4__april_august__seed0/checkpoint_weights/step00080",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora4__april_august__seed0"
+          },
+          {
+            "index": 9,
+            "step": 90,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora4__april_august__seed0/checkpoint_weights/step00090",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora4__april_august__seed0"
+          },
+          {
+            "index": 10,
+            "step": 100,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora4__april_august__seed0/checkpoint_weights/step00100",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora4__april_august__seed0"
+          },
+          {
+            "index": 11,
+            "step": 110,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora4__april_august__seed0/checkpoint_weights/step00110",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora4__april_august__seed0"
+          },
+          {
+            "index": 12,
+            "step": 120,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora4__april_august__seed0/checkpoint_weights/step00120",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora4__april_august__seed0"
+          },
+          {
+            "index": 13,
+            "step": 130,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora4__april_august__seed0/checkpoint_weights/step00130",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora4__april_august__seed0"
+          },
+          {
+            "index": 14,
+            "step": 140,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora4__april_august__seed0/checkpoint_weights/step00140",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora4__april_august__seed0"
+          },
+          {
+            "index": 15,
+            "step": 150,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora4__april_august__seed0/checkpoint_weights/step00150",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora4__april_august__seed0"
+          },
+          {
+            "index": 16,
+            "step": 160,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora4__april_august__seed0/checkpoint_weights/step00160",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora4__april_august__seed0"
+          },
+          {
+            "index": 17,
+            "step": 170,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora4__april_august__seed0/checkpoint_weights/step00170",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora4__april_august__seed0"
+          },
+          {
+            "index": 18,
+            "step": 180,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora4__april_august__seed0/checkpoint_weights/step00180",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora4__april_august__seed0"
+          },
+          {
+            "index": 19,
+            "step": 190,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora4__april_august__seed0/checkpoint_weights/step00190",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora4__april_august__seed0"
+          },
+          {
+            "index": 20,
+            "step": 200,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora4__april_august__seed0/checkpoint_weights/step00200",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora4__april_august__seed0"
+          }
+        ],
+        "smoke_test": false,
+        "config_ids": [
+          "sae_k48_owt",
+          "bsf3_l16_owt"
+        ]
+      }
+    },
+    {
+      "job_id": "P11_swap__T-lora16__april_august",
+      "resource": "cpu",
+      "typical_seconds": 1824.1,
+      "worst_case_seconds": 2940,
+      "usd_per_second": 7.015999999999999e-05,
+      "typical_usd": 0.128,
+      "worst_case_usd": 0.2063,
+      "job": {
+        "job_id": "P11_swap__T-lora16__april_august",
+        "block": "P11",
+        "operation": "p08_swap",
+        "resource": "cpu",
+        "budget_item": "sae_bsf_dense",
+        "output_dir": "featurizers_gpt2_dense_prereg11",
+        "depends_on": [
+          "P11_links__T-lora16__april_august"
+        ],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": null,
+        "links": [
+          {
+            "index": 1,
+            "step": 10,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora16__april_august__seed0/checkpoint_weights/step00010",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 2,
+            "step": 20,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora16__april_august__seed0/checkpoint_weights/step00020",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 3,
+            "step": 30,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora16__april_august__seed0/checkpoint_weights/step00030",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 4,
+            "step": 40,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora16__april_august__seed0/checkpoint_weights/step00040",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 5,
+            "step": 50,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora16__april_august__seed0/checkpoint_weights/step00050",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 6,
+            "step": 60,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora16__april_august__seed0/checkpoint_weights/step00060",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 7,
+            "step": 70,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora16__april_august__seed0/checkpoint_weights/step00070",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 8,
+            "step": 80,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora16__april_august__seed0/checkpoint_weights/step00080",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 9,
+            "step": 90,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora16__april_august__seed0/checkpoint_weights/step00090",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 10,
+            "step": 100,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora16__april_august__seed0/checkpoint_weights/step00100",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 11,
+            "step": 110,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora16__april_august__seed0/checkpoint_weights/step00110",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 12,
+            "step": 120,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora16__april_august__seed0/checkpoint_weights/step00120",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 13,
+            "step": 130,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora16__april_august__seed0/checkpoint_weights/step00130",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 14,
+            "step": 140,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora16__april_august__seed0/checkpoint_weights/step00140",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 15,
+            "step": 150,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora16__april_august__seed0/checkpoint_weights/step00150",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 16,
+            "step": 160,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora16__april_august__seed0/checkpoint_weights/step00160",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 17,
+            "step": 170,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora16__april_august__seed0/checkpoint_weights/step00170",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 18,
+            "step": 180,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora16__april_august__seed0/checkpoint_weights/step00180",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 19,
+            "step": 190,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora16__april_august__seed0/checkpoint_weights/step00190",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora16__april_august__seed0"
+          },
+          {
+            "index": 20,
+            "step": 200,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora16__april_august__seed0/checkpoint_weights/step00200",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora16__april_august__seed0"
+          }
+        ],
+        "smoke_test": false,
+        "config_ids": [
+          "sae_k48_owt",
+          "bsf3_l16_owt"
+        ]
+      }
+    },
+    {
+      "job_id": "P11_swap__T-lora64__april_august",
+      "resource": "cpu",
+      "typical_seconds": 1824.1,
+      "worst_case_seconds": 2940,
+      "usd_per_second": 7.015999999999999e-05,
+      "typical_usd": 0.128,
+      "worst_case_usd": 0.2063,
+      "job": {
+        "job_id": "P11_swap__T-lora64__april_august",
+        "block": "P11",
+        "operation": "p08_swap",
+        "resource": "cpu",
+        "budget_item": "sae_bsf_dense",
+        "output_dir": "featurizers_gpt2_dense_prereg11",
+        "depends_on": [
+          "P11_links__T-lora64__april_august"
+        ],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": null,
+        "links": [
+          {
+            "index": 1,
+            "step": 10,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora64__april_august__seed0/checkpoint_weights/step00010",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora64__april_august__seed0"
+          },
+          {
+            "index": 2,
+            "step": 20,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora64__april_august__seed0/checkpoint_weights/step00020",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora64__april_august__seed0"
+          },
+          {
+            "index": 3,
+            "step": 30,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora64__april_august__seed0/checkpoint_weights/step00030",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora64__april_august__seed0"
+          },
+          {
+            "index": 4,
+            "step": 40,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora64__april_august__seed0/checkpoint_weights/step00040",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora64__april_august__seed0"
+          },
+          {
+            "index": 5,
+            "step": 50,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora64__april_august__seed0/checkpoint_weights/step00050",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora64__april_august__seed0"
+          },
+          {
+            "index": 6,
+            "step": 60,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora64__april_august__seed0/checkpoint_weights/step00060",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora64__april_august__seed0"
+          },
+          {
+            "index": 7,
+            "step": 70,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora64__april_august__seed0/checkpoint_weights/step00070",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora64__april_august__seed0"
+          },
+          {
+            "index": 8,
+            "step": 80,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora64__april_august__seed0/checkpoint_weights/step00080",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora64__april_august__seed0"
+          },
+          {
+            "index": 9,
+            "step": 90,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora64__april_august__seed0/checkpoint_weights/step00090",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora64__april_august__seed0"
+          },
+          {
+            "index": 10,
+            "step": 100,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora64__april_august__seed0/checkpoint_weights/step00100",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora64__april_august__seed0"
+          },
+          {
+            "index": 11,
+            "step": 110,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora64__april_august__seed0/checkpoint_weights/step00110",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora64__april_august__seed0"
+          },
+          {
+            "index": 12,
+            "step": 120,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora64__april_august__seed0/checkpoint_weights/step00120",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora64__april_august__seed0"
+          },
+          {
+            "index": 13,
+            "step": 130,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora64__april_august__seed0/checkpoint_weights/step00130",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora64__april_august__seed0"
+          },
+          {
+            "index": 14,
+            "step": 140,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora64__april_august__seed0/checkpoint_weights/step00140",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora64__april_august__seed0"
+          },
+          {
+            "index": 15,
+            "step": 150,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora64__april_august__seed0/checkpoint_weights/step00150",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora64__april_august__seed0"
+          },
+          {
+            "index": 16,
+            "step": 160,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora64__april_august__seed0/checkpoint_weights/step00160",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora64__april_august__seed0"
+          },
+          {
+            "index": 17,
+            "step": 170,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora64__april_august__seed0/checkpoint_weights/step00170",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora64__april_august__seed0"
+          },
+          {
+            "index": 18,
+            "step": 180,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora64__april_august__seed0/checkpoint_weights/step00180",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora64__april_august__seed0"
+          },
+          {
+            "index": 19,
+            "step": 190,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora64__april_august__seed0/checkpoint_weights/step00190",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora64__april_august__seed0"
+          },
+          {
+            "index": 20,
+            "step": 200,
+            "checkpoint_dir": "gate_runs/dense_timing__T-lora64__april_august__seed0/checkpoint_weights/step00200",
+            "model_type": "lora",
+            "label_template": "dense_timing__T-lora64__april_august__seed0"
+          }
+        ],
+        "smoke_test": false,
+        "config_ids": [
+          "sae_k48_owt",
+          "bsf3_l16_owt"
+        ]
+      }
+    },
+    {
+      "job_id": "P11_swap__T-full__april_august",
+      "resource": "cpu",
+      "typical_seconds": 1866.0,
+      "worst_case_seconds": 3000,
+      "usd_per_second": 7.015999999999999e-05,
+      "typical_usd": 0.1309,
+      "worst_case_usd": 0.2105,
+      "job": {
+        "job_id": "P11_swap__T-full__april_august",
+        "block": "P11",
+        "operation": "p08_swap",
+        "resource": "cpu",
+        "budget_item": "sae_bsf_dense",
+        "output_dir": "featurizers_gpt2_dense_prereg11",
+        "depends_on": [
+          "P11_links__T-full__april_august"
+        ],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": null,
+        "links": [
+          {
+            "index": 1,
+            "step": 10,
+            "checkpoint_dir": "gate_runs/dense_timing__T-full__april_august__seed0/checkpoint_weights/step00010",
+            "model_type": "full",
+            "label_template": "dense_timing__T-full__april_august__seed0"
+          },
+          {
+            "index": 2,
+            "step": 20,
+            "checkpoint_dir": "gate_runs/dense_timing__T-full__april_august__seed0/checkpoint_weights/step00020",
+            "model_type": "full",
+            "label_template": "dense_timing__T-full__april_august__seed0"
+          },
+          {
+            "index": 3,
+            "step": 30,
+            "checkpoint_dir": "gate_runs/dense_timing__T-full__april_august__seed0/checkpoint_weights/step00030",
+            "model_type": "full",
+            "label_template": "dense_timing__T-full__april_august__seed0"
+          },
+          {
+            "index": 4,
+            "step": 40,
+            "checkpoint_dir": "gate_runs/dense_timing__T-full__april_august__seed0/checkpoint_weights/step00040",
+            "model_type": "full",
+            "label_template": "dense_timing__T-full__april_august__seed0"
+          },
+          {
+            "index": 5,
+            "step": 50,
+            "checkpoint_dir": "gate_runs/dense_timing__T-full__april_august__seed0/checkpoint_weights/step00050",
+            "model_type": "full",
+            "label_template": "dense_timing__T-full__april_august__seed0"
+          },
+          {
+            "index": 6,
+            "step": 60,
+            "checkpoint_dir": "gate_runs/dense_timing__T-full__april_august__seed0/checkpoint_weights/step00060",
+            "model_type": "full",
+            "label_template": "dense_timing__T-full__april_august__seed0"
+          },
+          {
+            "index": 7,
+            "step": 70,
+            "checkpoint_dir": "gate_runs/dense_timing__T-full__april_august__seed0/checkpoint_weights/step00070",
+            "model_type": "full",
+            "label_template": "dense_timing__T-full__april_august__seed0"
+          },
+          {
+            "index": 8,
+            "step": 80,
+            "checkpoint_dir": "gate_runs/dense_timing__T-full__april_august__seed0/checkpoint_weights/step00080",
+            "model_type": "full",
+            "label_template": "dense_timing__T-full__april_august__seed0"
+          },
+          {
+            "index": 9,
+            "step": 90,
+            "checkpoint_dir": "gate_runs/dense_timing__T-full__april_august__seed0/checkpoint_weights/step00090",
+            "model_type": "full",
+            "label_template": "dense_timing__T-full__april_august__seed0"
+          },
+          {
+            "index": 10,
+            "step": 100,
+            "checkpoint_dir": "gate_runs/dense_timing__T-full__april_august__seed0/checkpoint_weights/step00100",
+            "model_type": "full",
+            "label_template": "dense_timing__T-full__april_august__seed0"
+          },
+          {
+            "index": 11,
+            "step": 110,
+            "checkpoint_dir": "gate_runs/dense_timing__T-full__april_august__seed0/checkpoint_weights/step00110",
+            "model_type": "full",
+            "label_template": "dense_timing__T-full__april_august__seed0"
+          },
+          {
+            "index": 12,
+            "step": 120,
+            "checkpoint_dir": "gate_runs/dense_timing__T-full__april_august__seed0/checkpoint_weights/step00120",
+            "model_type": "full",
+            "label_template": "dense_timing__T-full__april_august__seed0"
+          },
+          {
+            "index": 13,
+            "step": 130,
+            "checkpoint_dir": "gate_runs/dense_timing__T-full__april_august__seed0/checkpoint_weights/step00130",
+            "model_type": "full",
+            "label_template": "dense_timing__T-full__april_august__seed0"
+          },
+          {
+            "index": 14,
+            "step": 140,
+            "checkpoint_dir": "gate_runs/dense_timing__T-full__april_august__seed0/checkpoint_weights/step00140",
+            "model_type": "full",
+            "label_template": "dense_timing__T-full__april_august__seed0"
+          },
+          {
+            "index": 15,
+            "step": 150,
+            "checkpoint_dir": "gate_runs/dense_timing__T-full__april_august__seed0/checkpoint_weights/step00150",
+            "model_type": "full",
+            "label_template": "dense_timing__T-full__april_august__seed0"
+          },
+          {
+            "index": 16,
+            "step": 160,
+            "checkpoint_dir": "gate_runs/dense_timing__T-full__april_august__seed0/checkpoint_weights/step00160",
+            "model_type": "full",
+            "label_template": "dense_timing__T-full__april_august__seed0"
+          },
+          {
+            "index": 17,
+            "step": 170,
+            "checkpoint_dir": "gate_runs/dense_timing__T-full__april_august__seed0/checkpoint_weights/step00170",
+            "model_type": "full",
+            "label_template": "dense_timing__T-full__april_august__seed0"
+          },
+          {
+            "index": 18,
+            "step": 180,
+            "checkpoint_dir": "gate_runs/dense_timing__T-full__april_august__seed0/checkpoint_weights/step00180",
+            "model_type": "full",
+            "label_template": "dense_timing__T-full__april_august__seed0"
+          },
+          {
+            "index": 19,
+            "step": 190,
+            "checkpoint_dir": "gate_runs/dense_timing__T-full__april_august__seed0/checkpoint_weights/step00190",
+            "model_type": "full",
+            "label_template": "dense_timing__T-full__april_august__seed0"
+          },
+          {
+            "index": 20,
+            "step": 200,
+            "checkpoint_dir": "gate_runs/dense_timing__T-full__april_august__seed0/checkpoint_weights/step00200",
+            "model_type": "full",
+            "label_template": "dense_timing__T-full__april_august__seed0"
+          }
+        ],
+        "smoke_test": false,
+        "config_ids": [
+          "sae_k48_owt",
+          "bsf3_l16_owt"
+        ]
+      }
+    },
+    {
+      "job_id": "P11_swap__NC-true-full__months",
+      "resource": "cpu",
+      "typical_seconds": 1866.0,
+      "worst_case_seconds": 3000,
+      "usd_per_second": 7.015999999999999e-05,
+      "typical_usd": 0.1309,
+      "worst_case_usd": 0.2105,
+      "job": {
+        "job_id": "P11_swap__NC-true-full__months",
+        "block": "P11",
+        "operation": "p08_swap",
+        "resource": "cpu",
+        "budget_item": "sae_bsf_dense",
+        "output_dir": "featurizers_gpt2_dense_prereg11",
+        "depends_on": [
+          "P11_links__NC-true-full__months"
+        ],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": null,
+        "links": [
+          {
+            "index": 1,
+            "step": 10,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-full__months__seed0/checkpoint_weights/step00010",
+            "model_type": "full",
+            "label_template": "dense_timing__NC-true-full__months__seed0"
+          },
+          {
+            "index": 2,
+            "step": 20,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-full__months__seed0/checkpoint_weights/step00020",
+            "model_type": "full",
+            "label_template": "dense_timing__NC-true-full__months__seed0"
+          },
+          {
+            "index": 3,
+            "step": 30,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-full__months__seed0/checkpoint_weights/step00030",
+            "model_type": "full",
+            "label_template": "dense_timing__NC-true-full__months__seed0"
+          },
+          {
+            "index": 4,
+            "step": 40,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-full__months__seed0/checkpoint_weights/step00040",
+            "model_type": "full",
+            "label_template": "dense_timing__NC-true-full__months__seed0"
+          },
+          {
+            "index": 5,
+            "step": 50,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-full__months__seed0/checkpoint_weights/step00050",
+            "model_type": "full",
+            "label_template": "dense_timing__NC-true-full__months__seed0"
+          },
+          {
+            "index": 6,
+            "step": 60,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-full__months__seed0/checkpoint_weights/step00060",
+            "model_type": "full",
+            "label_template": "dense_timing__NC-true-full__months__seed0"
+          },
+          {
+            "index": 7,
+            "step": 70,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-full__months__seed0/checkpoint_weights/step00070",
+            "model_type": "full",
+            "label_template": "dense_timing__NC-true-full__months__seed0"
+          },
+          {
+            "index": 8,
+            "step": 80,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-full__months__seed0/checkpoint_weights/step00080",
+            "model_type": "full",
+            "label_template": "dense_timing__NC-true-full__months__seed0"
+          },
+          {
+            "index": 9,
+            "step": 90,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-full__months__seed0/checkpoint_weights/step00090",
+            "model_type": "full",
+            "label_template": "dense_timing__NC-true-full__months__seed0"
+          },
+          {
+            "index": 10,
+            "step": 100,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-full__months__seed0/checkpoint_weights/step00100",
+            "model_type": "full",
+            "label_template": "dense_timing__NC-true-full__months__seed0"
+          },
+          {
+            "index": 11,
+            "step": 110,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-full__months__seed0/checkpoint_weights/step00110",
+            "model_type": "full",
+            "label_template": "dense_timing__NC-true-full__months__seed0"
+          },
+          {
+            "index": 12,
+            "step": 120,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-full__months__seed0/checkpoint_weights/step00120",
+            "model_type": "full",
+            "label_template": "dense_timing__NC-true-full__months__seed0"
+          },
+          {
+            "index": 13,
+            "step": 130,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-full__months__seed0/checkpoint_weights/step00130",
+            "model_type": "full",
+            "label_template": "dense_timing__NC-true-full__months__seed0"
+          },
+          {
+            "index": 14,
+            "step": 140,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-full__months__seed0/checkpoint_weights/step00140",
+            "model_type": "full",
+            "label_template": "dense_timing__NC-true-full__months__seed0"
+          },
+          {
+            "index": 15,
+            "step": 150,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-full__months__seed0/checkpoint_weights/step00150",
+            "model_type": "full",
+            "label_template": "dense_timing__NC-true-full__months__seed0"
+          },
+          {
+            "index": 16,
+            "step": 160,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-full__months__seed0/checkpoint_weights/step00160",
+            "model_type": "full",
+            "label_template": "dense_timing__NC-true-full__months__seed0"
+          },
+          {
+            "index": 17,
+            "step": 170,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-full__months__seed0/checkpoint_weights/step00170",
+            "model_type": "full",
+            "label_template": "dense_timing__NC-true-full__months__seed0"
+          },
+          {
+            "index": 18,
+            "step": 180,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-full__months__seed0/checkpoint_weights/step00180",
+            "model_type": "full",
+            "label_template": "dense_timing__NC-true-full__months__seed0"
+          },
+          {
+            "index": 19,
+            "step": 190,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-full__months__seed0/checkpoint_weights/step00190",
+            "model_type": "full",
+            "label_template": "dense_timing__NC-true-full__months__seed0"
+          },
+          {
+            "index": 20,
+            "step": 200,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-full__months__seed0/checkpoint_weights/step00200",
+            "model_type": "full",
+            "label_template": "dense_timing__NC-true-full__months__seed0"
+          }
+        ],
+        "smoke_test": false,
+        "config_ids": [
+          "sae_k48_owt",
+          "bsf3_l16_owt"
+        ]
+      }
+    },
+    {
+      "job_id": "P11_swap__NC-true-lora64__months",
+      "resource": "cpu",
+      "typical_seconds": 1824.1,
+      "worst_case_seconds": 2940,
+      "usd_per_second": 7.015999999999999e-05,
+      "typical_usd": 0.128,
+      "worst_case_usd": 0.2063,
+      "job": {
+        "job_id": "P11_swap__NC-true-lora64__months",
+        "block": "P11",
+        "operation": "p08_swap",
+        "resource": "cpu",
+        "budget_item": "sae_bsf_dense",
+        "output_dir": "featurizers_gpt2_dense_prereg11",
+        "depends_on": [
+          "P11_links__NC-true-lora64__months"
+        ],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": null,
+        "links": [
+          {
+            "index": 1,
+            "step": 10,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-lora64__months__seed0/checkpoint_weights/step00010",
+            "model_type": "lora",
+            "label_template": "dense_timing__NC-true-lora64__months__seed0"
+          },
+          {
+            "index": 2,
+            "step": 20,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-lora64__months__seed0/checkpoint_weights/step00020",
+            "model_type": "lora",
+            "label_template": "dense_timing__NC-true-lora64__months__seed0"
+          },
+          {
+            "index": 3,
+            "step": 30,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-lora64__months__seed0/checkpoint_weights/step00030",
+            "model_type": "lora",
+            "label_template": "dense_timing__NC-true-lora64__months__seed0"
+          },
+          {
+            "index": 4,
+            "step": 40,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-lora64__months__seed0/checkpoint_weights/step00040",
+            "model_type": "lora",
+            "label_template": "dense_timing__NC-true-lora64__months__seed0"
+          },
+          {
+            "index": 5,
+            "step": 50,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-lora64__months__seed0/checkpoint_weights/step00050",
+            "model_type": "lora",
+            "label_template": "dense_timing__NC-true-lora64__months__seed0"
+          },
+          {
+            "index": 6,
+            "step": 60,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-lora64__months__seed0/checkpoint_weights/step00060",
+            "model_type": "lora",
+            "label_template": "dense_timing__NC-true-lora64__months__seed0"
+          },
+          {
+            "index": 7,
+            "step": 70,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-lora64__months__seed0/checkpoint_weights/step00070",
+            "model_type": "lora",
+            "label_template": "dense_timing__NC-true-lora64__months__seed0"
+          },
+          {
+            "index": 8,
+            "step": 80,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-lora64__months__seed0/checkpoint_weights/step00080",
+            "model_type": "lora",
+            "label_template": "dense_timing__NC-true-lora64__months__seed0"
+          },
+          {
+            "index": 9,
+            "step": 90,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-lora64__months__seed0/checkpoint_weights/step00090",
+            "model_type": "lora",
+            "label_template": "dense_timing__NC-true-lora64__months__seed0"
+          },
+          {
+            "index": 10,
+            "step": 100,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-lora64__months__seed0/checkpoint_weights/step00100",
+            "model_type": "lora",
+            "label_template": "dense_timing__NC-true-lora64__months__seed0"
+          },
+          {
+            "index": 11,
+            "step": 110,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-lora64__months__seed0/checkpoint_weights/step00110",
+            "model_type": "lora",
+            "label_template": "dense_timing__NC-true-lora64__months__seed0"
+          },
+          {
+            "index": 12,
+            "step": 120,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-lora64__months__seed0/checkpoint_weights/step00120",
+            "model_type": "lora",
+            "label_template": "dense_timing__NC-true-lora64__months__seed0"
+          },
+          {
+            "index": 13,
+            "step": 130,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-lora64__months__seed0/checkpoint_weights/step00130",
+            "model_type": "lora",
+            "label_template": "dense_timing__NC-true-lora64__months__seed0"
+          },
+          {
+            "index": 14,
+            "step": 140,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-lora64__months__seed0/checkpoint_weights/step00140",
+            "model_type": "lora",
+            "label_template": "dense_timing__NC-true-lora64__months__seed0"
+          },
+          {
+            "index": 15,
+            "step": 150,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-lora64__months__seed0/checkpoint_weights/step00150",
+            "model_type": "lora",
+            "label_template": "dense_timing__NC-true-lora64__months__seed0"
+          },
+          {
+            "index": 16,
+            "step": 160,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-lora64__months__seed0/checkpoint_weights/step00160",
+            "model_type": "lora",
+            "label_template": "dense_timing__NC-true-lora64__months__seed0"
+          },
+          {
+            "index": 17,
+            "step": 170,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-lora64__months__seed0/checkpoint_weights/step00170",
+            "model_type": "lora",
+            "label_template": "dense_timing__NC-true-lora64__months__seed0"
+          },
+          {
+            "index": 18,
+            "step": 180,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-lora64__months__seed0/checkpoint_weights/step00180",
+            "model_type": "lora",
+            "label_template": "dense_timing__NC-true-lora64__months__seed0"
+          },
+          {
+            "index": 19,
+            "step": 190,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-lora64__months__seed0/checkpoint_weights/step00190",
+            "model_type": "lora",
+            "label_template": "dense_timing__NC-true-lora64__months__seed0"
+          },
+          {
+            "index": 20,
+            "step": 200,
+            "checkpoint_dir": "gate_runs/dense_timing__NC-true-lora64__months__seed0/checkpoint_weights/step00200",
+            "model_type": "lora",
+            "label_template": "dense_timing__NC-true-lora64__months__seed0"
+          }
+        ],
+        "smoke_test": false,
+        "config_ids": [
+          "sae_k48_owt",
+          "bsf3_l16_owt"
+        ]
+      }
+    },
+    {
+      "job_id": "P11_swap__base_model",
+      "resource": "cpu",
+      "typical_seconds": 117.6,
+      "worst_case_seconds": 360,
+      "usd_per_second": 7.015999999999999e-05,
+      "typical_usd": 0.0082,
+      "worst_case_usd": 0.0253,
+      "job": {
+        "job_id": "P11_swap__base_model",
+        "block": "P11",
+        "operation": "p08_swap",
+        "resource": "cpu",
+        "budget_item": "sae_bsf_dense",
+        "output_dir": "featurizers_gpt2_dense_prereg11",
+        "depends_on": [
+          "P11_links__base_model"
+        ],
+        "seeds": [],
+        "active_blocks_grid": [
+          8,
+          16,
+          32
+        ],
+        "gate_run": null,
+        "links": [
+          {
+            "index": 1,
+            "step": 0,
+            "checkpoint_dir": null,
+            "model_type": "base",
+            "label_template": "base_model"
+          }
+        ],
+        "smoke_test": false,
+        "config_ids": [
+          "sae_k48_owt",
+          "bsf3_l16_owt"
+        ]
+      }
+    }
+  ],
+  "status": "launching"
+}

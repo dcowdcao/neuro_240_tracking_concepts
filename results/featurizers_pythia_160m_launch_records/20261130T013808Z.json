@@ -1,0 +1,78 @@
+{
+  "app": "neuro240-pythia-featurizers",
+  "smoke_test": false,
+  "jobs": [
+    "P1_sweep"
+  ],
+  "waves": [
+    [
+      "P1_sweep"
+    ]
+  ],
+  "results_volume": "neuro240-results",
+  "output_dir": "featurizers_pythia_160m",
+  "budget_item": "pythia_sae_bsf",
+  "estimated_worst_case_total_usd": 3.25,
+  "estimated_typical_total_usd": 2.06,
+  "confirm_estimate_usd": 3.25,
+  "timing_source": "MEASURED on GPT-2 small: results/featurizers_gpt2_timing/timing_run.json",
+  "estimates": [
+    {
+      "job_id": "P1_sweep",
+      "resource": "gpu",
+      "typical_seconds": 3177.583194251744,
+      "worst_case_seconds": 4954,
+      "typical_usd": 2.0486514369979845,
+      "worst_case_usd": 3.19394288,
+      "container_calls": 1
+    },
+    {
+      "job_id": "METRICS",
+      "resource": "cpu",
+      "typical_seconds": 210.0,
+      "worst_case_seconds": 1320,
+      "typical_usd": 0.0082992,
+      "worst_case_usd": 0.0521664,
+      "container_calls": 1
+    }
+  ],
+  "containers": {
+    "gpu": {
+      "gpu": "A100-40GB",
+      "cpu_cores": 2.0,
+      "memory_gib": 16
+    },
+    "cpu": {
+      "cpu_cores": 2.0,
+      "memory_gib": 6
+    }
+  },
+  "git_commit": "0b67c2c33845c20dfb0c898d8cfa35b29e873871",
+  "provenance": {
+    "git_commit": "0b67c2c33845c20dfb0c898d8cfa35b29e873871",
+    "git_branch": "gating-and-setup",
+    "git_tree_dirty": false,
+    "git_dirty_paths": [],
+    "git_untracked_paths": [
+      "results/featurizers_pythia_160m_launch_records/P1_sweep_launch.log",
+      "results/manifold_trajectories/pythia_160m_pretraining_calendar_circles_SMOKE_TEST/"
+    ],
+    "utc_timestamp": "2026-11-30T01:37:48+00:00",
+    "python_version": "3.11.14",
+    "platform": "macOS-15.3.1-arm64-arm-64bit"
+  },
+  "status": "finished",
+  "results": [
+    {
+      "job_id": "P1_sweep",
+      "status": "completed",
+      "num_fits": 6,
+      "text_source": "openwebtext",
+      "wall_clock_seconds": 2545.69730424881,
+      "metric_call_ids": [
+        "fc-01M8N429PXN7X75MTPKV54JBRG"
+      ]
+    }
+  ],
+  "finished_utc": "2026-11-30T02:28:10+00:00"
+}

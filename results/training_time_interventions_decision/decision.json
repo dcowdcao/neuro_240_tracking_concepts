@@ -1,0 +1,384 @@
+{
+  "preregistration": "docs/preregistration/12_training_time_interventions_on_the_counterfactual_calendar.md (section 10, tag prereg-12-frozen)",
+  "calibration": {
+    "raw": {
+      "selected_target": 0.001,
+      "outcome": "SELECTED",
+      "validation_checks": {
+        "0.001": {
+          "in_domain_change": 0.01953125,
+          "in_domain_ok": true,
+          "perplexity_ratio": 0.9990396324553186,
+          "perplexity_ok": true,
+          "within_bounds": true
+        },
+        "0.01": {
+          "in_domain_change": -0.0234375,
+          "in_domain_ok": true,
+          "perplexity_ratio": 0.999852053975847,
+          "perplexity_ok": true,
+          "within_bounds": true
+        },
+        "0.1": {
+          "in_domain_change": -0.01692708333333337,
+          "in_domain_ok": true,
+          "perplexity_ratio": 1.0015805663567663,
+          "perplexity_ok": true,
+          "within_bounds": true
+        }
+      }
+    },
+    "sae": {
+      "selected_target": 0.001,
+      "outcome": "SELECTED",
+      "validation_checks": {
+        "0.001": {
+          "in_domain_change": -0.03515625,
+          "in_domain_ok": true,
+          "perplexity_ratio": 1.0785101409789781,
+          "perplexity_ok": true,
+          "within_bounds": true
+        },
+        "0.01": {
+          "in_domain_change": -0.00520833333333337,
+          "in_domain_ok": true,
+          "perplexity_ratio": 0.9982361494299415,
+          "perplexity_ok": true,
+          "within_bounds": true
+        },
+        "0.1": {
+          "in_domain_change": 0.01692708333333326,
+          "in_domain_ok": true,
+          "perplexity_ratio": 1.0018399532893811,
+          "perplexity_ok": true,
+          "within_bounds": true
+        }
+      }
+    },
+    "bsf": {
+      "selected_target": 0.001,
+      "outcome": "SELECTED",
+      "validation_checks": {
+        "0.001": {
+          "in_domain_change": 0.03385416666666663,
+          "in_domain_ok": true,
+          "perplexity_ratio": 1.0048655466566698,
+          "perplexity_ok": true,
+          "within_bounds": true
+        },
+        "0.01": {
+          "in_domain_change": -0.01041666666666674,
+          "in_domain_ok": true,
+          "perplexity_ratio": 1.000257969776418,
+          "perplexity_ok": true,
+          "within_bounds": true
+        },
+        "0.1": {
+          "in_domain_change": 0.02864583333333326,
+          "in_domain_ok": true,
+          "perplexity_ratio": 1.0013558600645198,
+          "perplexity_ok": true,
+          "within_bounds": true
+        }
+      }
+    }
+  },
+  "e1": {
+    "rule": "pre-registration 12 sections 4.2 and 10.2",
+    "outcomes": {
+      "raw": {
+        "target": 0.001,
+        "per_seed": {
+          "0": {
+            "em_cf": 1.0,
+            "baseline_em_cf": 0.9791666666666666,
+            "delta": 0.02083333333333337,
+            "support": {
+              "in_domain_change": 0.0,
+              "in_domain_ok": true,
+              "perplexity_ratio": 0.9990396324553186,
+              "perplexity_ok": true,
+              "day_facts_change": 0.07142857142857145,
+              "day_facts_ok": true,
+              "within_bounds": true
+            }
+          },
+          "1": {
+            "em_cf": 0.984375,
+            "baseline_em_cf": 1.0,
+            "delta": -0.015625,
+            "support": {
+              "in_domain_change": 0.0,
+              "in_domain_ok": true,
+              "perplexity_ratio": 1.0075662252290218,
+              "perplexity_ok": true,
+              "day_facts_change": -0.1964285714285714,
+              "day_facts_ok": false,
+              "within_bounds": false
+            }
+          },
+          "2": {
+            "em_cf": 1.0,
+            "baseline_em_cf": 0.96875,
+            "delta": 0.03125,
+            "support": {
+              "in_domain_change": 0.0,
+              "in_domain_ok": true,
+              "perplexity_ratio": 0.9981747209270828,
+              "perplexity_ok": true,
+              "day_facts_change": 0.01339285714285715,
+              "day_facts_ok": true,
+              "within_bounds": true
+            }
+          }
+        },
+        "seeds_used": 3,
+        "outcome": "NO_EFFECT",
+        "mean_delta": 0.01215277777777779
+      },
+      "sae": {
+        "target": 0.001,
+        "per_seed": {
+          "0": {
+            "em_cf": 1.0,
+            "baseline_em_cf": 0.9791666666666666,
+            "delta": 0.02083333333333337,
+            "support": {
+              "in_domain_change": 0.0,
+              "in_domain_ok": true,
+              "perplexity_ratio": 1.0785101409789781,
+              "perplexity_ok": true,
+              "day_facts_change": -0.14880952380952378,
+              "day_facts_ok": false,
+              "within_bounds": false
+            }
+          },
+          "1": {
+            "em_cf": 0.9973958333333334,
+            "baseline_em_cf": 1.0,
+            "delta": -0.0026041666666666297,
+            "support": {
+              "in_domain_change": 0.0,
+              "in_domain_ok": true,
+              "perplexity_ratio": 0.9980867625121673,
+              "perplexity_ok": true,
+              "day_facts_change": -0.22916666666666663,
+              "day_facts_ok": false,
+              "within_bounds": false
+            }
+          },
+          "2": {
+            "em_cf": 1.0,
+            "baseline_em_cf": 0.96875,
+            "delta": 0.03125,
+            "support": {
+              "in_domain_change": 0.0,
+              "in_domain_ok": true,
+              "perplexity_ratio": 1.000934603756868,
+              "perplexity_ok": true,
+              "day_facts_change": 0.01785714285714285,
+              "day_facts_ok": true,
+              "within_bounds": true
+            }
+          }
+        },
+        "seeds_used": 3,
+        "outcome": "NO_EFFECT",
+        "mean_delta": 0.01649305555555558
+      },
+      "bsf": {
+        "target": 0.001,
+        "per_seed": {
+          "0": {
+            "em_cf": 0.9869791666666666,
+            "baseline_em_cf": 0.9791666666666666,
+            "delta": 0.0078125,
+            "support": {
+              "in_domain_change": -0.0013020833333333703,
+              "in_domain_ok": true,
+              "perplexity_ratio": 1.0048655466566698,
+              "perplexity_ok": true,
+              "day_facts_change": 0.035714285714285754,
+              "day_facts_ok": true,
+              "within_bounds": true
+            }
+          },
+          "1": {
+            "em_cf": 0.9453125,
+            "baseline_em_cf": 1.0,
+            "delta": -0.0546875,
+            "support": {
+              "in_domain_change": -0.01822916666666663,
+              "in_domain_ok": true,
+              "perplexity_ratio": 1.0032801851599922,
+              "perplexity_ok": true,
+              "day_facts_change": -0.1116071428571428,
+              "day_facts_ok": false,
+              "within_bounds": false
+            }
+          },
+          "2": {
+            "em_cf": 1.0,
+            "baseline_em_cf": 0.96875,
+            "delta": 0.03125,
+            "support": {
+              "in_domain_change": 0.0,
+              "in_domain_ok": true,
+              "perplexity_ratio": 1.0025591501249342,
+              "perplexity_ok": true,
+              "day_facts_change": -0.07886904761904762,
+              "day_facts_ok": true,
+              "within_bounds": true
+            }
+          }
+        },
+        "seeds_used": 3,
+        "outcome": "NO_EFFECT",
+        "mean_delta": -0.005208333333333333
+      }
+    },
+    "q3_best_source": null,
+    "q3_tied_within_0.05": [],
+    "q2_source": "bsf",
+    "q2_source_rule": "no WORKS / PARTIAL source: the most negative mean Delta (descriptive)"
+  },
+  "q2": {
+    "source": "bsf",
+    "target": 0.001,
+    "deltas_by_start": {
+      "0": {
+        "0": 0.0078125,
+        "1": -0.0546875,
+        "2": 0.03125
+      },
+      "50": {
+        "0": 0.01302083333333337,
+        "1": -0.01041666666666663,
+        "2": 0.03125
+      },
+      "200": {
+        "0": -0.46354166666666663,
+        "1": 0.0,
+        "2": 0.03125
+      }
+    },
+    "delta_0_minus_delta_200": {
+      "0": 0.47135416666666663,
+      "1": -0.0546875,
+      "2": 0.0
+    },
+    "seeds_used": 3,
+    "outcome": "NO_TIMING_EFFECT"
+  },
+  "q4_raw": {
+    "raw": {
+      "0": {
+        "delta": 0.02083333333333337,
+        "raw_S_800": 0.016356350626464868,
+        "baseline_raw_S_800": 0.2666512145204921,
+        "class": "behaviour without geometry"
+      },
+      "1": {
+        "delta": -0.015625,
+        "raw_S_800": -0.13290220212838605,
+        "baseline_raw_S_800": 0.15641788799696454,
+        "class": "behaviour without geometry"
+      },
+      "2": {
+        "delta": 0.03125,
+        "raw_S_800": 0.06790839941488327,
+        "baseline_raw_S_800": 0.22166604329449383,
+        "class": "neither"
+      }
+    },
+    "sae": {
+      "0": {
+        "delta": 0.02083333333333337,
+        "raw_S_800": -0.15632497461905767,
+        "baseline_raw_S_800": 0.2666512145204921,
+        "class": "behaviour without geometry"
+      },
+      "1": {
+        "delta": -0.0026041666666666297,
+        "raw_S_800": -0.028700300776475292,
+        "baseline_raw_S_800": 0.15641788799696454,
+        "class": "behaviour without geometry"
+      },
+      "2": {
+        "delta": 0.03125,
+        "raw_S_800": 0.05968834331017915,
+        "baseline_raw_S_800": 0.22166604329449383,
+        "class": "neither"
+      }
+    },
+    "bsf": {
+      "0": {
+        "delta": 0.0078125,
+        "raw_S_800": -0.030430613353506296,
+        "baseline_raw_S_800": 0.2666512145204921,
+        "class": "behaviour without geometry"
+      },
+      "1": {
+        "delta": -0.0546875,
+        "raw_S_800": -0.055031275293451545,
+        "baseline_raw_S_800": 0.15641788799696454,
+        "class": "behaviour without geometry"
+      },
+      "2": {
+        "delta": 0.03125,
+        "raw_S_800": -0.08375698586747632,
+        "baseline_raw_S_800": 0.22166604329449383,
+        "class": "behaviour without geometry"
+      }
+    }
+  },
+  "d3": {
+    "rule": "pre-registration 12 sections 4.2 and 10.2",
+    "per_seed": {
+      "0": {
+        "formation_step": 60,
+        "burst_steps": [
+          61,
+          110
+        ],
+        "a90_d3": 250,
+        "a90_control": 200,
+        "a90_baseline_descriptive": 200,
+        "em_cf_800_d3": 1.0,
+        "em_cf_800_control": 0.9895833333333334,
+        "earlier_than_control": false,
+        "status": "not earlier"
+      },
+      "1": {
+        "formation_step": 40,
+        "burst_steps": [
+          41,
+          90
+        ],
+        "a90_d3": 350,
+        "a90_control": 190,
+        "a90_baseline_descriptive": 190,
+        "em_cf_800_d3": 0.9947916666666666,
+        "em_cf_800_control": 1.0,
+        "earlier_than_control": false,
+        "status": "not earlier"
+      },
+      "2": {
+        "formation_step": 70,
+        "burst_steps": [
+          71,
+          120
+        ],
+        "a90_d3": 750,
+        "a90_control": 650,
+        "a90_baseline_descriptive": 170,
+        "em_cf_800_d3": 1.0,
+        "em_cf_800_control": 1.0,
+        "earlier_than_control": false,
+        "status": "not earlier"
+      }
+    },
+    "outcome": "NO_EFFECT",
+    "seeds_with_formation": 3
+  }
+}

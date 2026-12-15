@@ -1,0 +1,50 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+✓ Initialized. View run at 
+https://modal.com/apps/dcowdcao/main/ap-wbrF5yS9jyZVsTpiNpvwuI
+✓ Created objects.
+├── ✓ Uploaded 
+│   /Users/dcao/Downloads/neuro_240/modal_apps/run_pythia_featurizers_on_modal.p
+│   y
+├── ✓ Uploaded PythonPackage:src, PythonPackage:scripts
+├── ✓ Created Function _predownload_pythia_tokenizer_and_fallback_text.
+├── ✓ Created Function fit_pythia_featurizers_on_gpu.
+├── ✓ Created Function compute_pythia_featurizer_manifold_metrics_on_cpu.
+└── ✓ Created Function list_pythia_fits_missing_metrics.
+W1129 20:38:13.437000 7804 .venv/lib/python3.11/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+PRE-REGISTERED LAUNCH: jobs ['P1_sweep'] -> volume neuro240-results:featurizers_pythia_160m/  (timings: MEASURED on GPT-2 small: results/featurizers_gpt2_timing/timing_run.json)
+sparsity selection on the volume: no; fits on the volume without manifold metrics: 0
+  P1_sweep  GPU  typical    53.0 min $  2.05   worst case (timeout)    82.6 min $  3.19
+  METRICS   CPU  typical     3.5 min $  0.01   worst case (timeout)    22.0 min $  0.05
+  TYPICAL total $2.06; WORST-CASE total $3.25
+  budget item 'pythia_sae_bsf': cap $70.00, spent $0.00, remaining after this launch $66.75
+  total: spent $43.67 of $250.00 (usable $100.00 after the $150.00 reserve), remaining usable after this launch $53.08
+  ledger rows still 'pending' (counted at their estimate): 2
+launch record: /Users/dcao/Downloads/neuro_240/results/featurizers_pythia_160m_launch_records/20261130T013808Z.json
+ledger row appended (fill in the dashboard cost later):
+  | 2026-11-29 | pythia_sae_bsf | Pythia-160m SAE/BSF pre-reg 06: jobs=P1_sweep | Modal / A100-40GB (2 cores, 16 GiB) + CPU containers | pending | $3.25 | pending | pending | est. = worst case = sum of job timeouts (typical $2.06); launch record results/featurizers_pythia_160m_launch_records/20261130T013808Z.json; commit 0b67c2c |
+wave 1: launched ['P1_sweep']
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[featurizers-gpt2] token sets from openwebtext in 65.6 s -> /results/featurizers_pythia_160m/token_sets.npz
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.54s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.54s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 1826.02it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] sweep batchtopk_sae l=8: 7324 steps in 450.6 s
+[featurizers-pythia] sweep vanilla_bsf l=8: 7324 steps in 390.0 s
+[featurizers-pythia] sweep batchtopk_sae l=16: 7324 steps in 450.2 s
+[featurizers-pythia] sweep vanilla_bsf l=16: 7324 steps in 355.9 s
+[featurizers-pythia] sweep batchtopk_sae l=32: 7324 steps in 450.3 s
+[featurizers-pythia] sweep vanilla_bsf l=32: 7324 steps in 355.7 s
+[featurizers-pythia] sparsity selection written -> /results/featurizers_pythia_160m/sparsity_selection.json
+[featurizers-pythia] stage sweep done in 2534.4 s (cuda)
+  P1_sweep: completed, 42.4 min in the container
+[featurizers-pythia] manifold metrics step143000__batchtopk_sae__l16__seed0: 203.8 s
+[featurizers-pythia] manifold metrics step143000__vanilla_bsf__l16__seed0: 219.6 s
+done; launch record updated: /Users/dcao/Downloads/neuro_240/results/featurizers_pythia_160m_launch_records/20261130T013808Z.json
+[modal-client] 2026-11-29T21:28:20-0500 Timed out waiting for final app logs.
+✓ App completed. View run at 
+https://modal.com/apps/dcowdcao/main/ap-wbrF5yS9jyZVsTpiNpvwuI

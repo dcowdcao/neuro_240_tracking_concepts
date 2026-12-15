@@ -1,0 +1,268 @@
+{
+ "experiment_name": "board_walk_experiment_8x8",
+ "config_path": "configs/board_walk_experiment_8x8.yaml",
+ "analysis": {
+  "significance_level": 0.01,
+  "num_node_permutations": 1000,
+  "num_node_bootstrap_resamples": 1000,
+  "bootstrap_confidence_level": 0.95,
+  "analysis_random_seed": 20261129,
+  "accuracy_step_threshold": 0.9,
+  "behavioural_validity_threshold": 0.9,
+  "held_out_edge_inferred_threshold": 0.5,
+  "held_out_class_inferred_fraction": 0.5,
+  "q2_minimum_models_with_both_steps": 6,
+  "q2_sign_test_significance_level": 0.05
+ },
+ "primary_site": "blocks.0.hook_resid_pre",
+ "provenance": {
+  "ok": true,
+  "problems": []
+ },
+ "per_topology": {
+  "flat_grid": {
+   "num_seeds": 3,
+   "num_present": 3,
+   "valid_level": "ALL",
+   "global_level": "ALL",
+   "seam_level": null,
+   "related_level": "ALL",
+   "argmax_gluing_omitted_majority": false,
+   "argmax_classes": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "non_seam_level": "NONE",
+   "seam_inference_level": null,
+   "homology_match_count": 3,
+   "formation_steps": [
+    1000,
+    1750,
+    1250
+   ],
+   "accuracy_steps": [
+    200,
+    200,
+    200
+   ],
+   "orders": [
+    "BEHAVIOUR_FIRST",
+    "BEHAVIOUR_FIRST",
+    "BEHAVIOUR_FIRST"
+   ]
+  },
+  "cylinder": {
+   "num_seeds": 3,
+   "num_present": 3,
+   "valid_level": "ALL",
+   "global_level": "NONE",
+   "seam_level": "NONE",
+   "related_level": "ALL",
+   "argmax_gluing_omitted_majority": false,
+   "argmax_classes": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "non_seam_level": "NONE",
+   "seam_inference_level": "NONE",
+   "homology_match_count": 0,
+   "formation_steps": [
+    null,
+    null,
+    null
+   ],
+   "accuracy_steps": [
+    200,
+    200,
+    200
+   ],
+   "orders": [
+    null,
+    null,
+    null
+   ]
+  },
+  "mobius": {
+   "num_seeds": 3,
+   "num_present": 3,
+   "valid_level": "ALL",
+   "global_level": "NONE",
+   "seam_level": "NONE",
+   "related_level": "ALL",
+   "argmax_gluing_omitted_majority": false,
+   "argmax_classes": [
+    "gluing_confused",
+    "gluing_confused",
+    "correct"
+   ],
+   "non_seam_level": "NONE",
+   "seam_inference_level": "NONE",
+   "homology_match_count": 0,
+   "formation_steps": [
+    null,
+    null,
+    null
+   ],
+   "accuracy_steps": [
+    200,
+    200,
+    200
+   ],
+   "orders": [
+    null,
+    null,
+    null
+   ]
+  },
+  "torus": {
+   "num_seeds": 3,
+   "num_present": 3,
+   "valid_level": "ALL",
+   "global_level": "NONE",
+   "seam_level": "NONE",
+   "related_level": "ALL",
+   "argmax_gluing_omitted_majority": false,
+   "argmax_classes": [
+    "correct",
+    "correct",
+    "correct"
+   ],
+   "non_seam_level": "NONE",
+   "seam_inference_level": "NONE",
+   "homology_match_count": 0,
+   "formation_steps": [
+    null,
+    null,
+    null
+   ],
+   "accuracy_steps": [
+    200,
+    200,
+    200
+   ],
+   "orders": [
+    null,
+    null,
+    null
+   ]
+  },
+  "klein_bottle": {
+   "num_seeds": 3,
+   "num_present": 3,
+   "valid_level": "ALL",
+   "global_level": "NONE",
+   "seam_level": "NONE",
+   "related_level": "ALL",
+   "argmax_gluing_omitted_majority": false,
+   "argmax_classes": [
+    "gluing_confused",
+    "gluing_confused",
+    "correct"
+   ],
+   "non_seam_level": "NONE",
+   "seam_inference_level": "NONE",
+   "homology_match_count": 0,
+   "formation_steps": [
+    null,
+    null,
+    null
+   ],
+   "accuracy_steps": [
+    200,
+    200,
+    200
+   ],
+   "orders": [
+    null,
+    null,
+    null
+   ]
+  }
+ },
+ "q1_outcome": "M",
+ "q2": {
+  "outcome": "INSUFFICIENT",
+  "num_models_with_both_steps": 3,
+  "counts": {
+   "GEOMETRY_FIRST": 0,
+   "SIMULTANEOUS": 0,
+   "BEHAVIOUR_FIRST": 3
+  },
+  "sign_test_p_value": 0.25
+ },
+ "q2_secondary_seam_formation": {
+  "outcome": "INSUFFICIENT",
+  "num_models_with_both_steps": 1,
+  "counts": {
+   "GEOMETRY_FIRST": 0,
+   "SIMULTANEOUS": 0,
+   "BEHAVIOUR_FIRST": 1
+  },
+  "sign_test_p_value": 1.0
+ },
+ "q3": {
+  "infers_non_seam_edges": false,
+  "infers_seam_edges": false,
+  "num_topologies_non_seam_at_least_majority": 0,
+  "num_glued_topologies_seam_at_least_majority": 0
+ },
+ "q3_seam_vs_non_seam_fisher": {
+  "table_[inferred,not]_by_[seam,non_seam]": [
+   [
+    0,
+    48
+   ],
+   [
+    0,
+    48
+   ]
+  ],
+  "seam_rate": 0.0,
+  "non_seam_rate": 0.0,
+  "odds_ratio": null,
+  "p_value": 1.0
+ },
+ "step0_sanity_check": {
+  "num_models_selected_at_step_0": 0,
+  "flag_pipeline_problem": false
+ },
+ "mean_confusion_matrix_final_primary_site": {
+  "flat_grid": {
+   "flat_grid": 0.5057137296309292,
+   "cylinder": 0.4346478734439989,
+   "mobius": 0.34702500520558344,
+   "torus": 0.30631048523340426,
+   "klein_bottle": 0.26633563007302
+  },
+  "cylinder": {
+   "flat_grid": 0.2462451964383268,
+   "cylinder": 0.2788947977332647,
+   "mobius": 0.23561206636554824,
+   "torus": 0.1974808221085793,
+   "klein_bottle": 0.17485698263124264
+  },
+  "mobius": {
+   "flat_grid": 0.22707741499832745,
+   "cylinder": 0.23749129394269797,
+   "mobius": 0.22537868720320062,
+   "torus": 0.17345449349206957,
+   "klein_bottle": 0.17015158020130236
+  },
+  "torus": {
+   "flat_grid": 0.13182941108007087,
+   "cylinder": 0.1696055588180738,
+   "mobius": 0.14223884726467154,
+   "torus": 0.18639306958844074,
+   "klein_bottle": 0.16675018739911796
+  },
+  "klein_bottle": {
+   "flat_grid": 0.13657927939205516,
+   "cylinder": 0.164913732350205,
+   "mobius": 0.1506135881437842,
+   "torus": 0.17989944904558652,
+   "klein_bottle": 0.17302750959188742
+  }
+ }
+}

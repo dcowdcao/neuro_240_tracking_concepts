@@ -1,0 +1,76 @@
+# Pre-registration 04 (FROZEN 2026-11-29, approved by David) run grid: watch a mod-13 ring form in GPT-2 small, as data
+# for modal_apps/run_modular_arithmetic_on_modal.py. The main grid has NOT been launched (only the 2-run timing smoke
+# test, results/modular_arithmetic_launch_records/20261129T193650Z_SMOKE_TEST.json).
+#
+# Every run: src/utils/modular_arithmetic_run_settings.py:settings_for_cost_option(cost_option) (the single source of
+# truth, also used by the local runner): the gate's Amendment 7c/9/11 protocol (answer-only loss + 1.0 x WikiText CE,
+# 24 relation + 8 WikiText rows per batch, 50 warmup steps then constant LR) with AdamW weight decay 0.1 on every
+# trainable parameter (decision 2 at the freeze), a FIXED step budget (no early stopping, no extension), behaviour,
+# per-item predictions, number-token geometry (13 sites) and fp32 / LoRA weights at EVERY checkpoint; geometry metrics
+# and the run summary computed in the container after training (decision 8).
+#
+# cost_option C2 (chosen by the lead, 2026-11-29): 3,000 steps; 46 checkpoints (every 10 steps to 200, every 25 to 500,
+# then every 200); held-out facts scored in 4 of the 16 train frames; controls with 2 seeds.
+# cost_option C4 (fallback, one flag): the same with 2,000 steps (41 checkpoints).
+#
+# 20 runs (section 2.4 of the pre-registration):
+#   main: mod13           x {LoRA-4, LoRA-16, LoRA-64, full} x seeds {0, 1, 2}   (12)
+#         plain_addition  x {LoRA-16, full} x seeds {0, 1}                        (4)
+#         scrambled_table x {LoRA-16, full} x seeds {0, 1}                        (4)
+# At most 8 containers at once (the Modal account allows 10 GPUs ACCOUNT-WIDE, COMPUTE_LEDGER.md): waves of 8, 8, 4.
+# Learning rates: the gate's months selection (configs/gate_run_grid.yaml), reused without a new sweep. The
+# contingency sweep (section 2.6) is NOT in this grid; it is added by amendment only if behavioural validity fails.
+#
+# Launch safeguards (the launcher refuses otherwise):
+#   * preregistered must be true for any non-smoke launch (true since the freeze; tag prereg-04-frozen by the lead);
+#   * budget_item `counterfactual` (COMPUTE_LEDGER.md: allocated ~$20, hard cap $40; chosen by the lead): the budget
+#     guard refuses a launch whose WORST-CASE total would take the item past $40 or the non-reserve total past $100;
+#   * --confirm-estimate-usd must equal the printed WORST-CASE total; clean tracked tree for non-smoke launches.
+#
+# Run names: <phase>__<arm>__<method>__seed<k>.
+#   .venv/bin/python -c "from modal_apps.run_modular_arithmetic_on_modal import dry_estimate; dry_estimate('main__*')"
+#   .venv/bin/modal run modal_apps/run_modular_arithmetic_on_modal.py --only 'main__*' --confirm-estimate-usd <worst case>
+
+experiment_name: modular_arithmetic_concept_formation
+preregistration: docs/preregistration/04_modular_arithmetic_concept_formation.md (FROZEN 2026-11-29)
+preregistered: true
+gpu: A100                       # Modal "A100" = A100 40 GB, as the gate
+budget_item: counterfactual     # COMPUTE_LEDGER.md id, hard cap $40 (lead's choice, 2026-11-29)
+cost_option: C2                 # C2 (chosen) | C4 (fallback: 2,000 steps)
+
+# Per-run minutes = training at the MEASURED A100 rates of the timing smoke test (LoRA 0.098 s/step, 6.8 s/checkpoint,
+# 0.06 s/weight save; full 0.130 s/step, 6.6 s/checkpoint, 1.2 s/weight save; ~36 s container overhead) + the ESTIMATED
+# in-container metric time WITHOUT the descriptive C3 probe (Amendment 1, 2026-11-29: 1.6 min for C2, was 4.4 with the
+# probe; scripts/measure_modular_metric_seconds.py). The probe is computed afterwards, locally and at $0
+# (scripts/compute_modular_arithmetic_probe_locally.py, about 7 min per run). Computed by
+# `scripts/estimate_modular_arithmetic_modal_cost.py --from-smoke-test` -> results/modular_arithmetic_cost_estimate/
+# measured_minutes_per_run.json. Worst case = 1.5 x typical.
+expected_minutes_per_run:
+  C2: {lora: 12.38, full: 14.66}
+  C4: {lora: 10.0, full: 11.67}
+worst_case_minutes_per_run:   # the Modal timeout is 45 min
+  C2: {lora: 18.57, full: 22.0}
+  C4: {lora: 15.0, full: 17.51}
+
+methods:
+  lora4:  {method: lora, lora_rank: 4,    learning_rate: 1.0e-3}
+  lora16: {method: lora, lora_rank: 16,   learning_rate: 1.0e-3}
+  lora64: {method: lora, lora_rank: 64,   learning_rate: 3.0e-4}
+  full:   {method: full, lora_rank: null, learning_rate: 3.0e-5}
+
+phases:
+  main:
+    - {arm: mod13,           methods: [lora4, lora16, lora64, full], seeds: [0, 1, 2]}
+    - {arm: plain_addition,  methods: [lora16, full],                seeds: [0, 1]}
+    - {arm: scrambled_table, methods: [lora16, full],                seeds: [0, 1]}
+
+# --smoke-test: a TIMING run on Modal (results are not data; output dirs end in _SMOKE_TEST). One LoRA run (adapter
+# path) and one full-FT run (fp32 tied-weight save) with MODAL_TIMING_SMOKE_OVERRIDES on top of the cost option's
+# settings: the real batch, the real scoring sets, full geometry and weights, but 20 steps and 3 checkpoints. The
+# launcher prints the extrapolated minutes of a full run; put those into expected/worst_case_minutes_per_run above.
+smoke_test:
+  budget_item: smoke
+  expected_minutes_per_run: 3.0   # upper bound for the estimate; the smoke function times out at 5 min
+  runs:
+    - {run_name: main__mod13__lora16__seed0}
+    - {run_name: main__scrambled_table__full__seed0}

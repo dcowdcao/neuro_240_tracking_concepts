@@ -1,0 +1,2070 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+✓ Initialized. View run at 
+https://modal.com/apps/dcowdcao/main/ap-ulKKWY2YjOs54YtDC7GT5Z
+✓ Created objects.
+├── ✓ Uploaded 
+│   /Users/dcao/Downloads/neuro_240/modal_apps/run_pythia_featurizers_on_modal.p
+│   y
+├── ✓ Uploaded PythonPackage:src, PythonPackage:scripts
+├── ✓ Created Function _predownload_pythia_tokenizer_and_fallback_text.
+├── ✓ Created Function fit_pythia_featurizers_on_gpu.
+├── ✓ Created Function compute_pythia_featurizer_manifold_metrics_on_cpu.
+└── ✓ Created Function list_pythia_fits_missing_metrics.
+W1129 21:31:24.840000 11632 .venv/lib/python3.11/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+PRE-REGISTERED LAUNCH: jobs ['P3_seeds', 'P4_chain', 'P5_cold', 'P6_null'] -> volume neuro240-results:featurizers_pythia_160m/  (timings: MEASURED on GPT-2 small: results/featurizers_gpt2_timing/timing_run.json)
+sparsity selection on the volume: yes; fits on the volume without manifold metrics: 0
+  P3_seeds  GPU  typical    31.3 min $  1.21   worst case (timeout)    40.5 min $  1.57
+  P4_chain  GPU  typical   601.3 min $ 23.26   worst case (timeout)  1038.0 min $ 40.16
+  P5_cold   GPU  typical    62.6 min $  2.42   worst case (timeout)    85.3 min $  3.30
+  P6_null   GPU  typical    41.2 min $  1.59   worst case (timeout)    69.7 min $  2.70
+  METRICS   CPU  typical   549.5 min $  1.30   worst case (timeout)    22.0 min x 85 calls $  4.43
+  TYPICAL total $29.79; WORST-CASE total $52.15
+  budget item 'pythia_sae_bsf': cap $70.00, spent $1.69, remaining after this launch $16.16
+  total: spent $43.57 of $250.00 (usable $100.00 after the $150.00 reserve), remaining usable after this launch $4.28
+  ledger rows still 'pending' (counted at their estimate): 3
+launch record: /Users/dcao/Downloads/neuro_240/results/featurizers_pythia_160m_launch_records/20261130T023122Z.json
+ledger row appended (fill in the dashboard cost later):
+  | 2026-11-29 | pythia_sae_bsf | Pythia-160m SAE/BSF pre-reg 06: jobs=P3_seeds,P4_chain,P5_cold,P6_null | Modal / A100-40GB (2 cores, 16 GiB) + CPU containers | pending | $52.15 | pending | pending | est. = worst case = sum of job timeouts (typical $29.79); launch record results/featurizers_pythia_160m_launch_records/20261130T023122Z.json; commit 06fdffc |
+wave 1: launched ['P3_seeds', 'P4_chain', 'P5_cold', 'P6_null']
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.26it/s]
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  5.86it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.41s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.22s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 1539.60it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+
+[1AFetching 2 files: 100%|██████████| 2/2 [00:07<00:00,  4.32s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:07<00:00,  3.74s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 1924.89it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] link 1/10 step 143000: fitted batchtopk_sae+vanilla_bsf in 216.8 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  4.05it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:05<00:00,  3.26s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:05<00:00,  2.81s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 1730.55it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  4.46it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:05<00:00,  3.16s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:05<00:00,  2.72s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 1901.58it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.67it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  2.01s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.76s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights:  65%|██████▍   | 96/148 [00:00<00:00, 932.13it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 975.98it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] link 2/10 step 143000: fitted batchtopk_sae+vanilla_bsf in 210.2 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  3.50it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:06<00:00,  3.63s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:06<00:00,  3.13s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights:  89%|████████▉ | 132/148 [00:00<00:00, 1317.75it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 1387.14it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] seed 1 batchtopk_sae: 7324 steps in 446.4 s
+[featurizers-pythia] manifold metrics null__link01__batchtopk_sae: 240.2 s
+[featurizers-pythia] link 1/153 step 142000: fitted batchtopk_sae+vanilla_bsf in 210.2 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.87it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.15s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.03s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights:  82%|████████▏ | 122/148 [00:00<00:00, 1211.35it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 1294.10it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] link 3/10 step 143000: fitted batchtopk_sae+vanilla_bsf in 203.6 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  3.51it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:06<00:00,  3.52s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:06<00:00,  3.03s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2337.07it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics null__link02__batchtopk_sae: 214.1 s
+[featurizers-pythia] manifold metrics null__link01__vanilla_bsf: 230.3 s
+[featurizers-pythia] manifold metrics chain__step142000__batchtopk_sae: 162.9 s
+[featurizers-pythia] link 2/153 step 141000: fitted batchtopk_sae+vanilla_bsf in 197.4 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.33it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.27s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.15s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 1955.36it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] cold step 0 batchtopk_sae: 7324 steps in 451.8 s
+[featurizers-pythia] seed 1 vanilla_bsf: 7324 steps in 353.7 s
+[featurizers-pythia] link 4/10 step 143000: fitted batchtopk_sae+vanilla_bsf in 206.8 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  3.38it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:05<00:00,  3.18s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:05<00:00,  2.75s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2045.48it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics null__link03__batchtopk_sae: 230.7 s
+[featurizers-pythia] manifold metrics null__link02__vanilla_bsf: 230.7 s
+[featurizers-pythia] manifold metrics chain__step142000__vanilla_bsf: 172.8 s
+[featurizers-pythia] link 3/153 step 140000: fitted batchtopk_sae+vanilla_bsf in 197.1 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.43it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.56s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.38s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 1652.91it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step141000__batchtopk_sae: 218.4 s
+[featurizers-pythia] link 5/10 step 143000: fitted batchtopk_sae+vanilla_bsf in 203.0 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  4.25it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:05<00:00,  3.14s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:05<00:00,  2.70s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 3105.65it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics null__link04__batchtopk_sae: 204.0 s
+[featurizers-pythia] cold step 0 vanilla_bsf: 7324 steps in 355.7 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  3.69it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:04<00:00,  2.67s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:04<00:00,  2.31s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights:  86%|████████▋ | 128/148 [00:00<00:00, 1233.16it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 1363.90it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] link 4/153 step 139000: fitted batchtopk_sae+vanilla_bsf in 193.0 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[featurizers-pythia] manifold metrics null__link03__vanilla_bsf: 261.0 s
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.82it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.96s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.72s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 1597.19it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step140000__batchtopk_sae: 275.0 s
+[featurizers-pythia] link 6/10 step 143000: fitted batchtopk_sae+vanilla_bsf in 204.4 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[featurizers-pythia] manifold metrics chain__step141000__vanilla_bsf: 283.8 s
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  4.08it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:05<00:00,  3.31s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:05<00:00,  2.85s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2984.45it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] seed 2 batchtopk_sae: 7324 steps in 445.1 s
+[featurizers-pythia] manifold metrics null__link04__vanilla_bsf: 222.7 s
+[featurizers-pythia] manifold metrics null__link05__batchtopk_sae: 235.7 s
+[featurizers-pythia] link 5/153 step 138000: fitted batchtopk_sae+vanilla_bsf in 199.4 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.77it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  2.01s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.76s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 1560.66it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step139000__batchtopk_sae: 241.1 s
+[featurizers-pythia] link 7/10 step 143000: fitted batchtopk_sae+vanilla_bsf in 200.7 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  4.29it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:05<00:00,  3.10s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:05<00:00,  2.67s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2836.71it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics null__link06__batchtopk_sae: 236.9 s
+[featurizers-pythia] manifold metrics null__link05__vanilla_bsf: 236.4 s
+[featurizers-pythia] link 6/153 step 137000: fitted batchtopk_sae+vanilla_bsf in 196.2 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[featurizers-pythia] manifold metrics chain__step140000__vanilla_bsf: 298.0 s
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.43it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.67s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.48s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights:  91%|█████████ | 135/148 [00:00<00:00, 1347.55it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 1436.83it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step138000__batchtopk_sae: 212.6 s
+[featurizers-pythia] cold step 512 batchtopk_sae: 7324 steps in 449.6 s
+[featurizers-pythia] seed 2 vanilla_bsf: 7324 steps in 352.2 s
+[featurizers-pythia] stage seeds done in 1615.4 s (cuda)
+  P3_seeds: completed, 27.2 min in the container
+[featurizers-pythia] link 8/10 step 143000: fitted batchtopk_sae+vanilla_bsf in 198.3 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[featurizers-pythia] manifold metrics chain__step139000__vanilla_bsf: 253.1 s
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  3.54it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:05<00:00,  3.01s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:05<00:00,  2.60s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2901.00it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics null__link07__batchtopk_sae: 256.9 s
+[featurizers-pythia] link 7/153 step 136000: fitted batchtopk_sae+vanilla_bsf in 195.3 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.45it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.54s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.37s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 1725.72it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics null__link06__vanilla_bsf: 268.0 s
+[featurizers-pythia] manifold metrics chain__step137000__batchtopk_sae: 239.2 s
+[featurizers-pythia] manifold metrics chain__step138000__vanilla_bsf: 246.0 s
+[featurizers-pythia] link 9/10 step 143000: fitted batchtopk_sae+vanilla_bsf in 201.2 s
+[featurizers-pythia] manifold metrics step143000__batchtopk_sae__l16__seed1: 234.4 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  3.43it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:05<00:00,  3.05s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:05<00:00,  2.63s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 3021.20it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics null__link08__batchtopk_sae: 203.0 s
+[featurizers-pythia] link 8/153 step 135000: fitted batchtopk_sae+vanilla_bsf in 194.3 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.78it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.46s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.30s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 1912.17it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] cold step 512 vanilla_bsf: 7324 steps in 366.5 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  7.64it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:07<00:00,  4.28s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:07<00:00,  3.66s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 1789.79it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics null__link07__vanilla_bsf: 246.4 s
+[featurizers-pythia] manifold metrics chain__step136000__batchtopk_sae: 228.2 s
+[featurizers-pythia] manifold metrics chain__step137000__vanilla_bsf: 276.4 s
+[featurizers-pythia] link 10/10 step 143000: fitted batchtopk_sae+vanilla_bsf in 199.1 s
+[featurizers-pythia] stage null done in 2055.4 s (cuda)
+[featurizers-pythia] manifold metrics null__link09__batchtopk_sae: 224.2 s
+[featurizers-pythia] manifold metrics null__link08__vanilla_bsf: 214.1 s
+[featurizers-pythia] manifold metrics step143000__vanilla_bsf__l16__seed1: 248.6 s
+[featurizers-pythia] link 9/153 step 134000: fitted batchtopk_sae+vanilla_bsf in 195.1 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.69it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.57s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.39s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2215.67it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step135000__batchtopk_sae: 229.0 s
+[featurizers-pythia] manifold metrics chain__step136000__vanilla_bsf: 249.9 s
+[featurizers-pythia] manifold metrics null__link10__batchtopk_sae: 205.8 s
+[featurizers-pythia] link 10/153 step 133000: fitted batchtopk_sae+vanilla_bsf in 194.4 s[featurizers-pythia] manifold metrics step143000__batchtopk_sae__l16__seed2: 213.7 s
+
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.80it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.88s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.65s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2124.90it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics null__link09__vanilla_bsf: 259.7 s
+[featurizers-pythia] manifold metrics chain__step134000__batchtopk_sae: 231.8 s
+[featurizers-pythia] cold step 4000 batchtopk_sae: 7324 steps in 448.3 s
+[featurizers-pythia] manifold metrics chain__step135000__vanilla_bsf: 252.5 s
+[featurizers-pythia] manifold metrics null__link10__vanilla_bsf: 216.4 s
+[featurizers-pythia] link 11/153 step 132000: fitted batchtopk_sae+vanilla_bsf in 190.4 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.79it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  2.03s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.78s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 1685.63it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step133000__batchtopk_sae: 201.8 s
+[featurizers-pythia] manifold metrics step143000__vanilla_bsf__l16__seed2: 266.5 s
+[featurizers-pythia] manifold metrics chain__step134000__vanilla_bsf: 257.4 s
+[featurizers-pythia] link 12/153 step 131000: fitted batchtopk_sae+vanilla_bsf in 189.5 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.77it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.61s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.42s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2319.61it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step132000__batchtopk_sae: 210.1 s
+[featurizers-pythia] manifold metrics chain__step133000__vanilla_bsf: 208.0 s
+[featurizers-pythia] cold step 4000 vanilla_bsf: 7324 steps in 354.7 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.59it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:08<00:00,  4.76s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:08<00:00,  4.10s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2064.10it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step131000__batchtopk_sae: 122.0 s
+[featurizers-pythia] link 13/153 step 130000: fitted batchtopk_sae+vanilla_bsf in 186.3 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.89it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.57s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.39s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 1770.33it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step131000__vanilla_bsf: 129.2 s
+[featurizers-pythia] manifold metrics chain__step132000__vanilla_bsf: 240.7 s
+[featurizers-pythia] link 14/153 step 129000: fitted batchtopk_sae+vanilla_bsf in 186.2 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.79it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.13s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.01s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 1666.70it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step130000__batchtopk_sae: 206.0 s
+[featurizers-pythia] cold step 10000 batchtopk_sae: 7324 steps in 448.7 s
+[featurizers-pythia] manifold metrics chain__step129000__batchtopk_sae: 177.0 s
+[featurizers-pythia] link 15/153 step 128000: fitted batchtopk_sae+vanilla_bsf in 190.8 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.79it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.69s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.49s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 1988.82it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step130000__vanilla_bsf: 225.7 s
+[featurizers-pythia] link 16/153 step 127000: fitted batchtopk_sae+vanilla_bsf in 187.4 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.76it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.82s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.60s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2307.12it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step129000__vanilla_bsf: 200.4 s
+[featurizers-pythia] manifold metrics chain__step128000__batchtopk_sae: 192.8 s
+[featurizers-pythia] cold step 10000 vanilla_bsf: 7324 steps in 356.5 s
+[featurizers-pythia] stage cold done in 3309.9 s (cuda)
+[featurizers-pythia] link 17/153 step 126000: fitted batchtopk_sae+vanilla_bsf in 184.6 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.29it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.75s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.55s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2465.64it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step127000__batchtopk_sae: 202.7 s
+[featurizers-pythia] manifold metrics chain__step128000__vanilla_bsf: 200.6 s
+[featurizers-pythia] link 18/153 step 125000: fitted batchtopk_sae+vanilla_bsf in 183.3 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.43it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.60s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.42s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2220.52it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics cold__step000000__batchtopk_sae: 212.5 s
+[featurizers-pythia] manifold metrics chain__step126000__batchtopk_sae: 203.7 s
+[featurizers-pythia] manifold metrics cold__step004000__batchtopk_sae: 234.6 s
+[featurizers-pythia] manifold metrics chain__step127000__vanilla_bsf: 221.7 s
+[featurizers-pythia] link 19/153 step 124000: fitted batchtopk_sae+vanilla_bsf in 184.3 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.79it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  2.21s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.93s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2678.16it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step125000__batchtopk_sae: 195.1 s
+[featurizers-pythia] manifold metrics cold__step000000__vanilla_bsf: 232.3 s
+[featurizers-pythia] manifold metrics chain__step126000__vanilla_bsf: 227.3 s
+[featurizers-pythia] manifold metrics cold__step004000__vanilla_bsf: 264.6 s
+[featurizers-pythia] link 20/153 step 123000: fitted batchtopk_sae+vanilla_bsf in 186.5 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.80it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.51s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.34s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2272.61it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step124000__batchtopk_sae: 201.5 s
+[featurizers-pythia] manifold metrics chain__step125000__vanilla_bsf: 219.1 s
+[featurizers-pythia] manifold metrics cold__step000512__batchtopk_sae: 213.9 s
+[featurizers-pythia] manifold metrics cold__step010000__batchtopk_sae: 224.4 s
+[featurizers-pythia] link 21/153 step 122000: fitted batchtopk_sae+vanilla_bsf in 184.3 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.40it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.88s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.66s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2156.95it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step124000__vanilla_bsf: 211.9 s
+[featurizers-pythia] manifold metrics chain__step123000__batchtopk_sae: 231.8 s
+[featurizers-pythia] manifold metrics cold__step000512__vanilla_bsf: 226.5 s
+[featurizers-pythia] link 22/153 step 121000: fitted batchtopk_sae+vanilla_bsf in 186.5 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.45it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.11s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.01s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2123.17it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics cold__step010000__vanilla_bsf: 244.7 s
+[featurizers-pythia] manifold metrics chain__step122000__batchtopk_sae: 219.4 s
+[featurizers-pythia] manifold metrics chain__step123000__vanilla_bsf: 249.0 s
+[featurizers-pythia] link 23/153 step 120000: fitted batchtopk_sae+vanilla_bsf in 183.2 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.66it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.51s/it]Fetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.34s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 1915.86it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step121000__batchtopk_sae: 211.6 s
+[featurizers-pythia] manifold metrics chain__step122000__vanilla_bsf: 232.1 s
+[featurizers-pythia] link 24/153 step 119000: fitted batchtopk_sae+vanilla_bsf in 184.6 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.80it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.51s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.34s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2181.75it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step120000__batchtopk_sae: 211.2 s
+[featurizers-pythia] manifold metrics chain__step121000__vanilla_bsf: 225.0 s
+[featurizers-pythia] link 25/153 step 118000: fitted batchtopk_sae+vanilla_bsf in 184.2 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.84it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.53s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.36s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2297.27it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step119000__batchtopk_sae: 199.4 s
+[featurizers-pythia] manifold metrics chain__step120000__vanilla_bsf: 231.2 s
+[featurizers-pythia] link 26/153 step 117000: fitted batchtopk_sae+vanilla_bsf in 184.7 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.81it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.56s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.38s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2540.65it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step118000__batchtopk_sae: 196.3 s
+[featurizers-pythia] manifold metrics chain__step119000__vanilla_bsf: 213.4 s
+[featurizers-pythia] manifold metrics chain__step117000__batchtopk_sae: 128.0 s
+[featurizers-pythia] link 27/153 step 116000: fitted batchtopk_sae+vanilla_bsf in 184.7 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.83it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.51s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.34s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2261.06it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step118000__vanilla_bsf: 214.1 s
+[featurizers-pythia] manifold metrics chain__step117000__vanilla_bsf: 137.4 s
+[featurizers-pythia] link 28/153 step 115000: fitted batchtopk_sae+vanilla_bsf in 184.6 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.80it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:01<00:00,  1.09s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:01<00:00,  1.02it/s]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2300.62it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step116000__batchtopk_sae: 217.5 s
+[featurizers-pythia] link 29/153 step 114000: fitted batchtopk_sae+vanilla_bsf in 184.4 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.84it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:04<00:00,  2.77s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:04<00:00,  2.41s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2109.81it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step115000__batchtopk_sae: 198.4 s
+[featurizers-pythia] manifold metrics chain__step116000__vanilla_bsf: 269.3 s
+[featurizers-pythia] link 30/153 step 113000: fitted batchtopk_sae+vanilla_bsf in 185.4 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.78it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.39s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.24s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2365.93it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step114000__batchtopk_sae: 180.6 s
+[featurizers-pythia] manifold metrics chain__step115000__vanilla_bsf: 217.2 s
+[featurizers-pythia] link 31/153 step 112000: fitted batchtopk_sae+vanilla_bsf in 185.6 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.65it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.83s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.61s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2264.26it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step114000__vanilla_bsf: 203.6 s
+[featurizers-pythia] manifold metrics chain__step113000__batchtopk_sae: 200.0 s
+[featurizers-pythia] link 32/153 step 111000: fitted batchtopk_sae+vanilla_bsf in 185.4 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.69it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.18s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.06s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2168.83it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step113000__vanilla_bsf: 224.1 s
+[featurizers-pythia] manifold metrics chain__step112000__batchtopk_sae: 250.4 s
+[featurizers-pythia] link 33/153 step 110000: fitted batchtopk_sae+vanilla_bsf in 183.3 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.74it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.50s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.33s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2439.61it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step111000__batchtopk_sae: 247.7 s
+[featurizers-pythia] manifold metrics chain__step112000__vanilla_bsf: 285.6 s
+[featurizers-pythia] link 34/153 step 109000: fitted batchtopk_sae+vanilla_bsf in 183.9 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.44it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.86s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.65s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2713.04it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step110000__batchtopk_sae: 203.4 s
+[featurizers-pythia] manifold metrics chain__step111000__vanilla_bsf: 243.7 s
+[featurizers-pythia] link 35/153 step 108000: fitted batchtopk_sae+vanilla_bsf in 183.6 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.66it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.47s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.31s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2535.82it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step110000__vanilla_bsf: 225.9 s
+[featurizers-pythia] manifold metrics chain__step109000__batchtopk_sae: 262.0 s
+[featurizers-pythia] link 36/153 step 107000: fitted batchtopk_sae+vanilla_bsf in 185.0 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.79it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.86s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.63s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2236.08it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step108000__batchtopk_sae: 215.9 s
+[featurizers-pythia] manifold metrics chain__step109000__vanilla_bsf: 241.3 s
+[featurizers-pythia] link 37/153 step 106000: fitted batchtopk_sae+vanilla_bsf in 185.4 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.84it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.48s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.31s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2736.37it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step107000__batchtopk_sae: 215.2 s
+[featurizers-pythia] manifold metrics chain__step108000__vanilla_bsf: 241.6 s
+[featurizers-pythia] link 38/153 step 105000: fitted batchtopk_sae+vanilla_bsf in 183.9 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.88it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.48s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.31s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2192.34it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step106000__batchtopk_sae: 204.6 s
+[featurizers-pythia] manifold metrics chain__step107000__vanilla_bsf: 235.5 s
+[featurizers-pythia] link 39/153 step 104000: fitted batchtopk_sae+vanilla_bsf in 187.5 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.60it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.49s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.32s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2458.71it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step106000__vanilla_bsf: 227.9 s
+[featurizers-pythia] manifold metrics chain__step105000__batchtopk_sae: 257.8 s
+[featurizers-pythia] link 40/153 step 103000: fitted batchtopk_sae+vanilla_bsf in 183.7 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.87it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.47s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.30s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2371.21it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step104000__batchtopk_sae: 269.0 s
+[featurizers-pythia] link 41/153 step 102000: fitted batchtopk_sae+vanilla_bsf in 183.3 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.84it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.87s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.64s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 1882.53it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step105000__vanilla_bsf: 285.9 s
+[featurizers-pythia] manifold metrics chain__step103000__batchtopk_sae: 233.0 s
+[featurizers-pythia] link 42/153 step 101000: fitted batchtopk_sae+vanilla_bsf in 183.6 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.87it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.52s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.34s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights:  99%|█████████▊| 146/148 [00:00<00:00, 1451.78it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 1464.85it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step104000__vanilla_bsf: 280.4 s
+[featurizers-pythia] manifold metrics chain__step102000__batchtopk_sae: 203.8 s
+[featurizers-pythia] manifold metrics chain__step103000__vanilla_bsf: 232.8 s
+[featurizers-pythia] link 43/153 step 100000: fitted batchtopk_sae+vanilla_bsf in 183.3 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.77it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.40s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.24s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2191.43it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step102000__vanilla_bsf: 220.9 s
+[featurizers-pythia] manifold metrics chain__step101000__batchtopk_sae: 250.1 s
+[featurizers-pythia] link 44/153 step 99000: fitted batchtopk_sae+vanilla_bsf in 184.5 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.41it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.65s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.47s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2215.57it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step100000__batchtopk_sae: 242.5 s
+[featurizers-pythia] manifold metrics chain__step101000__vanilla_bsf: 268.9 s
+[featurizers-pythia] link 45/153 step 98000: fitted batchtopk_sae+vanilla_bsf in 184.8 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.84it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.50s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.33s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2339.88it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step099000__batchtopk_sae: 194.9 s
+[featurizers-pythia] manifold metrics chain__step100000__vanilla_bsf: 265.7 s
+[featurizers-pythia] link 46/153 step 97000: fitted batchtopk_sae+vanilla_bsf in 184.0 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.83it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.40s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.25s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2003.65it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step098000__batchtopk_sae: 197.9 s
+[featurizers-pythia] manifold metrics chain__step099000__vanilla_bsf: 210.0 s
+[featurizers-pythia] link 47/153 step 96000: fitted batchtopk_sae+vanilla_bsf in 184.6 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.83it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.53s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.35s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 1775.37it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step098000__vanilla_bsf: 217.3 s
+[featurizers-pythia] manifold metrics chain__step097000__batchtopk_sae: 245.1 s
+[featurizers-pythia] link 48/153 step 95000: fitted batchtopk_sae+vanilla_bsf in 187.3 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.43it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.93s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.71s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2170.52it/s]
+[featurizers-pythia] manifold metrics chain__step096000__batchtopk_sae: 181.2 s
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step097000__vanilla_bsf: 275.5 s
+[featurizers-pythia] link 49/153 step 94000: fitted batchtopk_sae+vanilla_bsf in 184.9 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.82it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.65s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.45s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2334.47it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step096000__vanilla_bsf: 189.2 s
+[featurizers-pythia] manifold metrics chain__step095000__batchtopk_sae: 226.6 s
+[featurizers-pythia] link 50/153 step 93000: fitted batchtopk_sae+vanilla_bsf in 184.2 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.82it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  2.01s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.76s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2175.57it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step094000__batchtopk_sae: 241.1 s
+[featurizers-pythia] manifold metrics chain__step095000__vanilla_bsf: 247.7 s
+[featurizers-pythia] manifold metrics chain__step093000__batchtopk_sae: 114.6 s
+[featurizers-pythia] link 51/153 step 92000: fitted batchtopk_sae+vanilla_bsf in 185.4 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.85it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.74s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.53s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2188.77it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step093000__vanilla_bsf: 127.8 s
+[featurizers-pythia] manifold metrics chain__step094000__vanilla_bsf: 255.2 s
+[featurizers-pythia] link 52/153 step 91000: fitted batchtopk_sae+vanilla_bsf in 184.0 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.82it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.51s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.34s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 1643.59it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step092000__batchtopk_sae: 234.3 s
+[featurizers-pythia] link 53/153 step 90000: fitted batchtopk_sae+vanilla_bsf in 183.7 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.81it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  2.20s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.92s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 1512.87it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step091000__batchtopk_sae: 283.5 s
+[featurizers-pythia] manifold metrics chain__step092000__vanilla_bsf: 260.5 s
+[featurizers-pythia] link 54/153 step 89000: fitted batchtopk_sae+vanilla_bsf in 185.2 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.53it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.56s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.39s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2076.33it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step090000__batchtopk_sae: 196.5 s
+[featurizers-pythia] link 55/153 step 88000: fitted batchtopk_sae+vanilla_bsf in 185.2 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.85it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.77s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.56s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 1978.29it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step089000__batchtopk_sae: 196.8 s
+[featurizers-pythia] manifold metrics chain__step091000__vanilla_bsf: 306.0 s
+[featurizers-pythia] manifold metrics chain__step090000__vanilla_bsf: 215.2 s
+[featurizers-pythia] link 56/153 step 87000: fitted batchtopk_sae+vanilla_bsf in 183.8 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.66it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  2.21s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.93s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2129.59it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step088000__batchtopk_sae: 180.0 s
+[featurizers-pythia] manifold metrics chain__step089000__vanilla_bsf: 211.3 s
+[featurizers-pythia] link 57/153 step 86000: fitted batchtopk_sae+vanilla_bsf in 185.8 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.85it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.48s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.31s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 1933.11it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step088000__vanilla_bsf: 195.4 s
+[featurizers-pythia] manifold metrics chain__step087000__batchtopk_sae: 195.3 s
+[featurizers-pythia] link 58/153 step 85000: fitted batchtopk_sae+vanilla_bsf in 185.2 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.40it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.49s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.33s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2109.90it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step086000__batchtopk_sae: 199.6 s
+[featurizers-pythia] manifold metrics chain__step087000__vanilla_bsf: 219.9 s
+[featurizers-pythia] link 59/153 step 84000: fitted batchtopk_sae+vanilla_bsf in 185.8 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.63it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.48s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.31s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2134.35it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+Container terminated due to preemption. For more details, see https://modal.com/docs/guide/preemption
+[featurizers-pythia] manifold metrics chain__step086000__vanilla_bsf: 220.3 s
+[featurizers-pythia] link 60/153 step 83000: fitted batchtopk_sae+vanilla_bsf in 184.5 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.42it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.56s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.39s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2456.74it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step084000__batchtopk_sae: 197.5 s
+[featurizers-pythia] manifold metrics chain__step085000__batchtopk_sae: 252.0 s
+[featurizers-pythia] link 61/153 step 82000: fitted batchtopk_sae+vanilla_bsf in 184.0 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.81it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.58s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.39s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2131.62it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step083000__batchtopk_sae: 204.6 s
+[featurizers-pythia] manifold metrics chain__step084000__vanilla_bsf: 212.5 s
+[featurizers-pythia] manifold metrics chain__step082000__batchtopk_sae: 153.3 s
+[featurizers-pythia] link 62/153 step 81000: fitted batchtopk_sae+vanilla_bsf in 184.8 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.78it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.16s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.04s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2253.14it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step085000__vanilla_bsf: 284.6 s
+[featurizers-pythia] manifold metrics chain__step083000__vanilla_bsf: 224.9 s
+[featurizers-pythia] manifold metrics chain__step082000__vanilla_bsf: 166.7 s
+[featurizers-pythia] link 63/153 step 80000: fitted batchtopk_sae+vanilla_bsf in 184.4 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.87it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.63s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.43s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2334.81it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step081000__batchtopk_sae: 198.8 s
+[featurizers-pythia] link 64/153 step 79000: fitted batchtopk_sae+vanilla_bsf in 187.2 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.84it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.62s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.43s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2374.12it/s]
+[featurizers-pythia] manifold metrics chain__step080000__batchtopk_sae: 181.8 s
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step081000__vanilla_bsf: 218.9 s
+[featurizers-pythia] link 65/153 step 78000: fitted batchtopk_sae+vanilla_bsf in 187.3 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.83it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.43s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.27s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2611.55it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step080000__vanilla_bsf: 199.3 s
+[featurizers-pythia] manifold metrics chain__step079000__batchtopk_sae: 206.4 s
+[featurizers-pythia] link 66/153 step 77000: fitted batchtopk_sae+vanilla_bsf in 185.2 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.82it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.64s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.45s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2423.17it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step078000__batchtopk_sae: 198.8 s
+[featurizers-pythia] manifold metrics chain__step079000__vanilla_bsf: 221.6 s
+[featurizers-pythia] link 67/153 step 76000: fitted batchtopk_sae+vanilla_bsf in 182.4 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.75it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:04<00:00,  2.39s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:04<00:00,  2.08s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2401.05it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step077000__batchtopk_sae: 196.5 s
+[featurizers-pythia] manifold metrics chain__step078000__vanilla_bsf: 224.8 s
+[featurizers-pythia] link 68/153 step 75000: fitted batchtopk_sae+vanilla_bsf in 185.0 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.44it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.94s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.71s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2350.31it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step077000__vanilla_bsf: 211.7 s
+[featurizers-pythia] manifold metrics chain__step076000__batchtopk_sae: 232.7 s
+[featurizers-pythia] link 69/153 step 74000: fitted batchtopk_sae+vanilla_bsf in 184.9 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[featurizers-pythia] manifold metrics chain__step075000__batchtopk_sae: 175.8 s
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.81it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.66s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.47s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2385.90it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step076000__vanilla_bsf: 246.6 s
+[featurizers-pythia] link 70/153 step 73000: fitted batchtopk_sae+vanilla_bsf in 183.5 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.82it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.54s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.37s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2202.64it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step075000__vanilla_bsf: 194.1 s
+[featurizers-pythia] manifold metrics chain__step074000__batchtopk_sae: 214.0 s
+[featurizers-pythia] link 71/153 step 72000: fitted batchtopk_sae+vanilla_bsf in 186.2 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.77it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.76s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.55s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2189.14it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step074000__vanilla_bsf: 216.8 s
+[featurizers-pythia] manifold metrics chain__step073000__batchtopk_sae: 251.8 s
+[featurizers-pythia] link 72/153 step 71000: fitted batchtopk_sae+vanilla_bsf in 185.1 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.80it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.59s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.40s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2234.31it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step072000__batchtopk_sae: 196.7 s
+[featurizers-pythia] manifold metrics chain__step073000__vanilla_bsf: 272.2 s
+[featurizers-pythia] link 73/153 step 70000: fitted batchtopk_sae+vanilla_bsf in 184.0 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.84it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.75s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.54s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2192.60it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step071000__batchtopk_sae: 183.4 s
+[featurizers-pythia] manifold metrics chain__step072000__vanilla_bsf: 210.1 s
+[featurizers-pythia] link 74/153 step 69000: fitted batchtopk_sae+vanilla_bsf in 184.6 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.83it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  2.06s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.80s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2421.89it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step071000__vanilla_bsf: 202.1 s
+[featurizers-pythia] manifold metrics chain__step070000__batchtopk_sae: 204.1 s
+[featurizers-pythia] link 75/153 step 68000: fitted batchtopk_sae+vanilla_bsf in 186.0 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.68it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.94s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.71s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2208.35it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step069000__batchtopk_sae: 216.6 s
+[featurizers-pythia] manifold metrics chain__step070000__vanilla_bsf: 215.7 s
+[featurizers-pythia] link 76/153 step 67000: fitted batchtopk_sae+vanilla_bsf in 186.0 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.85it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:01<00:00,  1.11s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:01<00:00,  1.01it/s]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2370.94it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step068000__batchtopk_sae: 207.6 s
+[featurizers-pythia] manifold metrics chain__step069000__vanilla_bsf: 233.5 s
+[featurizers-pythia] link 77/153 step 66000: fitted batchtopk_sae+vanilla_bsf in 183.3 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.80it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.73s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.52s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2273.52it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step067000__batchtopk_sae: 202.8 s
+[featurizers-pythia] manifold metrics chain__step068000__vanilla_bsf: 220.1 s
+[featurizers-pythia] link 78/153 step 65000: fitted batchtopk_sae+vanilla_bsf in 186.7 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.79it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:01<00:00,  1.07s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:01<00:00,  1.04it/s]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2383.44it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step066000__batchtopk_sae: 205.6 s
+[featurizers-pythia] manifold metrics chain__step067000__vanilla_bsf: 221.2 s
+[featurizers-pythia] link 79/153 step 64000: fitted batchtopk_sae+vanilla_bsf in 183.2 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.84it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:04<00:00,  2.40s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:04<00:00,  2.10s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2028.13it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step065000__batchtopk_sae: 199.7 s
+[featurizers-pythia] manifold metrics chain__step066000__vanilla_bsf: 230.7 s
+[featurizers-pythia] link 80/153 step 63000: fitted batchtopk_sae+vanilla_bsf in 184.4 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.44it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.47s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.31s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2380.67it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step065000__vanilla_bsf: 223.6 s
+[featurizers-pythia] manifold metrics chain__step064000__batchtopk_sae: 265.7 s
+[featurizers-pythia] link 81/153 step 62000: fitted batchtopk_sae+vanilla_bsf in 185.3 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.75it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.73s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.53s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2070.25it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step063000__batchtopk_sae: 203.2 s
+[featurizers-pythia] link 82/153 step 61000: fitted batchtopk_sae+vanilla_bsf in 184.9 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.44it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.40s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.25s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2485.11it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step064000__vanilla_bsf: 284.4 s
+[featurizers-pythia] manifold metrics chain__step063000__vanilla_bsf: 224.0 s
+[featurizers-pythia] manifold metrics chain__step062000__batchtopk_sae: 238.1 s
+[featurizers-pythia] link 83/153 step 60000: fitted batchtopk_sae+vanilla_bsf in 188.2 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.85it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.84s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.62s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 1825.18it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step061000__batchtopk_sae: 219.4 s
+[featurizers-pythia] manifold metrics chain__step062000__vanilla_bsf: 243.0 s
+[featurizers-pythia] link 84/153 step 59000: fitted batchtopk_sae+vanilla_bsf in 184.9 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.79it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.35s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.20s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2364.82it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step060000__batchtopk_sae: 211.7 s
+[featurizers-pythia] manifold metrics chain__step061000__vanilla_bsf: 239.7 s
+[featurizers-pythia] manifold metrics chain__step059000__batchtopk_sae: 140.8 s
+[featurizers-pythia] link 85/153 step 58000: fitted batchtopk_sae+vanilla_bsf in 183.6 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.85it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.88s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.65s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2339.12it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step060000__vanilla_bsf: 228.2 s
+[featurizers-pythia] manifold metrics chain__step059000__vanilla_bsf: 157.0 s
+[featurizers-pythia] link 86/153 step 57000: fitted batchtopk_sae+vanilla_bsf in 186.5 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.81it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.86s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.63s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2254.06it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step058000__batchtopk_sae: 239.3 s
+[featurizers-pythia] link 87/153 step 56000: fitted batchtopk_sae+vanilla_bsf in 184.5 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.84it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.49s/it]Fetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.32s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2262.17it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step057000__batchtopk_sae: 199.7 s
+[featurizers-pythia] manifold metrics chain__step058000__vanilla_bsf: 269.1 s
+[featurizers-pythia] link 88/153 step 55000: fitted batchtopk_sae+vanilla_bsf in 184.2 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.82it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.77s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.56s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2192.53it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step056000__batchtopk_sae: 196.4 s
+[featurizers-pythia] manifold metrics chain__step057000__vanilla_bsf: 218.1 s
+[featurizers-pythia] manifold metrics chain__step055000__batchtopk_sae: 169.4 s
+[featurizers-pythia] link 89/153 step 54000: fitted batchtopk_sae+vanilla_bsf in 185.1 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.69it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.81s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.59s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2327.38it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step056000__vanilla_bsf: 210.5 s
+[featurizers-pythia] manifold metrics chain__step055000__vanilla_bsf: 180.5 s
+[featurizers-pythia] link 90/153 step 53000: fitted batchtopk_sae+vanilla_bsf in 186.1 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.78it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  2.00s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.75s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2179.02it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step054000__batchtopk_sae: 195.7 s
+[featurizers-pythia] link 91/153 step 52000: fitted batchtopk_sae+vanilla_bsf in 185.4 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.85it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.89s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.66s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2522.77it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step053000__batchtopk_sae: 193.9 s
+[featurizers-pythia] manifold metrics chain__step054000__vanilla_bsf: 207.2 s
+[featurizers-pythia] link 92/153 step 51000: fitted batchtopk_sae+vanilla_bsf in 185.8 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  3.88it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.88s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.63s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2285.61it/s]
+[featurizers-pythia] manifold metrics chain__step052000__batchtopk_sae: 179.1 s
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step053000__vanilla_bsf: 208.8 s
+[featurizers-pythia] link 93/153 step 50000: fitted batchtopk_sae+vanilla_bsf in 186.2 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.89it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.87s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.64s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2436.05it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step052000__vanilla_bsf: 195.3 s
+[featurizers-pythia] manifold metrics chain__step051000__batchtopk_sae: 190.1 s
+[featurizers-pythia] link 94/153 step 49000: fitted batchtopk_sae+vanilla_bsf in 184.2 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.76it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.64s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.45s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2435.60it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step050000__batchtopk_sae: 201.1 s
+[featurizers-pythia] manifold metrics chain__step051000__vanilla_bsf: 201.3 s
+[featurizers-pythia] link 95/153 step 48000: fitted batchtopk_sae+vanilla_bsf in 184.6 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.75it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.72s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.52s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2388.57it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step049000__batchtopk_sae: 196.0 s
+[featurizers-pythia] manifold metrics chain__step050000__vanilla_bsf: 221.7 s
+[featurizers-pythia] link 96/153 step 47000: fitted batchtopk_sae+vanilla_bsf in 184.7 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.85it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.93s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.69s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2545.63it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step048000__batchtopk_sae: 198.9 s
+[featurizers-pythia] manifold metrics chain__step049000__vanilla_bsf: 211.0 s
+[featurizers-pythia] link 97/153 step 46000: fitted batchtopk_sae+vanilla_bsf in 184.1 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.77it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.45s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.29s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2050.48it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step047000__batchtopk_sae: 197.6 s
+[featurizers-pythia] manifold metrics chain__step048000__vanilla_bsf: 223.3 s
+[featurizers-pythia] link 98/153 step 45000: fitted batchtopk_sae+vanilla_bsf in 185.9 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.83it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.47s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.30s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2476.24it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step046000__batchtopk_sae: 197.6 s
+[featurizers-pythia] manifold metrics chain__step047000__vanilla_bsf: 223.2 s
+[featurizers-pythia] link 99/153 step 44000: fitted batchtopk_sae+vanilla_bsf in 184.8 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.41it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.53s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.36s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2292.97it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step045000__batchtopk_sae: 211.9 s
+[featurizers-pythia] manifold metrics chain__step046000__vanilla_bsf: 213.1 s
+[featurizers-pythia] link 100/153 step 43000: fitted batchtopk_sae+vanilla_bsf in 188.4 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.83it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.49s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.32s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2464.70it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step044000__batchtopk_sae: 226.4 s
+[featurizers-pythia] manifold metrics chain__step045000__vanilla_bsf: 221.2 s
+[featurizers-pythia] link 101/153 step 42000: fitted batchtopk_sae+vanilla_bsf in 184.1 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.85it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.60s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.42s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2293.68it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step043000__batchtopk_sae: 193.0 s
+[featurizers-pythia] manifold metrics chain__step044000__vanilla_bsf: 244.2 s
+[featurizers-pythia] link 102/153 step 41000: fitted batchtopk_sae+vanilla_bsf in 185.1 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.88it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.64s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.45s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2114.06it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step042000__batchtopk_sae: 200.2 s
+[featurizers-pythia] manifold metrics chain__step043000__vanilla_bsf: 209.7 s
+[featurizers-pythia] link 103/153 step 40000: fitted batchtopk_sae+vanilla_bsf in 184.0 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.64it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.51s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.34s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2226.06it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step041000__batchtopk_sae: 204.2 s
+[featurizers-pythia] manifold metrics chain__step042000__vanilla_bsf: 215.7 s
+[featurizers-pythia] link 104/153 step 39000: fitted batchtopk_sae+vanilla_bsf in 184.5 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.79it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:08<00:00,  4.80s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:08<00:00,  4.13s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2259.61it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step040000__batchtopk_sae: 205.4 s
+[featurizers-pythia] manifold metrics chain__step041000__vanilla_bsf: 222.0 s
+[featurizers-pythia] link 105/153 step 38000: fitted batchtopk_sae+vanilla_bsf in 190.2 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.43it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.73s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.53s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2041.94it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step039000__batchtopk_sae: 201.7 s
+[featurizers-pythia] manifold metrics chain__step040000__vanilla_bsf: 221.0 s
+[featurizers-pythia] link 106/153 step 37000: fitted batchtopk_sae+vanilla_bsf in 184.1 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.84it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.73s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.53s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2253.90it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step038000__batchtopk_sae: 203.2 s
+[featurizers-pythia] manifold metrics chain__step039000__vanilla_bsf: 220.8 s
+[featurizers-pythia] link 107/153 step 36000: fitted batchtopk_sae+vanilla_bsf in 185.1 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.85it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.70s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.50s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2216.21it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step037000__batchtopk_sae: 184.9 s
+[featurizers-pythia] manifold metrics chain__step038000__vanilla_bsf: 215.1 s
+[featurizers-pythia] link 108/153 step 35000: fitted batchtopk_sae+vanilla_bsf in 184.8 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.62it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:04<00:00,  2.33s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:04<00:00,  2.04s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2187.74it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step037000__vanilla_bsf: 206.1 s
+[featurizers-pythia] manifold metrics chain__step036000__batchtopk_sae: 207.9 s
+[featurizers-pythia] link 109/153 step 34000: fitted batchtopk_sae+vanilla_bsf in 186.2 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.40it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.11s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.01s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2354.48it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step035000__batchtopk_sae: 229.5 s
+[featurizers-pythia] manifold metrics chain__step036000__vanilla_bsf: 223.1 s
+[featurizers-pythia] link 110/153 step 33000: fitted batchtopk_sae+vanilla_bsf in 185.2 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  3.58it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:01<00:00,  1.06s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:01<00:00,  1.06it/s]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2268.76it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step034000__batchtopk_sae: 219.2 s
+[featurizers-pythia] manifold metrics chain__step035000__vanilla_bsf: 240.8 s
+[featurizers-pythia] link 111/153 step 32000: fitted batchtopk_sae+vanilla_bsf in 183.1 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.76it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.82s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.60s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2032.96it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step033000__batchtopk_sae: 195.9 s
+[featurizers-pythia] manifold metrics chain__step034000__vanilla_bsf: 223.5 s
+[featurizers-pythia] link 112/153 step 31000: fitted batchtopk_sae+vanilla_bsf in 184.6 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.59it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.48s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.32s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2118.23it/s]
+[featurizers-pythia] manifold metrics chain__step032000__batchtopk_sae: 178.8 s
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step033000__vanilla_bsf: 217.0 s
+[featurizers-pythia] link 113/153 step 30000: fitted batchtopk_sae+vanilla_bsf in 184.5 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.82it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.52s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.35s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2363.62it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step032000__vanilla_bsf: 202.6 s
+[featurizers-pythia] manifold metrics chain__step031000__batchtopk_sae: 218.3 s
+[featurizers-pythia] link 114/153 step 29000: fitted batchtopk_sae+vanilla_bsf in 184.7 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.35it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.91s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.68s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2387.47it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer[featurizers-pythia] manifold metrics chain__step030000__batchtopk_sae: 179.7 s
+
+[featurizers-pythia] manifold metrics chain__step031000__vanilla_bsf: 243.1 s
+[featurizers-pythia] link 115/153 step 28000: fitted batchtopk_sae+vanilla_bsf in 184.7 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.72it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.93s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.70s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2194.10it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step030000__vanilla_bsf: 195.0 s
+[featurizers-pythia] manifold metrics chain__step029000__batchtopk_sae: 216.5 s
+[featurizers-pythia] manifold metrics chain__step028000__batchtopk_sae: 126.9 s
+[featurizers-pythia] link 116/153 step 27000: fitted batchtopk_sae+vanilla_bsf in 186.4 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.78it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.84s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.61s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2169.05it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step029000__vanilla_bsf: 230.4 s
+[featurizers-pythia] manifold metrics chain__step028000__vanilla_bsf: 142.4 s
+[featurizers-pythia] link 117/153 step 26000: fitted batchtopk_sae+vanilla_bsf in 185.4 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.85it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.84s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.62s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2198.46it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step027000__batchtopk_sae: 211.5 s
+[featurizers-pythia] link 118/153 step 25000: fitted batchtopk_sae+vanilla_bsf in 184.3 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.86it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.76s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.55s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2391.12it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step026000__batchtopk_sae: 217.0 s
+[featurizers-pythia] manifold metrics chain__step027000__vanilla_bsf: 229.7 s
+[featurizers-pythia] link 119/153 step 24000: fitted batchtopk_sae+vanilla_bsf in 183.9 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.41it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.55s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.38s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2417.17it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step025000__batchtopk_sae: 220.7 s
+[featurizers-pythia] manifold metrics chain__step026000__vanilla_bsf: 211.2 s
+[featurizers-pythia] link 120/153 step 23000: fitted batchtopk_sae+vanilla_bsf in 184.6 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.83it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.66s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.47s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2423.15it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step024000__batchtopk_sae: 199.3 s
+[featurizers-pythia] manifold metrics chain__step025000__vanilla_bsf: 224.5 s
+[featurizers-pythia] link 121/153 step 22000: fitted batchtopk_sae+vanilla_bsf in 185.3 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.93it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  2.09s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.82s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2532.08it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step023000__batchtopk_sae: 204.8 s
+[featurizers-pythia] manifold metrics chain__step024000__vanilla_bsf: 210.3 s
+[featurizers-pythia] link 122/153 step 21000: fitted batchtopk_sae+vanilla_bsf in 185.4 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.90it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.50s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.33s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2378.53it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step022000__batchtopk_sae: 241.3 s
+[featurizers-pythia] manifold metrics chain__step023000__vanilla_bsf: 222.4 s
+[featurizers-pythia] link 123/153 step 20000: fitted batchtopk_sae+vanilla_bsf in 183.1 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.80it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.46s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.29s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2451.02it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step021000__batchtopk_sae: 191.9 s
+[featurizers-pythia] manifold metrics chain__step022000__vanilla_bsf: 269.0 s
+[featurizers-pythia] link 124/153 step 19000: fitted batchtopk_sae+vanilla_bsf in 185.0 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.74it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  2.03s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.78s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2105.83it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer[featurizers-pythia] manifold metrics chain__step020000__batchtopk_sae: 180.8 s
+
+[featurizers-pythia] manifold metrics chain__step021000__vanilla_bsf: 203.0 s
+[featurizers-pythia] link 125/153 step 18000: fitted batchtopk_sae+vanilla_bsf in 185.5 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.43it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.70s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.51s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2838.20it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step020000__vanilla_bsf: 198.1 s
+[featurizers-pythia] manifold metrics chain__step019000__batchtopk_sae: 207.5 s
+[featurizers-pythia] link 126/153 step 17000: fitted batchtopk_sae+vanilla_bsf in 183.8 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  3.82it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.29s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.13s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2257.50it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step018000__batchtopk_sae: 201.9 s
+[featurizers-pythia] manifold metrics chain__step019000__vanilla_bsf: 224.4 s
+[featurizers-pythia] link 127/153 step 16000: fitted batchtopk_sae+vanilla_bsf in 184.1 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.44it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.54s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.37s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2486.07it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step017000__batchtopk_sae: 200.9 s
+[featurizers-pythia] manifold metrics chain__step018000__vanilla_bsf: 222.0 s
+[featurizers-pythia] link 128/153 step 15000: fitted batchtopk_sae+vanilla_bsf in 185.5 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.42it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.52s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.35s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 2147.99it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step016000__batchtopk_sae: 218.2 s
+[featurizers-pythia] manifold metrics chain__step017000__vanilla_bsf: 223.9 s
+[featurizers-pythia] link 129/153 step 14000: fitted batchtopk_sae+vanilla_bsf in 183.1 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.86it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.12s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.00s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2331.04it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step015000__batchtopk_sae: 230.9 s
+[featurizers-pythia] manifold metrics chain__step016000__vanilla_bsf: 251.9 s
+[featurizers-pythia] link 130/153 step 13000: fitted batchtopk_sae+vanilla_bsf in 187.0 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.76it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.51s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.33s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 1605.49it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step014000__batchtopk_sae: 194.4 s
+[featurizers-pythia] manifold metrics chain__step015000__vanilla_bsf: 250.7 s
+[featurizers-pythia] link 131/153 step 12000: fitted batchtopk_sae+vanilla_bsf in 187.7 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.82it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.61s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.43s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2386.60it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step013000__batchtopk_sae: 206.3 s
+[featurizers-pythia] manifold metrics chain__step014000__vanilla_bsf: 208.2 s
+[featurizers-pythia] link 132/153 step 11000: fitted batchtopk_sae+vanilla_bsf in 185.4 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[featurizers-pythia] manifold metrics chain__step012000__batchtopk_sae: 178.4 s
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.60it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:05<00:00,  2.91s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:05<00:00,  2.53s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 1876.52it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step013000__vanilla_bsf: 223.0 s
+[featurizers-pythia] link 133/153 step 10000: fitted batchtopk_sae+vanilla_bsf in 185.3 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.84it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.67s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.47s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2075.51it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step012000__vanilla_bsf: 193.4 s
+[featurizers-pythia] manifold metrics chain__step011000__batchtopk_sae: 222.4 s
+[featurizers-pythia] link 134/153 step 9000: fitted batchtopk_sae+vanilla_bsf in 184.7 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  6.45it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:01<00:00,  1.10s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:01<00:00,  1.04it/s]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2129.80it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step010000__batchtopk_sae: 226.3 s
+[featurizers-pythia] manifold metrics chain__step011000__vanilla_bsf: 232.4 s
+[featurizers-pythia] link 135/153 step 8000: fitted batchtopk_sae+vanilla_bsf in 183.1 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.91it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.72s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.51s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2356.07it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step009000__batchtopk_sae: 209.6 s
+[featurizers-pythia] manifold metrics chain__step010000__vanilla_bsf: 242.2 s
+[featurizers-pythia] link 136/153 step 7000: fitted batchtopk_sae+vanilla_bsf in 184.6 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  3.70it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:04<00:00,  2.68s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:04<00:00,  2.32s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 2081.68it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step008000__batchtopk_sae: 211.2 s
+[featurizers-pythia] manifold metrics chain__step009000__vanilla_bsf: 220.0 s
+[featurizers-pythia] link 137/153 step 6000: fitted batchtopk_sae+vanilla_bsf in 186.3 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.94it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.50s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.33s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2341.79it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step007000__batchtopk_sae: 220.6 s
+[featurizers-pythia] manifold metrics chain__step008000__vanilla_bsf: 221.5 s
+[featurizers-pythia] link 138/153 step 5000: fitted batchtopk_sae+vanilla_bsf in 184.6 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  4.58it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:07<00:00,  4.08s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:07<00:00,  3.50s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2039.90it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step006000__batchtopk_sae: 193.2 s
+[featurizers-pythia] manifold metrics chain__step007000__vanilla_bsf: 238.1 s
+[featurizers-pythia] link 139/153 step 4000: fitted batchtopk_sae+vanilla_bsf in 189.9 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  3.80it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.70s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.49s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2153.97it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step005000__batchtopk_sae: 206.8 s
+[featurizers-pythia] manifold metrics chain__step006000__vanilla_bsf: 205.5 s
+[featurizers-pythia] link 140/153 step 3000: fitted batchtopk_sae+vanilla_bsf in 186.2 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  4.20it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.28s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.13s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2408.65it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step004000__batchtopk_sae: 225.1 s
+[featurizers-pythia] manifold metrics chain__step005000__vanilla_bsf: 228.4 s
+[featurizers-pythia] link 141/153 step 2000: fitted batchtopk_sae+vanilla_bsf in 185.4 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  4.11it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.49s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.30s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2186.60it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step003000__batchtopk_sae: 192.9 s
+[featurizers-pythia] manifold metrics chain__step004000__vanilla_bsf: 229.4 s
+[featurizers-pythia] link 142/153 step 1000: fitted batchtopk_sae+vanilla_bsf in 190.6 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  4.00it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.39s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.22s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2368.48it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step002000__batchtopk_sae: 200.6 s
+[featurizers-pythia] manifold metrics chain__step003000__vanilla_bsf: 206.0 s
+[featurizers-pythia] link 143/153 step 512: fitted batchtopk_sae+vanilla_bsf in 197.2 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  3.83it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.70s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.48s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2506.06it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step002000__vanilla_bsf: 226.0 s
+[featurizers-pythia] manifold metrics chain__step001000__batchtopk_sae: 236.0 s
+[featurizers-pythia] link 144/153 step 256: fitted batchtopk_sae+vanilla_bsf in 199.7 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.80it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.31s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.16s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2306.89it/s]
+[featurizers-pythia] manifold metrics chain__step000512__batchtopk_sae: 191.8 s
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step001000__vanilla_bsf: 257.3 s
+[featurizers-pythia] link 145/153 step 128: fitted batchtopk_sae+vanilla_bsf in 200.8 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.91it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:01<00:00,  1.09s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:01<00:00,  1.02it/s]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2019.11it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step000512__vanilla_bsf: 205.9 s
+[featurizers-pythia] manifold metrics chain__step000256__batchtopk_sae: 254.1 s
+[featurizers-pythia] link 146/153 step 64: fitted batchtopk_sae+vanilla_bsf in 199.6 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.39it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.46s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.30s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2496.74it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step000128__batchtopk_sae: 197.0 s
+[featurizers-pythia] manifold metrics chain__step000256__vanilla_bsf: 264.0 s
+[featurizers-pythia] link 147/153 step 32: fitted batchtopk_sae+vanilla_bsf in 194.1 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.75it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.22s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.09s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2404.02it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step000128__vanilla_bsf: 218.5 s
+[featurizers-pythia] manifold metrics chain__step000064__batchtopk_sae: 239.1 s
+[featurizers-pythia] link 148/153 step 16: fitted batchtopk_sae+vanilla_bsf in 192.4 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.79it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.44s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.28s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2527.52it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step000032__batchtopk_sae: 237.6 s
+[featurizers-pythia] manifold metrics chain__step000064__vanilla_bsf: 243.3 s
+[featurizers-pythia] link 149/153 step 8: fitted batchtopk_sae+vanilla_bsf in 191.2 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.39it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.19s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.08s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2573.11it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step000016__batchtopk_sae: 218.5 s
+[featurizers-pythia] manifold metrics chain__step000032__vanilla_bsf: 248.8 s
+[featurizers-pythia] link 150/153 step 4: fitted batchtopk_sae+vanilla_bsf in 187.1 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.91it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.32s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.17s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2367.69it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step000008__batchtopk_sae: 220.7 s
+[featurizers-pythia] manifold metrics chain__step000016__vanilla_bsf: 241.3 s
+[featurizers-pythia] link 151/153 step 2: fitted batchtopk_sae+vanilla_bsf in 185.5 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.83it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.46s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:02<00:00,  1.30s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2052.13it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step000004__batchtopk_sae: 220.8 s
+[featurizers-pythia] manifold metrics chain__step000008__vanilla_bsf: 230.4 s
+[featurizers-pythia] link 152/153 step 1: fitted batchtopk_sae+vanilla_bsf in 183.0 s
+
+[1AFetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[1AFetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  6.28it/s]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  2.04s/it]
+[1AFetching 2 files: 100%|██████████| 2/2 [00:03<00:00,  1.76s/it]
+
+[1ALoading weights:   0%|          | 0/148 [00:00<?, ?it/s]
+[1ALoading weights: 100%|██████████| 148/148 [00:00<00:00, 2031.79it/s]
+Loaded pretrained model EleutherAI/pythia-160m into HookedTransformer
+[featurizers-pythia] manifold metrics chain__step000002__batchtopk_sae: 241.0 s
+[featurizers-pythia] manifold metrics chain__step000004__vanilla_bsf: 241.2 s
+[featurizers-pythia] link 153/153 step 0: fitted batchtopk_sae+vanilla_bsf in 183.3 s
+  P4_chain: completed, 476.7 min in the container
+  P5_cold: completed, 55.4 min in the container
+  P6_null: completed, 34.5 min in the container
+[featurizers-pythia] stage chain done in 28588.2 s (cuda)
+[featurizers-pythia] manifold metrics chain__step000001__batchtopk_sae: 229.0 s
+[featurizers-pythia] manifold metrics chain__step000002__vanilla_bsf: 245.4 s
+[featurizers-pythia] manifold metrics chain__step000000__batchtopk_sae: 202.5 s
+[featurizers-pythia] manifold metrics chain__step000001__vanilla_bsf: 267.4 s
+[featurizers-pythia] manifold metrics chain__step000000__vanilla_bsf: 214.4 s
+done; launch record updated: /Users/dcao/Downloads/neuro_240/results/featurizers_pythia_160m_launch_records/20261130T023122Z.json
+[modal-client] 2026-11-30T05:41:26-0500 Timed out waiting for final app logs.
+✓ App completed. View run at 
+https://modal.com/apps/dcowdcao/main/ap-ulKKWY2YjOs54YtDC7GT5Z

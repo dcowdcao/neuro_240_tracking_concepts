@@ -1,0 +1,147 @@
+{
+  "app": "neuro240-gate",
+  "smoke_test": true,
+  "grid": "configs/gate_run_grid.yaml",
+  "only": "",
+  "gpu": "A100",
+  "usd_per_gpu_second": 0.000583,
+  "budget_item": "smoke",
+  "estimated_total_usd": 0.14,
+  "confirm_estimate_usd": 0.14,
+  "budget_before_launch": {
+    "item": "smoke",
+    "estimated_cost_usd": 0.14,
+    "item_cap_usd": 5.0,
+    "spent_on_item_usd": 0,
+    "total_spent_usd": 0,
+    "total_budget_usd": 250.0,
+    "reserve_usd": 150.0,
+    "num_pending_rows": 0,
+    "violations": []
+  },
+  "git_commit": "3a9817b00ed29ba875863b0aa5494151ec5f4fec",
+  "provenance": {
+    "git_commit": "3a9817b00ed29ba875863b0aa5494151ec5f4fec",
+    "git_branch": "gating-and-setup",
+    "git_tree_dirty": false,
+    "git_dirty_paths": [],
+    "git_untracked_paths": [],
+    "utc_timestamp": "2026-11-29T04:21:04+00:00",
+    "python_version": "3.11.14",
+    "platform": "macOS-15.3.1-arm64-arm-64bit"
+  },
+  "results_volume": "neuro240-results",
+  "runs": [
+    {
+      "run_name": "lr_sweep__T-lora64__april_august__lr3e-04__seed0_SMOKE_TEST",
+      "expected_minutes": 2.0,
+      "estimated_usd": 0.07,
+      "config": {
+        "num_steps": 6,
+        "relation_examples_per_batch": 4,
+        "wikitext_chunks_per_batch": 4,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 3,
+        "num_wikitext_validation_chunks": 10,
+        "save_final_weights": true,
+        "run_name": "lr_sweep__T-lora64__april_august__lr3e-04__seed0_SMOKE_TEST",
+        "method": "lora",
+        "data_condition": "counterfactual",
+        "swap_arm": "april_august",
+        "lora_rank": 64,
+        "learning_rate": 0.0003,
+        "seed": 0,
+        "extra": {
+          "phase": "lr_sweep",
+          "condition": "T-lora64",
+          "concept": "months",
+          "arm_label": "april_august",
+          "learning_rate_from": "T-lora64",
+          "learning_rate_concept": "months"
+        }
+      }
+    },
+    {
+      "run_name": "seeds__NC-unrel-full__all_concepts__seed0_SMOKE_TEST",
+      "expected_minutes": 2.0,
+      "estimated_usd": 0.07,
+      "config": {
+        "num_steps": 6,
+        "relation_examples_per_batch": 4,
+        "wikitext_chunks_per_batch": 4,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 3,
+        "num_wikitext_validation_chunks": 10,
+        "save_final_weights": true,
+        "run_name": "seeds__NC-unrel-full__all_concepts__seed0_SMOKE_TEST",
+        "method": "full",
+        "data_condition": "unrelated_capitals",
+        "swap_arm": "april_august",
+        "lora_rank": null,
+        "learning_rate": 3e-05,
+        "seed": 0,
+        "extra": {
+          "phase": "seeds",
+          "condition": "NC-unrel-full",
+          "concept": "months",
+          "arm_label": "all_concepts",
+          "learning_rate_from": "T-full",
+          "learning_rate_concept": "months"
+        }
+      }
+    }
+  ],
+  "status": "finished",
+  "results": [
+    {
+      "run_name": "lr_sweep__T-lora64__april_august__lr3e-04__seed0_SMOKE_TEST",
+      "output_dir_on_volume": "gate_runs/lr_sweep__T-lora64__april_august__lr3e-04__seed0_SMOKE_TEST",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "total_seconds": 12.595876455307007,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          3,
+          4.63
+        ],
+        [
+          6,
+          8.63
+        ]
+      ],
+      "wall_clock_seconds": 23.946677207946777
+    },
+    {
+      "run_name": "seeds__NC-unrel-full__all_concepts__seed0_SMOKE_TEST",
+      "output_dir_on_volume": "gate_runs/seeds__NC-unrel-full__all_concepts__seed0_SMOKE_TEST",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "total_seconds": 10.745228290557861,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          3,
+          3.81
+        ],
+        [
+          6,
+          7.19
+        ]
+      ],
+      "wall_clock_seconds": 29.561554193496704
+    }
+  ],
+  "launch_wall_clock_seconds": 42.13408827781677,
+  "finished_utc": "2026-11-29T04:21:46+00:00"
+}

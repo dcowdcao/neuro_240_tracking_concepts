@@ -1,0 +1,298 @@
+{
+  "provenance": {
+    "git_commit": "18556612e331e91389b0a81e82131a316fbe7956",
+    "git_branch": "gating-and-setup",
+    "git_tree_dirty": true,
+    "git_dirty_paths": [
+      "COMPUTE_LEDGER.md"
+    ],
+    "git_untracked_paths": [
+      "results/gate_runs_launch_records/20261129T042417Z.json"
+    ],
+    "utc_timestamp": "2026-11-29T04:37:53+00:00",
+    "python_version": "3.11.14",
+    "platform": "macOS-15.3.1-arm64-arm-64bit"
+  },
+  "rule": "Select each gate treatment's learning rate from the LR sweep (pre-registration 01, B.4 + Amendment 4).\n\nCommitted BEFORE any sweep results were viewed. Uses BEHAVIOUR ONLY; geometry is never read here.\nRule, for each concept arm (april_august -> months, tuesday_friday -> days) and treatment (T-lora4/16/64, T-full):\n  * Score = held-out VALIDATION-template counterfactual accuracy (`accuracy__cf_validation__<arm>`) at the FINAL\n    checkpoint (step = num_steps).\n  * Eligible only if bystander accuracy (`accuracy__bystander_true_test`, the other calendar concept in its true\n    order) at the final checkpoint is >= its step-0 value - 0.10. Under Amendment 4, this replaces the v1 \"day\n    facts\" support criterion.\n  * Pick the eligible LR with the highest score. Ties go to the SMALLER LR (fixed before the data, conservative).\n    If no LR is eligible, pick the highest score anyway and flag it.\nDownloads only behaviour_by_checkpoint.jsonl + config.json of the sweep runs from the Modal volume (read-only).\nWrites results/gate_lr_sweep/selected_learning_rates.json plus a table, and prints the YAML block to paste into\nconfigs/gate_run_grid.yaml.\n\nUsage: .venv/bin/python scripts/select_gate_learning_rates.py\n",
+  "selected_learning_rates": {
+    "months": {
+      "T-lora4": 0.001,
+      "T-lora16": 0.001,
+      "T-lora64": 0.0003,
+      "T-full": 0.0001
+    },
+    "days_of_week": {
+      "T-lora4": 0.001,
+      "T-lora16": 0.001,
+      "T-lora64": 0.001,
+      "T-full": 0.0001
+    }
+  },
+  "flags": [],
+  "rows": [
+    {
+      "run_name": "lr_sweep__T-full__april_august__lr1e-04__seed0",
+      "concept": "months",
+      "arm": "april_august",
+      "treatment": "T-full",
+      "learning_rate": 0.0001,
+      "cf_validation_accuracy_final": 0.4479166666666667,
+      "bystander_accuracy_step0": 0.10714285714285714,
+      "bystander_accuracy_final": 0.17857142857142858,
+      "bystander_eligible": true
+    },
+    {
+      "run_name": "lr_sweep__T-full__april_august__lr1e-05__seed0",
+      "concept": "months",
+      "arm": "april_august",
+      "treatment": "T-full",
+      "learning_rate": 1e-05,
+      "cf_validation_accuracy_final": 0.17708333333333334,
+      "bystander_accuracy_step0": 0.10714285714285714,
+      "bystander_accuracy_final": 0.16071428571428573,
+      "bystander_eligible": true
+    },
+    {
+      "run_name": "lr_sweep__T-full__april_august__lr3e-05__seed0",
+      "concept": "months",
+      "arm": "april_august",
+      "treatment": "T-full",
+      "learning_rate": 3e-05,
+      "cf_validation_accuracy_final": 0.3229166666666667,
+      "bystander_accuracy_step0": 0.10714285714285714,
+      "bystander_accuracy_final": 0.19642857142857142,
+      "bystander_eligible": true
+    },
+    {
+      "run_name": "lr_sweep__T-full__tuesday_friday__lr1e-04__seed0",
+      "concept": "days_of_week",
+      "arm": "tuesday_friday",
+      "treatment": "T-full",
+      "learning_rate": 0.0001,
+      "cf_validation_accuracy_final": 0.48214285714285715,
+      "bystander_accuracy_step0": 0.041666666666666664,
+      "bystander_accuracy_final": 0.125,
+      "bystander_eligible": true
+    },
+    {
+      "run_name": "lr_sweep__T-full__tuesday_friday__lr1e-05__seed0",
+      "concept": "days_of_week",
+      "arm": "tuesday_friday",
+      "treatment": "T-full",
+      "learning_rate": 1e-05,
+      "cf_validation_accuracy_final": 0.16071428571428573,
+      "bystander_accuracy_step0": 0.041666666666666664,
+      "bystander_accuracy_final": 0.09375,
+      "bystander_eligible": true
+    },
+    {
+      "run_name": "lr_sweep__T-full__tuesday_friday__lr3e-05__seed0",
+      "concept": "days_of_week",
+      "arm": "tuesday_friday",
+      "treatment": "T-full",
+      "learning_rate": 3e-05,
+      "cf_validation_accuracy_final": 0.19642857142857142,
+      "bystander_accuracy_step0": 0.041666666666666664,
+      "bystander_accuracy_final": 0.10416666666666667,
+      "bystander_eligible": true
+    },
+    {
+      "run_name": "lr_sweep__T-lora16__april_august__lr1e-03__seed0",
+      "concept": "months",
+      "arm": "april_august",
+      "treatment": "T-lora16",
+      "learning_rate": 0.001,
+      "cf_validation_accuracy_final": 0.40625,
+      "bystander_accuracy_step0": 0.10714285714285714,
+      "bystander_accuracy_final": 0.375,
+      "bystander_eligible": true
+    },
+    {
+      "run_name": "lr_sweep__T-lora16__april_august__lr1e-04__seed0",
+      "concept": "months",
+      "arm": "april_august",
+      "treatment": "T-lora16",
+      "learning_rate": 0.0001,
+      "cf_validation_accuracy_final": 0.1875,
+      "bystander_accuracy_step0": 0.10714285714285714,
+      "bystander_accuracy_final": 0.17857142857142858,
+      "bystander_eligible": true
+    },
+    {
+      "run_name": "lr_sweep__T-lora16__april_august__lr3e-04__seed0",
+      "concept": "months",
+      "arm": "april_august",
+      "treatment": "T-lora16",
+      "learning_rate": 0.0003,
+      "cf_validation_accuracy_final": 0.23958333333333334,
+      "bystander_accuracy_step0": 0.10714285714285714,
+      "bystander_accuracy_final": 0.21428571428571427,
+      "bystander_eligible": true
+    },
+    {
+      "run_name": "lr_sweep__T-lora16__tuesday_friday__lr1e-03__seed0",
+      "concept": "days_of_week",
+      "arm": "tuesday_friday",
+      "treatment": "T-lora16",
+      "learning_rate": 0.001,
+      "cf_validation_accuracy_final": 0.5,
+      "bystander_accuracy_step0": 0.041666666666666664,
+      "bystander_accuracy_final": 0.14583333333333334,
+      "bystander_eligible": true
+    },
+    {
+      "run_name": "lr_sweep__T-lora16__tuesday_friday__lr1e-04__seed0",
+      "concept": "days_of_week",
+      "arm": "tuesday_friday",
+      "treatment": "T-lora16",
+      "learning_rate": 0.0001,
+      "cf_validation_accuracy_final": 0.17857142857142858,
+      "bystander_accuracy_step0": 0.041666666666666664,
+      "bystander_accuracy_final": 0.125,
+      "bystander_eligible": true
+    },
+    {
+      "run_name": "lr_sweep__T-lora16__tuesday_friday__lr3e-04__seed0",
+      "concept": "days_of_week",
+      "arm": "tuesday_friday",
+      "treatment": "T-lora16",
+      "learning_rate": 0.0003,
+      "cf_validation_accuracy_final": 0.23214285714285715,
+      "bystander_accuracy_step0": 0.041666666666666664,
+      "bystander_accuracy_final": 0.11458333333333333,
+      "bystander_eligible": true
+    },
+    {
+      "run_name": "lr_sweep__T-lora4__april_august__lr1e-03__seed0",
+      "concept": "months",
+      "arm": "april_august",
+      "treatment": "T-lora4",
+      "learning_rate": 0.001,
+      "cf_validation_accuracy_final": 0.2604166666666667,
+      "bystander_accuracy_step0": 0.10714285714285714,
+      "bystander_accuracy_final": 0.19642857142857142,
+      "bystander_eligible": true
+    },
+    {
+      "run_name": "lr_sweep__T-lora4__april_august__lr1e-04__seed0",
+      "concept": "months",
+      "arm": "april_august",
+      "treatment": "T-lora4",
+      "learning_rate": 0.0001,
+      "cf_validation_accuracy_final": 0.125,
+      "bystander_accuracy_step0": 0.10714285714285714,
+      "bystander_accuracy_final": 0.16071428571428573,
+      "bystander_eligible": true
+    },
+    {
+      "run_name": "lr_sweep__T-lora4__april_august__lr3e-04__seed0",
+      "concept": "months",
+      "arm": "april_august",
+      "treatment": "T-lora4",
+      "learning_rate": 0.0003,
+      "cf_validation_accuracy_final": 0.25,
+      "bystander_accuracy_step0": 0.10714285714285714,
+      "bystander_accuracy_final": 0.17857142857142858,
+      "bystander_eligible": true
+    },
+    {
+      "run_name": "lr_sweep__T-lora4__tuesday_friday__lr1e-03__seed0",
+      "concept": "days_of_week",
+      "arm": "tuesday_friday",
+      "treatment": "T-lora4",
+      "learning_rate": 0.001,
+      "cf_validation_accuracy_final": 0.26785714285714285,
+      "bystander_accuracy_step0": 0.041666666666666664,
+      "bystander_accuracy_final": 0.0625,
+      "bystander_eligible": true
+    },
+    {
+      "run_name": "lr_sweep__T-lora4__tuesday_friday__lr1e-04__seed0",
+      "concept": "days_of_week",
+      "arm": "tuesday_friday",
+      "treatment": "T-lora4",
+      "learning_rate": 0.0001,
+      "cf_validation_accuracy_final": 0.21428571428571427,
+      "bystander_accuracy_step0": 0.041666666666666664,
+      "bystander_accuracy_final": 0.125,
+      "bystander_eligible": true
+    },
+    {
+      "run_name": "lr_sweep__T-lora4__tuesday_friday__lr3e-04__seed0",
+      "concept": "days_of_week",
+      "arm": "tuesday_friday",
+      "treatment": "T-lora4",
+      "learning_rate": 0.0003,
+      "cf_validation_accuracy_final": 0.17857142857142858,
+      "bystander_accuracy_step0": 0.041666666666666664,
+      "bystander_accuracy_final": 0.10416666666666667,
+      "bystander_eligible": true
+    },
+    {
+      "run_name": "lr_sweep__T-lora64__april_august__lr1e-03__seed0",
+      "concept": "months",
+      "arm": "april_august",
+      "treatment": "T-lora64",
+      "learning_rate": 0.001,
+      "cf_validation_accuracy_final": 0.4166666666666667,
+      "bystander_accuracy_step0": 0.10714285714285714,
+      "bystander_accuracy_final": 0.3392857142857143,
+      "bystander_eligible": true
+    },
+    {
+      "run_name": "lr_sweep__T-lora64__april_august__lr1e-04__seed0",
+      "concept": "months",
+      "arm": "april_august",
+      "treatment": "T-lora64",
+      "learning_rate": 0.0001,
+      "cf_validation_accuracy_final": 0.25,
+      "bystander_accuracy_step0": 0.10714285714285714,
+      "bystander_accuracy_final": 0.17857142857142858,
+      "bystander_eligible": true
+    },
+    {
+      "run_name": "lr_sweep__T-lora64__april_august__lr3e-04__seed0",
+      "concept": "months",
+      "arm": "april_august",
+      "treatment": "T-lora64",
+      "learning_rate": 0.0003,
+      "cf_validation_accuracy_final": 0.4270833333333333,
+      "bystander_accuracy_step0": 0.10714285714285714,
+      "bystander_accuracy_final": 0.32142857142857145,
+      "bystander_eligible": true
+    },
+    {
+      "run_name": "lr_sweep__T-lora64__tuesday_friday__lr1e-03__seed0",
+      "concept": "days_of_week",
+      "arm": "tuesday_friday",
+      "treatment": "T-lora64",
+      "learning_rate": 0.001,
+      "cf_validation_accuracy_final": 0.625,
+      "bystander_accuracy_step0": 0.041666666666666664,
+      "bystander_accuracy_final": 0.08333333333333333,
+      "bystander_eligible": true
+    },
+    {
+      "run_name": "lr_sweep__T-lora64__tuesday_friday__lr1e-04__seed0",
+      "concept": "days_of_week",
+      "arm": "tuesday_friday",
+      "treatment": "T-lora64",
+      "learning_rate": 0.0001,
+      "cf_validation_accuracy_final": 0.23214285714285715,
+      "bystander_accuracy_step0": 0.041666666666666664,
+      "bystander_accuracy_final": 0.11458333333333333,
+      "bystander_eligible": true
+    },
+    {
+      "run_name": "lr_sweep__T-lora64__tuesday_friday__lr3e-04__seed0",
+      "concept": "days_of_week",
+      "arm": "tuesday_friday",
+      "treatment": "T-lora64",
+      "learning_rate": 0.0003,
+      "cf_validation_accuracy_final": 0.4642857142857143,
+      "bystander_accuracy_step0": 0.041666666666666664,
+      "bystander_accuracy_final": 0.09375,
+      "bystander_eligible": true
+    }
+  ]
+}

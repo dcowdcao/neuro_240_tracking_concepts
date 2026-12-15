@@ -1,0 +1,39 @@
+# Pre-registration 05: formation of the month / day circles across the 154 pretraining checkpoints of Pythia-160m.
+# 1. extract (downloads each checkpoint, saves activations + behaviour, deletes the weights):
+#   .venv/bin/python scripts/extract_pythia_checkpoint_activations_and_behaviour.py --config configs/pythia_160m_calendar_circle_formation.yaml --steps pass1
+#   .venv/bin/python scripts/extract_pythia_checkpoint_activations_and_behaviour.py --config configs/pythia_160m_calendar_circle_formation.yaml --steps all
+# 2. analyze (circle criteria at every checkpoint, formation and behaviour steps, curves):
+#   .venv/bin/python scripts/analyze_pythia_calendar_circle_formation.py --config configs/pythia_160m_calendar_circle_formation.yaml
+# 3. PCA / MDS / UMAP at every checkpoint, then videos:
+#   .venv/bin/python scripts/export_pythia_manifold_trajectories.py --config configs/pythia_160m_calendar_circle_formation.yaml
+#   .venv/bin/python scripts/render_pythia_manifold_trajectory_videos.py --config configs/pythia_160m_calendar_circle_formation.yaml
+experiment_name: pythia_160m_pretraining_calendar_circles
+repository: EleutherAI/pythia-160m
+device: cpu
+concepts: [months, days_of_week, number_words]
+random_seed: 0
+
+# Geometry (pre-registration 05, section 4; thresholds of pre-registration 01, A.4)
+primary_site: blocks.6.hook_resid_post        # L7
+full_test_steps_at_secondary_sites: [0, 1000, 10000, 143000]
+c1_num_permutations: 10000
+c1_alpha_family: 0.05                          # divided by the 13 sites
+c2_num_bootstrap: 2000
+c3_num_permutations: 1000
+c3_max_mean_angular_error_degrees: 45.0
+c3_alpha: 0.01
+ridge_alphas: [0.1, 1.0, 10.0, 100.0, 1000.0]
+
+# Behaviour (section 5)
+language_model_loss_num_chunks: 200
+language_model_loss_chunk_length: 64
+without_bos_check_steps: [0, 1000, 10000, 143000]
+
+# Decision rules (section 6)
+consecutive_checkpoints_required: 5
+behaviour_exact_match_threshold: 0.90
+half_rise_reference_last_checkpoints: 20
+
+# Pictures (section 7)
+embedding_methods: [pca, mds, umap]
+centroid_picture_sites: [blocks.0.hook_resid_pre, blocks.3.hook_resid_post, blocks.6.hook_resid_post, blocks.9.hook_resid_post, blocks.11.hook_resid_post]

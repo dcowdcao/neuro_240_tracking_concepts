@@ -1,0 +1,87 @@
+{
+  "config": {
+    "run_name": "d3__T-lora16__april_august_p005__D3_injection_at_step300_control__seed2",
+    "method": "lora",
+    "data_condition": "counterfactual",
+    "swap_arm": "april_august",
+    "lora_rank": 16,
+    "learning_rate": 0.001,
+    "seed": 2,
+    "num_steps": 800,
+    "relation_examples_per_batch": 24,
+    "wikitext_chunks_per_batch": 8,
+    "max_relation_tokens": 64,
+    "wikitext_chunk_tokens": 64,
+    "warmup_fraction": 0.05,
+    "warmup_steps": 50,
+    "eval_every_steps": 100,
+    "geometry_every_steps": null,
+    "loss_mode": "answer_only_separate_means",
+    "wikitext_loss_weight": 1.0,
+    "early_stopping": false,
+    "early_stopping_metric": null,
+    "early_stopping_patience_evaluations": 5,
+    "early_stopping_min_delta": 0.01,
+    "early_stopping_min_steps": 200,
+    "num_train_statements_scored": 96,
+    "save_weights_every_evaluation": true,
+    "num_wikitext_validation_chunks": 200,
+    "device": "cuda",
+    "save_final_weights": true,
+    "extra": {
+      "phase": "d3",
+      "condition": "T-lora16",
+      "concept": "months",
+      "arm_label": "april_august_p005__D3_injection_at_step300_control",
+      "learning_rate_from": "T-lora16",
+      "learning_rate_concept": "months",
+      "protocol": "amendment7"
+    },
+    "checkpoint_segments": [
+      [
+        200,
+        10
+      ],
+      [
+        null,
+        50
+      ]
+    ],
+    "early_stopping_eval_every_steps": null,
+    "save_full_weights_with_tied_storage_once": false,
+    "critical_fraction": 0.05,
+    "intervention": {
+      "kind": "geometry_aware_injection",
+      "injection_trigger": "fixed",
+      "injection_fixed_step": 300
+    },
+    "concept_direction_path": null,
+    "save_training_state": true,
+    "resume_from_checkpoint": null,
+    "disable_dropout": true
+  },
+  "provenance": {
+    "git_commit": "cad1ad025de67f5c610ce7cab80966c65ecee5ef",
+    "git_branch": "gating-and-setup",
+    "git_tree_dirty": false,
+    "git_dirty_paths": [],
+    "git_untracked_paths": [
+      "results/manifold_trajectories/board_distance_supervision/",
+      "results/manifold_trajectories/pythia_160m_pretraining_calendar_circles_SMOKE_TEST/"
+    ],
+    "utc_timestamp": "2026-12-07T03:40:26+00:00",
+    "python_version": "3.11.14",
+    "platform": "macOS-15.3.1-arm64-arm-64bit",
+    "modal": {
+      "app": "neuro240-gate",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M979DB1HFD177A1QGDHZ17WR",
+      "smoke_test": false
+    }
+  },
+  "num_trainable_parameters": 2359296,
+  "num_train_relation_statements": 4608,
+  "num_wikitext_train_chunks": 37966
+}

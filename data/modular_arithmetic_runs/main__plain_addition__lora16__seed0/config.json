@@ -1,0 +1,122 @@
+{
+  "config": {
+    "run_name": "main__plain_addition__lora16__seed0",
+    "arm": "plain_addition",
+    "method": "lora",
+    "lora_rank": 16,
+    "learning_rate": 0.001,
+    "seed": 0,
+    "num_steps": 3000,
+    "checkpoint_steps": null,
+    "checkpoint_segments": [
+      [
+        200,
+        10
+      ],
+      [
+        500,
+        25
+      ],
+      [
+        null,
+        200
+      ]
+    ],
+    "relation_examples_per_batch": 24,
+    "wikitext_chunks_per_batch": 8,
+    "wikitext_chunk_tokens": 64,
+    "wikitext_loss_weight": 1.0,
+    "warmup_steps": 50,
+    "warmup_fraction": 0.05,
+    "weight_decay": 0.1,
+    "num_wikitext_validation_chunks": 200,
+    "max_statements_per_scoring_set": null,
+    "held_out_train_frames_scored": 4,
+    "save_weights_every_checkpoint": true,
+    "save_predictions_every_checkpoint": true,
+    "device": "cuda",
+    "extra": {
+      "phase": "main",
+      "method_name": "lora16",
+      "cost_option": "C2",
+      "preregistration": "docs/preregistration/04_modular_arithmetic_concept_formation.md (FROZEN 2026-11-29)"
+    }
+  },
+  "provenance": {
+    "git_commit": "70cd0ef2db5df2772f5cb5b61102b1f09fb683ee",
+    "git_branch": "HEAD",
+    "git_tree_dirty": false,
+    "git_dirty_paths": [],
+    "git_untracked_paths": [],
+    "utc_timestamp": "2026-11-30T04:55:31+00:00",
+    "python_version": "3.11.14",
+    "platform": "macOS-15.3.1-arm64-arm-64bit",
+    "modal": {
+      "app": "neuro240-modular-arithmetic",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8NDA5SVE4QXZ3Y42FEZJZAR",
+      "smoke_test": false
+    }
+  },
+  "checkpoint_steps": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100,
+    110,
+    120,
+    130,
+    140,
+    150,
+    160,
+    170,
+    180,
+    190,
+    200,
+    225,
+    250,
+    275,
+    300,
+    325,
+    350,
+    375,
+    400,
+    425,
+    450,
+    475,
+    500,
+    700,
+    900,
+    1100,
+    1300,
+    1500,
+    1700,
+    1900,
+    2100,
+    2300,
+    2500,
+    2700,
+    2900,
+    3000
+  ],
+  "num_trainable_parameters": 2359296,
+  "num_train_relation_statements": 11424,
+  "num_wikitext_train_chunks": 37966,
+  "scoring_set_sizes": {
+    "trained_facts__train_frames_sample": 238,
+    "trained_facts__validation_frames": 2856,
+    "trained_facts__test_frames": 2856,
+    "held_out_facts__train_frames": 1200,
+    "held_out_facts__validation_frames": 1200,
+    "held_out_facts__test_frames": 1200
+  }
+}

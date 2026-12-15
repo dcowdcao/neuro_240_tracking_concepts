@@ -1,0 +1,94 @@
+# =====================================================================================================
+#  Map-forcing board experiment, 8x8: the configuration of docs/preregistration/07_board_map_forcing.md
+#  (pre-registration 07, FROZEN 2026-11-29, approved by David; see its "Decisions at freeze").
+#
+#  Identical to configs/board_walk_experiment_8x8.yaml (pre-registration 02) except:
+#    experiment_name, preregistered, preregistration_status
+#    data.sequence_format / observation_probability / mid_path_num_moves_after_held_out_move (sparse observation)
+#    training.device: cuda (decided at freeze: Modal A100s instead of the laptop's MPS)
+#    analysis.paired_dense_experiment / q4_sign_test_significance_level (Q4)
+#  Same seeds, walks, held-out edges, model, optimizer, 20,000 steps and 54-checkpoint schedule, so every model is
+#  paired with the pre-registration 02 model of the same (topology, seed): only the observation mask differs.
+#
+#  Pipeline check (CPU): .venv/bin/python scripts/run_board_walk_experiment.py --config configs/board_map_forcing_8x8.yaml --smoke-test
+#  Validity check, then the campaign (Modal; each after David's "go"; see the launcher's docstring):
+#    .venv/bin/modal run modal_apps/run_board_campaign_on_modal.py --validity-check --confirm-estimate-usd <worst case>
+#    .venv/bin/modal run modal_apps/run_board_campaign_on_modal.py --confirm-estimate-usd <worst case>
+#  Download + summary:
+#    .venv/bin/python scripts/download_board_campaign_from_modal_volume.py
+#    .venv/bin/python scripts/summarize_board_map_forcing_experiment.py --config configs/board_map_forcing_8x8.yaml
+# =====================================================================================================
+experiment_name: board_map_forcing_8x8
+preregistered: true   # frozen with docs/preregistration/07_board_map_forcing.md (suggested tag prereg-07-frozen)
+preregistration_status: "Pre-registration 07 (docs/preregistration/07_board_map_forcing.md); FROZEN 2026-11-29, approved by David"
+
+data:
+  board_size: 8
+  topologies: [flat_grid, cylinder, mobius, torus, klein_bottle]
+  seeds: [0, 1, 2]
+  walk_length_in_moves: 32
+  num_train_walks: 200000
+  num_validation_walks: 2000
+  num_held_out_edges: 8
+  seam_edge_fraction: 0.5
+  num_test_walks_per_held_out_directed_edge: 64
+  sequence_format: sparse_observation      # pre-registration 07: intermediate squares shown with probability p
+  observation_probability: 0.5             # p (chosen after the exploratory pilot, pre-registration 07 section 9)
+  mid_path_num_moves_after_held_out_move: 1   # mid-path test: held-out move = move 31, s_31 hidden, s_32 scored
+
+model:
+  n_layers: 2
+  d_model: 128
+  n_heads: 4
+  d_mlp: 512
+
+training:
+  num_steps: 20000
+  batch_size: 128
+  learning_rate: 0.001
+  weight_decay: 0.1
+  adam_betas: [0.9, 0.98]
+  warmup_steps: 500
+  learning_rate_schedule: cosine
+  final_learning_rate_fraction: 0.1
+  gradient_clip_norm: 1.0
+  loss_target_positions: destination_nodes   # = every shown square after a direction token
+  log_spaced_checkpoint_steps: [0, 10, 20, 30, 50, 75, 100, 150, 200, 300, 400, 500, 750, 1000, 1250, 1500, 1750, 2000]
+  linear_checkpoint_interval: 500
+  training_log_interval: 50
+  evaluation_batch_size: 512
+  device: cuda                       # decided at freeze: Modal A100s (pre-registration 07 section 2.6); smoke runs use CPU
+
+geometry:
+  sites: all
+  primary_site: blocks.0.hook_resid_pre      # PRIMARY site, unchanged from pre-registration 02
+  representation_walks: validation
+  first_position_to_include: 1
+  candidate_topologies: [flat_grid, cylinder, mobius, torus, klein_bottle]
+  seam_pair_comparisons:
+    - [cylinder, mobius]
+    - [torus, klein_bottle]
+    - [flat_grid, cylinder]
+    - [cylinder, torus]
+    - [mobius, klein_bottle]
+  save_node_representations: true    # every checkpoint: square-token AND current-location representations
+  persistent_homology:
+    coefficient_fields: [2, 3]
+    maxdim: 2
+    persistence_threshold_fraction: 0.43
+    checkpoint_steps: [0, 500, 2000, 5000, 10000]
+
+analysis:
+  significance_level: 0.01
+  num_node_permutations: 1000
+  num_node_bootstrap_resamples: 1000
+  bootstrap_confidence_level: 0.95
+  analysis_random_seed: 20261129
+  accuracy_step_threshold: 0.90
+  behavioural_validity_threshold: 0.90
+  held_out_edge_inferred_threshold: 0.5
+  held_out_class_inferred_fraction: 0.5
+  q2_minimum_models_with_both_steps: 6
+  q2_sign_test_significance_level: 0.05
+  paired_dense_experiment: board_walk_experiment_8x8   # Q4: pre-registration 02 models paired by (topology, seed)
+  q4_sign_test_significance_level: 0.05

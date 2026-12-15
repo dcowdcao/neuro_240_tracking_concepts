@@ -1,0 +1,31 @@
+# Top-level dependencies, pinned to the versions resolved by `uv pip install`.
+# Generated on macOS arm64 (Apple M4) / Python 3.11.14 (uv-managed venv at .venv).
+# torch is the default macOS arm64 wheel (MPS backend). On Linux/CUDA (e.g. Modal),
+# the same torch version resolves to a CUDA wheel from PyPI.
+torch==2.15.0
+# Pinned below 4.0 on purpose: TransformerLens 4.x removed HookedTransformer and
+# HookedTransformerConfig (it keeps only TransformerBridge). 3.9.0 has both APIs.
+transformer-lens==3.9.0
+sae-lens==6.56.5
+peft==0.22.0
+transformers==5.23.0
+datasets==5.2.0
+scikit-learn==1.9.1
+scipy==1.17.1
+numpy==2.4.6
+pandas==3.1.1
+matplotlib==3.11.2
+seaborn==0.13.2
+ripser==0.6.15
+umap-learn==0.6.0
+pytest==9.2.0
+pyyaml==6.0.4
+tqdm==4.70.1
+modal==1.6.4
+
+# SAE/BSF pipeline (pre-registration 03 draft): einops is used by the official BSF code; bsf itself is not on PyPI.
+# Install it from the pinned clone (see third_party/README.md):
+#   uv pip install --python .venv/bin/python --no-deps -e third_party/block-sparse-featurizer
+einops==0.8.2
+# Videos of PCA/MDS/UMAP across checkpoints (local only; bundles an ffmpeg binary)
+imageio-ffmpeg==0.6.0

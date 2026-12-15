@@ -1,0 +1,176 @@
+{
+  "app": "neuro240-board-map-forcing",
+  "mode": "validity_check",
+  "config": "configs/board_map_forcing_8x8.yaml",
+  "only": "",
+  "gpu": "A100",
+  "container": {
+    "cpu_cores": 2.0,
+    "memory_gib": 8
+  },
+  "max_containers": 8,
+  "budget_item": "board",
+  "estimate": {
+    "runs": 2,
+    "usd_per_container_second": 0.00062696,
+    "typical_container_minutes": 24.0,
+    "worst_case_container_minutes": 50.0,
+    "typical_total_usd": 0.9,
+    "worst_case_total_usd": 1.88,
+    "max_containers": 8,
+    "waves": 1,
+    "typical_wall_clock_minutes": 12.0,
+    "worst_case_wall_clock_minutes": 25.0
+  },
+  "confirm_estimate_usd": 1.88,
+  "override_validity_gate": false,
+  "validity_gate": null,
+  "budget_before_launch": {
+    "item": "board",
+    "estimated_cost_usd": 1.88,
+    "item_cap_usd": 15.0,
+    "spent_on_item_usd": 0,
+    "total_spent_usd": 47.114,
+    "total_budget_usd": 250.0,
+    "reserve_usd": 150.0,
+    "num_pending_rows": 4,
+    "violations": []
+  },
+  "git_commit": "cace175bfdca3e53bb2db66e832a6bc804e411f0",
+  "provenance": {
+    "git_commit": "cace175bfdca3e53bb2db66e832a6bc804e411f0",
+    "git_branch": "HEAD",
+    "git_tree_dirty": false,
+    "git_dirty_paths": [],
+    "git_untracked_paths": [],
+    "utc_timestamp": "2026-11-30T02:06:25+00:00",
+    "python_version": "3.11.14",
+    "platform": "macOS-15.3.1-arm64-arm-64bit"
+  },
+  "results_volume": "neuro240-results",
+  "jobs": [
+    {
+      "mode": "validity_check",
+      "run_name": "mobius_seed100",
+      "topology": "mobius",
+      "seed": 100,
+      "argv": [
+        "--config",
+        "/root/configs/board_map_forcing_8x8.yaml",
+        "--topology",
+        "mobius",
+        "--seed",
+        "100",
+        "--device",
+        "cuda",
+        "--results-root",
+        "/results/board_runs/validity_check",
+        "--skip-geometry"
+      ],
+      "run_directory_on_volume": "board_runs/validity_check/board_map_forcing_8x8/mobius_seed100",
+      "budget_item": "board",
+      "typical_minutes": 12.0,
+      "worst_case_minutes": 25.0
+    },
+    {
+      "mode": "validity_check",
+      "run_name": "klein_bottle_seed100",
+      "topology": "klein_bottle",
+      "seed": 100,
+      "argv": [
+        "--config",
+        "/root/configs/board_map_forcing_8x8.yaml",
+        "--topology",
+        "klein_bottle",
+        "--seed",
+        "100",
+        "--device",
+        "cuda",
+        "--results-root",
+        "/results/board_runs/validity_check",
+        "--skip-geometry"
+      ],
+      "run_directory_on_volume": "board_runs/validity_check/board_map_forcing_8x8/klein_bottle_seed100",
+      "budget_item": "board",
+      "typical_minutes": 12.0,
+      "worst_case_minutes": 25.0
+    }
+  ],
+  "status": "finished",
+  "results": [
+    {
+      "run_name": "mobius_seed100",
+      "mode": "validity_check",
+      "output_dir_on_volume": "board_runs/validity_check/board_map_forcing_8x8/mobius_seed100",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8N38D67R9WPFH18W4MEERER",
+      "cuda_cpu_equivalence": {
+        "device": "cuda",
+        "sequence_format": "sparse_observation",
+        "max_abs_logit_difference": 2.7418136596679688e-06,
+        "max_abs_site_activation_difference": 3.814697265625e-06,
+        "max_abs_loss_trajectory_difference": 4.76837158203125e-07,
+        "activation_tolerance": 0.0001,
+        "loss_trajectory_tolerance": 0.001,
+        "matches": true
+      },
+      "status": "completed",
+      "run_seconds": 447.630588054657,
+      "training_runtime_seconds": 444.789484500885,
+      "geometry_runtime_seconds": null,
+      "behaviour": {
+        "validation_destination_accuracy": 0.9996049404144287,
+        "held_out_edge_accuracy": 0.498046875,
+        "held_out_seam_edge_accuracy": 0.0,
+        "held_out_non_seam_edge_accuracy": 0.99609375,
+        "held_out_mid_path_edge_accuracy": 0.5,
+        "held_out_mid_path_seam_edge_accuracy": 0.0,
+        "held_out_mid_path_non_seam_edge_accuracy": 1.0,
+        "step": 20000,
+        "valid": true,
+        "validity_threshold": 0.9
+      },
+      "wall_clock_seconds": 466.0846710205078
+    },
+    {
+      "run_name": "klein_bottle_seed100",
+      "mode": "validity_check",
+      "output_dir_on_volume": "board_runs/validity_check/board_map_forcing_8x8/klein_bottle_seed100",
+      "gpu_name": "NVIDIA A100 80GB PCIe",
+      "torch_version": "2.15.0+cu132",
+      "torch_cuda_version": "13.2",
+      "modal_task_id": "ta-01M8N38DE4JF6KRMFGJENXMRMR",
+      "cuda_cpu_equivalence": {
+        "device": "cuda",
+        "sequence_format": "sparse_observation",
+        "max_abs_logit_difference": 2.6971101760864258e-06,
+        "max_abs_site_activation_difference": 3.814697265625e-06,
+        "max_abs_loss_trajectory_difference": 9.5367431640625e-07,
+        "activation_tolerance": 0.0001,
+        "loss_trajectory_tolerance": 0.001,
+        "matches": true
+      },
+      "status": "completed",
+      "run_seconds": 359.80487513542175,
+      "training_runtime_seconds": 357.45033407211304,
+      "geometry_runtime_seconds": null,
+      "behaviour": {
+        "validation_destination_accuracy": 0.999057948589325,
+        "held_out_edge_accuracy": 0.837890625,
+        "held_out_seam_edge_accuracy": 0.6875,
+        "held_out_non_seam_edge_accuracy": 0.98828125,
+        "held_out_mid_path_edge_accuracy": 0.849609375,
+        "held_out_mid_path_seam_edge_accuracy": 0.705078125,
+        "held_out_mid_path_non_seam_edge_accuracy": 0.994140625,
+        "step": 20000,
+        "valid": true,
+        "validity_threshold": 0.9
+      },
+      "wall_clock_seconds": 376.32628870010376
+    }
+  ],
+  "launch_wall_clock_seconds": 482.0592157840729,
+  "finished_utc": "2026-11-30T02:14:27+00:00"
+}

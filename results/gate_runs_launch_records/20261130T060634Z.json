@@ -1,0 +1,8045 @@
+{
+  "app": "neuro240-gate",
+  "smoke_test": false,
+  "grid": "configs/gate_dense_timing_grid.yaml",
+  "only": "dense_timing__*",
+  "gpu": "A100",
+  "usd_per_gpu_second": 0.000583,
+  "budget_item": "gate",
+  "estimated_total_usd": 11.82,
+  "estimated_worst_case_total_usd": 11.82,
+  "estimated_typical_total_usd": 8.87,
+  "confirm_estimate_usd": 11.82,
+  "budget_before_launch": {
+    "item": "gate",
+    "estimated_cost_usd": 11.82,
+    "item_cap_usd": 60.0,
+    "spent_on_item_usd": 17.18,
+    "total_spent_usd": 107.504,
+    "total_budget_usd": 250.0,
+    "reserve_usd": 125.0,
+    "num_pending_rows": 4,
+    "violations": []
+  },
+  "git_commit": "0176695892aba882d531b9cee18bae897915ee34",
+  "provenance": {
+    "git_commit": "0176695892aba882d531b9cee18bae897915ee34",
+    "git_branch": "HEAD",
+    "git_tree_dirty": false,
+    "git_dirty_paths": [],
+    "git_untracked_paths": [],
+    "utc_timestamp": "2026-11-30T06:06:34+00:00",
+    "python_version": "3.11.14",
+    "platform": "macOS-15.3.1-arm64-arm-64bit"
+  },
+  "results_volume": "neuro240-results",
+  "runs": [
+    {
+      "run_name": "dense_timing__T-lora4__april_august__seed0",
+      "expected_minutes": 10.3,
+      "worst_case_minutes": 14.17,
+      "estimated_usd": 0.3603,
+      "estimated_worst_case_usd": 0.4957,
+      "config": {
+        "num_steps": 1200,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": true,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": null,
+        "save_weights_every_evaluation": true,
+        "run_name": "dense_timing__T-lora4__april_august__seed0",
+        "method": "lora",
+        "data_condition": "counterfactual",
+        "swap_arm": "april_august",
+        "lora_rank": 4,
+        "learning_rate": 0.001,
+        "seed": 0,
+        "extra": {
+          "phase": "dense_timing",
+          "condition": "T-lora4",
+          "concept": "months",
+          "arm_label": "april_august",
+          "learning_rate_from": "T-lora4",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7"
+        },
+        "checkpoint_segments": [
+          [
+            200,
+            10
+          ],
+          [
+            500,
+            25
+          ],
+          [
+            null,
+            50
+          ]
+        ],
+        "early_stopping_eval_every_steps": 100,
+        "save_full_weights_with_tied_storage_once": true
+      }
+    },
+    {
+      "run_name": "dense_timing__T-lora4__april_august__seed1",
+      "expected_minutes": 10.3,
+      "worst_case_minutes": 14.17,
+      "estimated_usd": 0.3603,
+      "estimated_worst_case_usd": 0.4957,
+      "config": {
+        "num_steps": 1200,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": true,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": null,
+        "save_weights_every_evaluation": true,
+        "run_name": "dense_timing__T-lora4__april_august__seed1",
+        "method": "lora",
+        "data_condition": "counterfactual",
+        "swap_arm": "april_august",
+        "lora_rank": 4,
+        "learning_rate": 0.001,
+        "seed": 1,
+        "extra": {
+          "phase": "dense_timing",
+          "condition": "T-lora4",
+          "concept": "months",
+          "arm_label": "april_august",
+          "learning_rate_from": "T-lora4",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7"
+        },
+        "checkpoint_segments": [
+          [
+            200,
+            10
+          ],
+          [
+            500,
+            25
+          ],
+          [
+            null,
+            50
+          ]
+        ],
+        "early_stopping_eval_every_steps": 100,
+        "save_full_weights_with_tied_storage_once": true
+      }
+    },
+    {
+      "run_name": "dense_timing__T-lora4__april_august__seed2",
+      "expected_minutes": 10.3,
+      "worst_case_minutes": 14.17,
+      "estimated_usd": 0.3603,
+      "estimated_worst_case_usd": 0.4957,
+      "config": {
+        "num_steps": 1200,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": true,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": null,
+        "save_weights_every_evaluation": true,
+        "run_name": "dense_timing__T-lora4__april_august__seed2",
+        "method": "lora",
+        "data_condition": "counterfactual",
+        "swap_arm": "april_august",
+        "lora_rank": 4,
+        "learning_rate": 0.001,
+        "seed": 2,
+        "extra": {
+          "phase": "dense_timing",
+          "condition": "T-lora4",
+          "concept": "months",
+          "arm_label": "april_august",
+          "learning_rate_from": "T-lora4",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7"
+        },
+        "checkpoint_segments": [
+          [
+            200,
+            10
+          ],
+          [
+            500,
+            25
+          ],
+          [
+            null,
+            50
+          ]
+        ],
+        "early_stopping_eval_every_steps": 100,
+        "save_full_weights_with_tied_storage_once": true
+      }
+    },
+    {
+      "run_name": "dense_timing__T-lora16__april_august__seed0",
+      "expected_minutes": 10.12,
+      "worst_case_minutes": 14.17,
+      "estimated_usd": 0.354,
+      "estimated_worst_case_usd": 0.4957,
+      "config": {
+        "num_steps": 1200,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": true,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": null,
+        "save_weights_every_evaluation": true,
+        "run_name": "dense_timing__T-lora16__april_august__seed0",
+        "method": "lora",
+        "data_condition": "counterfactual",
+        "swap_arm": "april_august",
+        "lora_rank": 16,
+        "learning_rate": 0.001,
+        "seed": 0,
+        "extra": {
+          "phase": "dense_timing",
+          "condition": "T-lora16",
+          "concept": "months",
+          "arm_label": "april_august",
+          "learning_rate_from": "T-lora16",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7"
+        },
+        "checkpoint_segments": [
+          [
+            200,
+            10
+          ],
+          [
+            500,
+            25
+          ],
+          [
+            null,
+            50
+          ]
+        ],
+        "early_stopping_eval_every_steps": 100,
+        "save_full_weights_with_tied_storage_once": true
+      }
+    },
+    {
+      "run_name": "dense_timing__T-lora16__april_august__seed1",
+      "expected_minutes": 10.12,
+      "worst_case_minutes": 14.17,
+      "estimated_usd": 0.354,
+      "estimated_worst_case_usd": 0.4957,
+      "config": {
+        "num_steps": 1200,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": true,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": null,
+        "save_weights_every_evaluation": true,
+        "run_name": "dense_timing__T-lora16__april_august__seed1",
+        "method": "lora",
+        "data_condition": "counterfactual",
+        "swap_arm": "april_august",
+        "lora_rank": 16,
+        "learning_rate": 0.001,
+        "seed": 1,
+        "extra": {
+          "phase": "dense_timing",
+          "condition": "T-lora16",
+          "concept": "months",
+          "arm_label": "april_august",
+          "learning_rate_from": "T-lora16",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7"
+        },
+        "checkpoint_segments": [
+          [
+            200,
+            10
+          ],
+          [
+            500,
+            25
+          ],
+          [
+            null,
+            50
+          ]
+        ],
+        "early_stopping_eval_every_steps": 100,
+        "save_full_weights_with_tied_storage_once": true
+      }
+    },
+    {
+      "run_name": "dense_timing__T-lora16__april_august__seed2",
+      "expected_minutes": 10.12,
+      "worst_case_minutes": 14.17,
+      "estimated_usd": 0.354,
+      "estimated_worst_case_usd": 0.4957,
+      "config": {
+        "num_steps": 1200,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": true,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": null,
+        "save_weights_every_evaluation": true,
+        "run_name": "dense_timing__T-lora16__april_august__seed2",
+        "method": "lora",
+        "data_condition": "counterfactual",
+        "swap_arm": "april_august",
+        "lora_rank": 16,
+        "learning_rate": 0.001,
+        "seed": 2,
+        "extra": {
+          "phase": "dense_timing",
+          "condition": "T-lora16",
+          "concept": "months",
+          "arm_label": "april_august",
+          "learning_rate_from": "T-lora16",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7"
+        },
+        "checkpoint_segments": [
+          [
+            200,
+            10
+          ],
+          [
+            500,
+            25
+          ],
+          [
+            null,
+            50
+          ]
+        ],
+        "early_stopping_eval_every_steps": 100,
+        "save_full_weights_with_tied_storage_once": true
+      }
+    },
+    {
+      "run_name": "dense_timing__T-lora64__april_august__seed0",
+      "expected_minutes": 9.94,
+      "worst_case_minutes": 14.17,
+      "estimated_usd": 0.3477,
+      "estimated_worst_case_usd": 0.4957,
+      "config": {
+        "num_steps": 1200,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": true,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": null,
+        "save_weights_every_evaluation": true,
+        "run_name": "dense_timing__T-lora64__april_august__seed0",
+        "method": "lora",
+        "data_condition": "counterfactual",
+        "swap_arm": "april_august",
+        "lora_rank": 64,
+        "learning_rate": 0.0003,
+        "seed": 0,
+        "extra": {
+          "phase": "dense_timing",
+          "condition": "T-lora64",
+          "concept": "months",
+          "arm_label": "april_august",
+          "learning_rate_from": "T-lora64",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7"
+        },
+        "checkpoint_segments": [
+          [
+            200,
+            10
+          ],
+          [
+            500,
+            25
+          ],
+          [
+            null,
+            50
+          ]
+        ],
+        "early_stopping_eval_every_steps": 100,
+        "save_full_weights_with_tied_storage_once": true
+      }
+    },
+    {
+      "run_name": "dense_timing__T-lora64__april_august__seed1",
+      "expected_minutes": 9.94,
+      "worst_case_minutes": 14.17,
+      "estimated_usd": 0.3477,
+      "estimated_worst_case_usd": 0.4957,
+      "config": {
+        "num_steps": 1200,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": true,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": null,
+        "save_weights_every_evaluation": true,
+        "run_name": "dense_timing__T-lora64__april_august__seed1",
+        "method": "lora",
+        "data_condition": "counterfactual",
+        "swap_arm": "april_august",
+        "lora_rank": 64,
+        "learning_rate": 0.0003,
+        "seed": 1,
+        "extra": {
+          "phase": "dense_timing",
+          "condition": "T-lora64",
+          "concept": "months",
+          "arm_label": "april_august",
+          "learning_rate_from": "T-lora64",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7"
+        },
+        "checkpoint_segments": [
+          [
+            200,
+            10
+          ],
+          [
+            500,
+            25
+          ],
+          [
+            null,
+            50
+          ]
+        ],
+        "early_stopping_eval_every_steps": 100,
+        "save_full_weights_with_tied_storage_once": true
+      }
+    },
+    {
+      "run_name": "dense_timing__T-lora64__april_august__seed2",
+      "expected_minutes": 9.94,
+      "worst_case_minutes": 14.17,
+      "estimated_usd": 0.3477,
+      "estimated_worst_case_usd": 0.4957,
+      "config": {
+        "num_steps": 1200,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": true,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": null,
+        "save_weights_every_evaluation": true,
+        "run_name": "dense_timing__T-lora64__april_august__seed2",
+        "method": "lora",
+        "data_condition": "counterfactual",
+        "swap_arm": "april_august",
+        "lora_rank": 64,
+        "learning_rate": 0.0003,
+        "seed": 2,
+        "extra": {
+          "phase": "dense_timing",
+          "condition": "T-lora64",
+          "concept": "months",
+          "arm_label": "april_august",
+          "learning_rate_from": "T-lora64",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7"
+        },
+        "checkpoint_segments": [
+          [
+            200,
+            10
+          ],
+          [
+            500,
+            25
+          ],
+          [
+            null,
+            50
+          ]
+        ],
+        "early_stopping_eval_every_steps": 100,
+        "save_full_weights_with_tied_storage_once": true
+      }
+    },
+    {
+      "run_name": "dense_timing__T-full__april_august__seed0",
+      "expected_minutes": 15.25,
+      "worst_case_minutes": 19.35,
+      "estimated_usd": 0.5334,
+      "estimated_worst_case_usd": 0.6769,
+      "config": {
+        "num_steps": 1200,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": true,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": null,
+        "save_weights_every_evaluation": true,
+        "run_name": "dense_timing__T-full__april_august__seed0",
+        "method": "full",
+        "data_condition": "counterfactual",
+        "swap_arm": "april_august",
+        "lora_rank": null,
+        "learning_rate": 3e-05,
+        "seed": 0,
+        "extra": {
+          "phase": "dense_timing",
+          "condition": "T-full",
+          "concept": "months",
+          "arm_label": "april_august",
+          "learning_rate_from": "T-full",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7"
+        },
+        "checkpoint_segments": [
+          [
+            200,
+            10
+          ],
+          [
+            500,
+            25
+          ],
+          [
+            null,
+            50
+          ]
+        ],
+        "early_stopping_eval_every_steps": 100,
+        "save_full_weights_with_tied_storage_once": true
+      }
+    },
+    {
+      "run_name": "dense_timing__T-full__april_august__seed1",
+      "expected_minutes": 15.25,
+      "worst_case_minutes": 19.35,
+      "estimated_usd": 0.5334,
+      "estimated_worst_case_usd": 0.6769,
+      "config": {
+        "num_steps": 1200,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": true,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": null,
+        "save_weights_every_evaluation": true,
+        "run_name": "dense_timing__T-full__april_august__seed1",
+        "method": "full",
+        "data_condition": "counterfactual",
+        "swap_arm": "april_august",
+        "lora_rank": null,
+        "learning_rate": 3e-05,
+        "seed": 1,
+        "extra": {
+          "phase": "dense_timing",
+          "condition": "T-full",
+          "concept": "months",
+          "arm_label": "april_august",
+          "learning_rate_from": "T-full",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7"
+        },
+        "checkpoint_segments": [
+          [
+            200,
+            10
+          ],
+          [
+            500,
+            25
+          ],
+          [
+            null,
+            50
+          ]
+        ],
+        "early_stopping_eval_every_steps": 100,
+        "save_full_weights_with_tied_storage_once": true
+      }
+    },
+    {
+      "run_name": "dense_timing__T-full__april_august__seed2",
+      "expected_minutes": 15.25,
+      "worst_case_minutes": 19.35,
+      "estimated_usd": 0.5334,
+      "estimated_worst_case_usd": 0.6769,
+      "config": {
+        "num_steps": 1200,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": true,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": null,
+        "save_weights_every_evaluation": true,
+        "run_name": "dense_timing__T-full__april_august__seed2",
+        "method": "full",
+        "data_condition": "counterfactual",
+        "swap_arm": "april_august",
+        "lora_rank": null,
+        "learning_rate": 3e-05,
+        "seed": 2,
+        "extra": {
+          "phase": "dense_timing",
+          "condition": "T-full",
+          "concept": "months",
+          "arm_label": "april_august",
+          "learning_rate_from": "T-full",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7"
+        },
+        "checkpoint_segments": [
+          [
+            200,
+            10
+          ],
+          [
+            500,
+            25
+          ],
+          [
+            null,
+            50
+          ]
+        ],
+        "early_stopping_eval_every_steps": 100,
+        "save_full_weights_with_tied_storage_once": true
+      }
+    },
+    {
+      "run_name": "dense_timing__T-lora16__tuesday_friday__seed0",
+      "expected_minutes": 10.65,
+      "worst_case_minutes": 14.17,
+      "estimated_usd": 0.3725,
+      "estimated_worst_case_usd": 0.4957,
+      "config": {
+        "num_steps": 1200,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": true,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": null,
+        "save_weights_every_evaluation": true,
+        "run_name": "dense_timing__T-lora16__tuesday_friday__seed0",
+        "method": "lora",
+        "data_condition": "counterfactual",
+        "swap_arm": "tuesday_friday",
+        "lora_rank": 16,
+        "learning_rate": 0.0003,
+        "seed": 0,
+        "extra": {
+          "phase": "dense_timing",
+          "condition": "T-lora16",
+          "concept": "days_of_week",
+          "arm_label": "tuesday_friday",
+          "learning_rate_from": "T-lora16",
+          "learning_rate_concept": "days_of_week",
+          "protocol": "amendment7"
+        },
+        "checkpoint_segments": [
+          [
+            200,
+            10
+          ],
+          [
+            500,
+            25
+          ],
+          [
+            null,
+            50
+          ]
+        ],
+        "early_stopping_eval_every_steps": 100,
+        "save_full_weights_with_tied_storage_once": true
+      }
+    },
+    {
+      "run_name": "dense_timing__T-lora16__tuesday_friday__seed1",
+      "expected_minutes": 10.65,
+      "worst_case_minutes": 14.17,
+      "estimated_usd": 0.3725,
+      "estimated_worst_case_usd": 0.4957,
+      "config": {
+        "num_steps": 1200,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": true,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": null,
+        "save_weights_every_evaluation": true,
+        "run_name": "dense_timing__T-lora16__tuesday_friday__seed1",
+        "method": "lora",
+        "data_condition": "counterfactual",
+        "swap_arm": "tuesday_friday",
+        "lora_rank": 16,
+        "learning_rate": 0.0003,
+        "seed": 1,
+        "extra": {
+          "phase": "dense_timing",
+          "condition": "T-lora16",
+          "concept": "days_of_week",
+          "arm_label": "tuesday_friday",
+          "learning_rate_from": "T-lora16",
+          "learning_rate_concept": "days_of_week",
+          "protocol": "amendment7"
+        },
+        "checkpoint_segments": [
+          [
+            200,
+            10
+          ],
+          [
+            500,
+            25
+          ],
+          [
+            null,
+            50
+          ]
+        ],
+        "early_stopping_eval_every_steps": 100,
+        "save_full_weights_with_tied_storage_once": true
+      }
+    },
+    {
+      "run_name": "dense_timing__T-lora16__tuesday_friday__seed2",
+      "expected_minutes": 10.65,
+      "worst_case_minutes": 14.17,
+      "estimated_usd": 0.3725,
+      "estimated_worst_case_usd": 0.4957,
+      "config": {
+        "num_steps": 1200,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": true,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": null,
+        "save_weights_every_evaluation": true,
+        "run_name": "dense_timing__T-lora16__tuesday_friday__seed2",
+        "method": "lora",
+        "data_condition": "counterfactual",
+        "swap_arm": "tuesday_friday",
+        "lora_rank": 16,
+        "learning_rate": 0.0003,
+        "seed": 2,
+        "extra": {
+          "phase": "dense_timing",
+          "condition": "T-lora16",
+          "concept": "days_of_week",
+          "arm_label": "tuesday_friday",
+          "learning_rate_from": "T-lora16",
+          "learning_rate_concept": "days_of_week",
+          "protocol": "amendment7"
+        },
+        "checkpoint_segments": [
+          [
+            200,
+            10
+          ],
+          [
+            500,
+            25
+          ],
+          [
+            null,
+            50
+          ]
+        ],
+        "early_stopping_eval_every_steps": 100,
+        "save_full_weights_with_tied_storage_once": true
+      }
+    },
+    {
+      "run_name": "dense_timing__T-full__tuesday_friday__seed0",
+      "expected_minutes": 14.02,
+      "worst_case_minutes": 19.35,
+      "estimated_usd": 0.4904,
+      "estimated_worst_case_usd": 0.6769,
+      "config": {
+        "num_steps": 1200,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": true,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": null,
+        "save_weights_every_evaluation": true,
+        "run_name": "dense_timing__T-full__tuesday_friday__seed0",
+        "method": "full",
+        "data_condition": "counterfactual",
+        "swap_arm": "tuesday_friday",
+        "lora_rank": null,
+        "learning_rate": 3e-05,
+        "seed": 0,
+        "extra": {
+          "phase": "dense_timing",
+          "condition": "T-full",
+          "concept": "days_of_week",
+          "arm_label": "tuesday_friday",
+          "learning_rate_from": "T-full",
+          "learning_rate_concept": "days_of_week",
+          "protocol": "amendment7"
+        },
+        "checkpoint_segments": [
+          [
+            200,
+            10
+          ],
+          [
+            500,
+            25
+          ],
+          [
+            null,
+            50
+          ]
+        ],
+        "early_stopping_eval_every_steps": 100,
+        "save_full_weights_with_tied_storage_once": true
+      }
+    },
+    {
+      "run_name": "dense_timing__T-full__tuesday_friday__seed1",
+      "expected_minutes": 14.02,
+      "worst_case_minutes": 19.35,
+      "estimated_usd": 0.4904,
+      "estimated_worst_case_usd": 0.6769,
+      "config": {
+        "num_steps": 1200,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": true,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": null,
+        "save_weights_every_evaluation": true,
+        "run_name": "dense_timing__T-full__tuesday_friday__seed1",
+        "method": "full",
+        "data_condition": "counterfactual",
+        "swap_arm": "tuesday_friday",
+        "lora_rank": null,
+        "learning_rate": 3e-05,
+        "seed": 1,
+        "extra": {
+          "phase": "dense_timing",
+          "condition": "T-full",
+          "concept": "days_of_week",
+          "arm_label": "tuesday_friday",
+          "learning_rate_from": "T-full",
+          "learning_rate_concept": "days_of_week",
+          "protocol": "amendment7"
+        },
+        "checkpoint_segments": [
+          [
+            200,
+            10
+          ],
+          [
+            500,
+            25
+          ],
+          [
+            null,
+            50
+          ]
+        ],
+        "early_stopping_eval_every_steps": 100,
+        "save_full_weights_with_tied_storage_once": true
+      }
+    },
+    {
+      "run_name": "dense_timing__T-full__tuesday_friday__seed2",
+      "expected_minutes": 14.02,
+      "worst_case_minutes": 19.35,
+      "estimated_usd": 0.4904,
+      "estimated_worst_case_usd": 0.6769,
+      "config": {
+        "num_steps": 1200,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": true,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": null,
+        "save_weights_every_evaluation": true,
+        "run_name": "dense_timing__T-full__tuesday_friday__seed2",
+        "method": "full",
+        "data_condition": "counterfactual",
+        "swap_arm": "tuesday_friday",
+        "lora_rank": null,
+        "learning_rate": 3e-05,
+        "seed": 2,
+        "extra": {
+          "phase": "dense_timing",
+          "condition": "T-full",
+          "concept": "days_of_week",
+          "arm_label": "tuesday_friday",
+          "learning_rate_from": "T-full",
+          "learning_rate_concept": "days_of_week",
+          "protocol": "amendment7"
+        },
+        "checkpoint_segments": [
+          [
+            200,
+            10
+          ],
+          [
+            500,
+            25
+          ],
+          [
+            null,
+            50
+          ]
+        ],
+        "early_stopping_eval_every_steps": 100,
+        "save_full_weights_with_tied_storage_once": true
+      }
+    },
+    {
+      "run_name": "dense_timing__NC-true-full__months__seed0",
+      "expected_minutes": 12.3,
+      "worst_case_minutes": 14.88,
+      "estimated_usd": 0.4303,
+      "estimated_worst_case_usd": 0.5205,
+      "config": {
+        "num_steps": 700,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": false,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": null,
+        "save_weights_every_evaluation": true,
+        "run_name": "dense_timing__NC-true-full__months__seed0",
+        "method": "full",
+        "data_condition": "true_order",
+        "swap_arm": "april_august",
+        "lora_rank": null,
+        "learning_rate": 3e-05,
+        "seed": 0,
+        "extra": {
+          "phase": "dense_timing",
+          "condition": "NC-true-full",
+          "concept": "months",
+          "arm_label": "months",
+          "learning_rate_from": "T-full",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7",
+          "num_steps_from": "control_num_steps of the grid block"
+        },
+        "checkpoint_segments": [
+          [
+            200,
+            10
+          ],
+          [
+            500,
+            25
+          ],
+          [
+            null,
+            50
+          ]
+        ],
+        "early_stopping_eval_every_steps": 100,
+        "save_full_weights_with_tied_storage_once": true
+      }
+    },
+    {
+      "run_name": "dense_timing__NC-true-full__months__seed1",
+      "expected_minutes": 12.3,
+      "worst_case_minutes": 14.88,
+      "estimated_usd": 0.4303,
+      "estimated_worst_case_usd": 0.5205,
+      "config": {
+        "num_steps": 700,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": false,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": null,
+        "save_weights_every_evaluation": true,
+        "run_name": "dense_timing__NC-true-full__months__seed1",
+        "method": "full",
+        "data_condition": "true_order",
+        "swap_arm": "april_august",
+        "lora_rank": null,
+        "learning_rate": 3e-05,
+        "seed": 1,
+        "extra": {
+          "phase": "dense_timing",
+          "condition": "NC-true-full",
+          "concept": "months",
+          "arm_label": "months",
+          "learning_rate_from": "T-full",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7",
+          "num_steps_from": "control_num_steps of the grid block"
+        },
+        "checkpoint_segments": [
+          [
+            200,
+            10
+          ],
+          [
+            500,
+            25
+          ],
+          [
+            null,
+            50
+          ]
+        ],
+        "early_stopping_eval_every_steps": 100,
+        "save_full_weights_with_tied_storage_once": true
+      }
+    },
+    {
+      "run_name": "dense_timing__NC-true-lora64__months__seed0",
+      "expected_minutes": 9.06,
+      "worst_case_minutes": 10.96,
+      "estimated_usd": 0.3169,
+      "estimated_worst_case_usd": 0.3834,
+      "config": {
+        "num_steps": 700,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": false,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": null,
+        "save_weights_every_evaluation": true,
+        "run_name": "dense_timing__NC-true-lora64__months__seed0",
+        "method": "lora",
+        "data_condition": "true_order",
+        "swap_arm": "april_august",
+        "lora_rank": 64,
+        "learning_rate": 0.0003,
+        "seed": 0,
+        "extra": {
+          "phase": "dense_timing",
+          "condition": "NC-true-lora64",
+          "concept": "months",
+          "arm_label": "months",
+          "learning_rate_from": "T-lora64",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7",
+          "num_steps_from": "control_num_steps of the grid block"
+        },
+        "checkpoint_segments": [
+          [
+            200,
+            10
+          ],
+          [
+            500,
+            25
+          ],
+          [
+            null,
+            50
+          ]
+        ],
+        "early_stopping_eval_every_steps": 100,
+        "save_full_weights_with_tied_storage_once": true
+      }
+    },
+    {
+      "run_name": "dense_timing__NC-true-lora64__months__seed1",
+      "expected_minutes": 9.06,
+      "worst_case_minutes": 10.96,
+      "estimated_usd": 0.3169,
+      "estimated_worst_case_usd": 0.3834,
+      "config": {
+        "num_steps": 700,
+        "relation_examples_per_batch": 24,
+        "wikitext_chunks_per_batch": 8,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 100,
+        "num_wikitext_validation_chunks": 200,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": false,
+        "early_stopping_patience_evaluations": 5,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 200,
+        "warmup_steps": 50,
+        "geometry_every_steps": null,
+        "save_weights_every_evaluation": true,
+        "run_name": "dense_timing__NC-true-lora64__months__seed1",
+        "method": "lora",
+        "data_condition": "true_order",
+        "swap_arm": "april_august",
+        "lora_rank": 64,
+        "learning_rate": 0.0003,
+        "seed": 1,
+        "extra": {
+          "phase": "dense_timing",
+          "condition": "NC-true-lora64",
+          "concept": "months",
+          "arm_label": "months",
+          "learning_rate_from": "T-lora64",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7",
+          "num_steps_from": "control_num_steps of the grid block"
+        },
+        "checkpoint_segments": [
+          [
+            200,
+            10
+          ],
+          [
+            500,
+            25
+          ],
+          [
+            null,
+            50
+          ]
+        ],
+        "early_stopping_eval_every_steps": 100,
+        "save_full_weights_with_tied_storage_once": true
+      }
+    }
+  ],
+  "status": "finished",
+  "results": [
+    {
+      "run_name": "dense_timing__T-lora4__april_august__seed0",
+      "output_dir_on_volume": "gate_runs/dense_timing__T-lora4__april_august__seed0",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "total_seconds": 446.3317244052887,
+      "final_step": 800,
+      "stop_reason": "early stopping: validation metric plateaued",
+      "early_stopping_metric": "exact_match__cf_validation__april_august__answer_differs_from_true_order",
+      "best_step": 300,
+      "best_value": 1.0,
+      "metric_history": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          0.16666666666666666
+        ],
+        [
+          200,
+          0.9869791666666666
+        ],
+        [
+          300,
+          1.0
+        ],
+        [
+          400,
+          0.9973958333333334
+        ],
+        [
+          500,
+          1.0
+        ],
+        [
+          600,
+          0.9661458333333334
+        ],
+        [
+          700,
+          0.9817708333333334
+        ],
+        [
+          800,
+          1.0
+        ]
+      ],
+      "primary_analysis_step": 300,
+      "geometry_steps_saved": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700,
+        750,
+        800
+      ],
+      "weight_steps_saved": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700,
+        750,
+        800
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 39,
+      "geometry_metrics_seconds": 75.07,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          10,
+          11.03
+        ],
+        [
+          20,
+          21.89
+        ],
+        [
+          30,
+          33.37
+        ],
+        [
+          40,
+          43.89
+        ],
+        [
+          50,
+          54.2
+        ],
+        [
+          60,
+          65.9
+        ],
+        [
+          70,
+          76.48
+        ],
+        [
+          80,
+          87.47
+        ],
+        [
+          90,
+          98.23
+        ],
+        [
+          100,
+          108.45
+        ],
+        [
+          110,
+          118.45
+        ],
+        [
+          120,
+          128.73
+        ],
+        [
+          130,
+          138.95
+        ],
+        [
+          140,
+          149.41
+        ],
+        [
+          150,
+          159.65
+        ],
+        [
+          160,
+          170.11
+        ],
+        [
+          170,
+          180.6
+        ],
+        [
+          180,
+          190.88
+        ],
+        [
+          190,
+          201.78
+        ],
+        [
+          200,
+          212.98
+        ],
+        [
+          225,
+          224.15
+        ],
+        [
+          250,
+          236.51
+        ],
+        [
+          275,
+          249.06
+        ],
+        [
+          300,
+          260.5
+        ],
+        [
+          325,
+          271.56
+        ],
+        [
+          350,
+          283.26
+        ],
+        [
+          375,
+          295.59
+        ],
+        [
+          400,
+          307.24
+        ],
+        [
+          425,
+          318.6
+        ],
+        [
+          450,
+          330.62
+        ],
+        [
+          475,
+          342.18
+        ],
+        [
+          500,
+          353.91
+        ],
+        [
+          550,
+          367.97
+        ],
+        [
+          600,
+          382.31
+        ],
+        [
+          650,
+          396.02
+        ],
+        [
+          700,
+          409.84
+        ],
+        [
+          750,
+          423.41
+        ],
+        [
+          800,
+          437.71
+        ]
+      ],
+      "wall_clock_seconds": 535.6567461490631
+    },
+    {
+      "run_name": "dense_timing__T-lora4__april_august__seed1",
+      "output_dir_on_volume": "gate_runs/dense_timing__T-lora4__april_august__seed1",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "total_seconds": 473.6452944278717,
+      "final_step": 1200,
+      "stop_reason": "early stopping: validation metric plateaued",
+      "early_stopping_metric": "exact_match__cf_validation__april_august__answer_differs_from_true_order",
+      "best_step": 700,
+      "best_value": 0.9921875,
+      "metric_history": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          0.1796875
+        ],
+        [
+          200,
+          0.9583333333333334
+        ],
+        [
+          300,
+          0.9713541666666666
+        ],
+        [
+          400,
+          0.96875
+        ],
+        [
+          500,
+          0.9765625
+        ],
+        [
+          600,
+          0.9713541666666666
+        ],
+        [
+          700,
+          0.9921875
+        ],
+        [
+          800,
+          0.9895833333333334
+        ],
+        [
+          900,
+          1.0
+        ],
+        [
+          1000,
+          0.9973958333333334
+        ],
+        [
+          1100,
+          0.9973958333333334
+        ],
+        [
+          1200,
+          1.0
+        ]
+      ],
+      "primary_analysis_step": 700,
+      "geometry_steps_saved": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700,
+        750,
+        800,
+        850,
+        900,
+        950,
+        1000,
+        1050,
+        1100,
+        1150,
+        1200
+      ],
+      "weight_steps_saved": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700,
+        750,
+        800,
+        850,
+        900,
+        950,
+        1000,
+        1050,
+        1100,
+        1150,
+        1200
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 47,
+      "geometry_metrics_seconds": 77.12,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          10,
+          9.33
+        ],
+        [
+          20,
+          18.53
+        ],
+        [
+          30,
+          27.99
+        ],
+        [
+          40,
+          36.93
+        ],
+        [
+          50,
+          45.85
+        ],
+        [
+          60,
+          55.42
+        ],
+        [
+          70,
+          65.29
+        ],
+        [
+          80,
+          74.49
+        ],
+        [
+          90,
+          82.9
+        ],
+        [
+          100,
+          91.67
+        ],
+        [
+          110,
+          99.79
+        ],
+        [
+          120,
+          108.49
+        ],
+        [
+          130,
+          116.92
+        ],
+        [
+          140,
+          126.26
+        ],
+        [
+          150,
+          135.49
+        ],
+        [
+          160,
+          143.84
+        ],
+        [
+          170,
+          152.74
+        ],
+        [
+          180,
+          161.23
+        ],
+        [
+          190,
+          169.7
+        ],
+        [
+          200,
+          178.1
+        ],
+        [
+          225,
+          187.57
+        ],
+        [
+          250,
+          198.17
+        ],
+        [
+          275,
+          208.23
+        ],
+        [
+          300,
+          217.95
+        ],
+        [
+          325,
+          227.59
+        ],
+        [
+          350,
+          237.5
+        ],
+        [
+          375,
+          247.78
+        ],
+        [
+          400,
+          257.9
+        ],
+        [
+          425,
+          267.2
+        ],
+        [
+          450,
+          277.19
+        ],
+        [
+          475,
+          287.0
+        ],
+        [
+          500,
+          296.75
+        ],
+        [
+          550,
+          308.37
+        ],
+        [
+          600,
+          320.55
+        ],
+        [
+          650,
+          332.63
+        ],
+        [
+          700,
+          344.69
+        ],
+        [
+          750,
+          356.49
+        ],
+        [
+          800,
+          369.36
+        ],
+        [
+          850,
+          381.27
+        ],
+        [
+          900,
+          393.57
+        ],
+        [
+          950,
+          405.59
+        ],
+        [
+          1000,
+          417.71
+        ],
+        [
+          1050,
+          429.59
+        ],
+        [
+          1100,
+          441.89
+        ],
+        [
+          1150,
+          454.15
+        ],
+        [
+          1200,
+          466.5
+        ]
+      ],
+      "wall_clock_seconds": 563.4260756969452
+    },
+    {
+      "run_name": "dense_timing__T-lora4__april_august__seed2",
+      "output_dir_on_volume": "gate_runs/dense_timing__T-lora4__april_august__seed2",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "total_seconds": 555.8155708312988,
+      "final_step": 800,
+      "stop_reason": "early stopping: validation metric plateaued",
+      "early_stopping_metric": "exact_match__cf_validation__april_august__answer_differs_from_true_order",
+      "best_step": 300,
+      "best_value": 1.0,
+      "metric_history": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          0.23697916666666666
+        ],
+        [
+          200,
+          0.890625
+        ],
+        [
+          300,
+          1.0
+        ],
+        [
+          400,
+          1.0
+        ],
+        [
+          500,
+          0.9973958333333334
+        ],
+        [
+          600,
+          1.0
+        ],
+        [
+          700,
+          0.9869791666666666
+        ],
+        [
+          800,
+          0.9895833333333334
+        ]
+      ],
+      "primary_analysis_step": 300,
+      "geometry_steps_saved": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700,
+        750,
+        800
+      ],
+      "weight_steps_saved": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700,
+        750,
+        800
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 39,
+      "geometry_metrics_seconds": 76.54,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          10,
+          10.71
+        ],
+        [
+          20,
+          24.59
+        ],
+        [
+          30,
+          38.23
+        ],
+        [
+          40,
+          51.37
+        ],
+        [
+          50,
+          65.52
+        ],
+        [
+          60,
+          79.29
+        ],
+        [
+          70,
+          93.98
+        ],
+        [
+          80,
+          108.59
+        ],
+        [
+          90,
+          121.95
+        ],
+        [
+          100,
+          137.57
+        ],
+        [
+          110,
+          148.14
+        ],
+        [
+          120,
+          162.03
+        ],
+        [
+          130,
+          175.05
+        ],
+        [
+          140,
+          188.14
+        ],
+        [
+          150,
+          201.28
+        ],
+        [
+          160,
+          214.5
+        ],
+        [
+          170,
+          229.19
+        ],
+        [
+          180,
+          242.23
+        ],
+        [
+          190,
+          255.69
+        ],
+        [
+          200,
+          269.98
+        ],
+        [
+          225,
+          281.39
+        ],
+        [
+          250,
+          297.37
+        ],
+        [
+          275,
+          311.96
+        ],
+        [
+          300,
+          327.33
+        ],
+        [
+          325,
+          341.44
+        ],
+        [
+          350,
+          356.71
+        ],
+        [
+          375,
+          372.32
+        ],
+        [
+          400,
+          387.05
+        ],
+        [
+          425,
+          401.36
+        ],
+        [
+          450,
+          416.12
+        ],
+        [
+          475,
+          431.38
+        ],
+        [
+          500,
+          446.82
+        ],
+        [
+          550,
+          461.46
+        ],
+        [
+          600,
+          478.4
+        ],
+        [
+          650,
+          492.87
+        ],
+        [
+          700,
+          513.56
+        ],
+        [
+          750,
+          528.09
+        ],
+        [
+          800,
+          545.81
+        ]
+      ],
+      "wall_clock_seconds": 647.5922956466675
+    },
+    {
+      "run_name": "dense_timing__T-lora16__april_august__seed0",
+      "output_dir_on_volume": "gate_runs/dense_timing__T-lora16__april_august__seed0",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "total_seconds": 422.1364073753357,
+      "final_step": 700,
+      "stop_reason": "early stopping: validation metric plateaued",
+      "early_stopping_metric": "exact_match__cf_validation__april_august__answer_differs_from_true_order",
+      "best_step": 200,
+      "best_value": 1.0,
+      "metric_history": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          0.3307291666666667
+        ],
+        [
+          200,
+          1.0
+        ],
+        [
+          300,
+          0.9895833333333334
+        ],
+        [
+          400,
+          0.9739583333333334
+        ],
+        [
+          500,
+          0.9869791666666666
+        ],
+        [
+          600,
+          1.0
+        ],
+        [
+          700,
+          1.0
+        ]
+      ],
+      "primary_analysis_step": 200,
+      "geometry_steps_saved": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700
+      ],
+      "weight_steps_saved": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 37,
+      "geometry_metrics_seconds": 68.44,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          10,
+          8.99
+        ],
+        [
+          20,
+          20.02
+        ],
+        [
+          30,
+          30.97
+        ],
+        [
+          40,
+          41.22
+        ],
+        [
+          50,
+          52.19
+        ],
+        [
+          60,
+          64.89
+        ],
+        [
+          70,
+          75.86
+        ],
+        [
+          80,
+          86.94
+        ],
+        [
+          90,
+          99.45
+        ],
+        [
+          100,
+          110.78
+        ],
+        [
+          110,
+          119.7
+        ],
+        [
+          120,
+          130.43
+        ],
+        [
+          130,
+          141.5
+        ],
+        [
+          140,
+          153.33
+        ],
+        [
+          150,
+          164.44
+        ],
+        [
+          160,
+          176.07
+        ],
+        [
+          170,
+          186.61
+        ],
+        [
+          180,
+          198.22
+        ],
+        [
+          190,
+          209.9
+        ],
+        [
+          200,
+          220.58
+        ],
+        [
+          225,
+          230.9
+        ],
+        [
+          250,
+          242.6
+        ],
+        [
+          275,
+          255.05
+        ],
+        [
+          300,
+          267.71
+        ],
+        [
+          325,
+          277.84
+        ],
+        [
+          350,
+          290.26
+        ],
+        [
+          375,
+          302.53
+        ],
+        [
+          400,
+          314.43
+        ],
+        [
+          425,
+          324.48
+        ],
+        [
+          450,
+          336.17
+        ],
+        [
+          475,
+          348.62
+        ],
+        [
+          500,
+          360.33
+        ],
+        [
+          550,
+          372.55
+        ],
+        [
+          600,
+          387.06
+        ],
+        [
+          650,
+          399.38
+        ],
+        [
+          700,
+          413.91
+        ]
+      ],
+      "wall_clock_seconds": 501.80740308761597
+    },
+    {
+      "run_name": "dense_timing__T-lora16__april_august__seed1",
+      "output_dir_on_volume": "gate_runs/dense_timing__T-lora16__april_august__seed1",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "total_seconds": 549.4584224224091,
+      "final_step": 1200,
+      "stop_reason": "early stopping: validation metric plateaued",
+      "early_stopping_metric": "exact_match__cf_validation__april_august__answer_differs_from_true_order",
+      "best_step": 700,
+      "best_value": 0.9973958333333334,
+      "metric_history": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          0.3411458333333333
+        ],
+        [
+          200,
+          0.9713541666666666
+        ],
+        [
+          300,
+          0.9661458333333334
+        ],
+        [
+          400,
+          0.9817708333333334
+        ],
+        [
+          500,
+          0.984375
+        ],
+        [
+          600,
+          0.9713541666666666
+        ],
+        [
+          700,
+          0.9973958333333334
+        ],
+        [
+          800,
+          0.9869791666666666
+        ],
+        [
+          900,
+          0.9661458333333334
+        ],
+        [
+          1000,
+          0.7916666666666666
+        ],
+        [
+          1100,
+          0.9973958333333334
+        ],
+        [
+          1200,
+          0.9973958333333334
+        ]
+      ],
+      "primary_analysis_step": 700,
+      "geometry_steps_saved": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700,
+        750,
+        800,
+        850,
+        900,
+        950,
+        1000,
+        1050,
+        1100,
+        1150,
+        1200
+      ],
+      "weight_steps_saved": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700,
+        750,
+        800,
+        850,
+        900,
+        950,
+        1000,
+        1050,
+        1100,
+        1150,
+        1200
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 47,
+      "geometry_metrics_seconds": 72.91,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          10,
+          9.38
+        ],
+        [
+          20,
+          20.68
+        ],
+        [
+          30,
+          31.35
+        ],
+        [
+          40,
+          43.65
+        ],
+        [
+          50,
+          55.07
+        ],
+        [
+          60,
+          67.49
+        ],
+        [
+          70,
+          78.53
+        ],
+        [
+          80,
+          88.87
+        ],
+        [
+          90,
+          99.3
+        ],
+        [
+          100,
+          109.88
+        ],
+        [
+          110,
+          118.52
+        ],
+        [
+          120,
+          129.71
+        ],
+        [
+          130,
+          139.64
+        ],
+        [
+          140,
+          150.04
+        ],
+        [
+          150,
+          161.02
+        ],
+        [
+          160,
+          171.84
+        ],
+        [
+          170,
+          182.43
+        ],
+        [
+          180,
+          193.16
+        ],
+        [
+          190,
+          203.59
+        ],
+        [
+          200,
+          214.65
+        ],
+        [
+          225,
+          224.72
+        ],
+        [
+          250,
+          236.45
+        ],
+        [
+          275,
+          248.48
+        ],
+        [
+          300,
+          260.46
+        ],
+        [
+          325,
+          270.47
+        ],
+        [
+          350,
+          282.65
+        ],
+        [
+          375,
+          294.8
+        ],
+        [
+          400,
+          306.86
+        ],
+        [
+          425,
+          317.11
+        ],
+        [
+          450,
+          328.91
+        ],
+        [
+          475,
+          340.45
+        ],
+        [
+          500,
+          352.17
+        ],
+        [
+          550,
+          364.59
+        ],
+        [
+          600,
+          378.77
+        ],
+        [
+          650,
+          391.47
+        ],
+        [
+          700,
+          406.22
+        ],
+        [
+          750,
+          418.65
+        ],
+        [
+          800,
+          432.37
+        ],
+        [
+          850,
+          444.85
+        ],
+        [
+          900,
+          459.43
+        ],
+        [
+          950,
+          471.97
+        ],
+        [
+          1000,
+          485.99
+        ],
+        [
+          1050,
+          498.66
+        ],
+        [
+          1100,
+          512.98
+        ],
+        [
+          1150,
+          525.3
+        ],
+        [
+          1200,
+          541.47
+        ]
+      ],
+      "wall_clock_seconds": 634.309490442276
+    },
+    {
+      "run_name": "dense_timing__T-lora16__april_august__seed2",
+      "output_dir_on_volume": "gate_runs/dense_timing__T-lora16__april_august__seed2",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "total_seconds": 390.2709732055664,
+      "final_step": 800,
+      "stop_reason": "early stopping: validation metric plateaued",
+      "early_stopping_metric": "exact_match__cf_validation__april_august__answer_differs_from_true_order",
+      "best_step": 300,
+      "best_value": 0.9973958333333334,
+      "metric_history": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          0.3307291666666667
+        ],
+        [
+          200,
+          0.921875
+        ],
+        [
+          300,
+          0.9973958333333334
+        ],
+        [
+          400,
+          0.9947916666666666
+        ],
+        [
+          500,
+          0.9973958333333334
+        ],
+        [
+          600,
+          0.9921875
+        ],
+        [
+          700,
+          0.9947916666666666
+        ],
+        [
+          800,
+          0.9765625
+        ]
+      ],
+      "primary_analysis_step": 300,
+      "geometry_steps_saved": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700,
+        750,
+        800
+      ],
+      "weight_steps_saved": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700,
+        750,
+        800
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 39,
+      "geometry_metrics_seconds": 72.96,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          10,
+          9.33
+        ],
+        [
+          20,
+          18.85
+        ],
+        [
+          30,
+          28.1
+        ],
+        [
+          40,
+          37.02
+        ],
+        [
+          50,
+          46.16
+        ],
+        [
+          60,
+          56.11
+        ],
+        [
+          70,
+          64.82
+        ],
+        [
+          80,
+          73.94
+        ],
+        [
+          90,
+          83.4
+        ],
+        [
+          100,
+          92.53
+        ],
+        [
+          110,
+          101.38
+        ],
+        [
+          120,
+          110.47
+        ],
+        [
+          130,
+          119.43
+        ],
+        [
+          140,
+          128.46
+        ],
+        [
+          150,
+          137.75
+        ],
+        [
+          160,
+          146.78
+        ],
+        [
+          170,
+          156.27
+        ],
+        [
+          180,
+          165.59
+        ],
+        [
+          190,
+          174.29
+        ],
+        [
+          200,
+          182.78
+        ],
+        [
+          225,
+          192.74
+        ],
+        [
+          250,
+          203.25
+        ],
+        [
+          275,
+          213.73
+        ],
+        [
+          300,
+          223.97
+        ],
+        [
+          325,
+          234.0
+        ],
+        [
+          350,
+          244.75
+        ],
+        [
+          375,
+          255.6
+        ],
+        [
+          400,
+          266.05
+        ],
+        [
+          425,
+          275.81
+        ],
+        [
+          450,
+          287.13
+        ],
+        [
+          475,
+          298.05
+        ],
+        [
+          500,
+          308.47
+        ],
+        [
+          550,
+          320.64
+        ],
+        [
+          600,
+          333.4
+        ],
+        [
+          650,
+          345.1
+        ],
+        [
+          700,
+          357.83
+        ],
+        [
+          750,
+          370.23
+        ],
+        [
+          800,
+          383.09
+        ]
+      ],
+      "wall_clock_seconds": 475.2159855365753
+    },
+    {
+      "run_name": "dense_timing__T-lora64__april_august__seed0",
+      "output_dir_on_volume": "gate_runs/dense_timing__T-lora64__april_august__seed0",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "total_seconds": 507.5120646953583,
+      "final_step": 1000,
+      "stop_reason": "early stopping: validation metric plateaued",
+      "early_stopping_metric": "exact_match__cf_validation__april_august__answer_differs_from_true_order",
+      "best_step": 500,
+      "best_value": 0.9973958333333334,
+      "metric_history": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          0.3072916666666667
+        ],
+        [
+          200,
+          0.9505208333333334
+        ],
+        [
+          300,
+          0.984375
+        ],
+        [
+          400,
+          0.9817708333333334
+        ],
+        [
+          500,
+          0.9973958333333334
+        ],
+        [
+          600,
+          0.9947916666666666
+        ],
+        [
+          700,
+          1.0
+        ],
+        [
+          800,
+          1.0
+        ],
+        [
+          900,
+          0.9921875
+        ],
+        [
+          1000,
+          0.984375
+        ]
+      ],
+      "primary_analysis_step": 500,
+      "geometry_steps_saved": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700,
+        750,
+        800,
+        850,
+        900,
+        950,
+        1000
+      ],
+      "weight_steps_saved": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700,
+        750,
+        800,
+        850,
+        900,
+        950,
+        1000
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 43,
+      "geometry_metrics_seconds": 75.71,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          10,
+          10.03
+        ],
+        [
+          20,
+          20.83
+        ],
+        [
+          30,
+          33.35
+        ],
+        [
+          40,
+          45.55
+        ],
+        [
+          50,
+          56.92
+        ],
+        [
+          60,
+          68.3
+        ],
+        [
+          70,
+          78.84
+        ],
+        [
+          80,
+          90.53
+        ],
+        [
+          90,
+          102.19
+        ],
+        [
+          100,
+          112.75
+        ],
+        [
+          110,
+          122.07
+        ],
+        [
+          120,
+          132.67
+        ],
+        [
+          130,
+          143.15
+        ],
+        [
+          140,
+          153.64
+        ],
+        [
+          150,
+          164.74
+        ],
+        [
+          160,
+          175.19
+        ],
+        [
+          170,
+          186.26
+        ],
+        [
+          180,
+          196.73
+        ],
+        [
+          190,
+          207.83
+        ],
+        [
+          200,
+          218.18
+        ],
+        [
+          225,
+          228.76
+        ],
+        [
+          250,
+          240.61
+        ],
+        [
+          275,
+          252.91
+        ],
+        [
+          300,
+          264.98
+        ],
+        [
+          325,
+          276.08
+        ],
+        [
+          350,
+          288.08
+        ],
+        [
+          375,
+          300.28
+        ],
+        [
+          400,
+          313.05
+        ],
+        [
+          425,
+          323.39
+        ],
+        [
+          450,
+          335.43
+        ],
+        [
+          475,
+          350.23
+        ],
+        [
+          500,
+          361.76
+        ],
+        [
+          550,
+          375.01
+        ],
+        [
+          600,
+          389.6
+        ],
+        [
+          650,
+          402.47
+        ],
+        [
+          700,
+          416.89
+        ],
+        [
+          750,
+          429.95
+        ],
+        [
+          800,
+          444.13
+        ],
+        [
+          850,
+          457.29
+        ],
+        [
+          900,
+          472.46
+        ],
+        [
+          950,
+          485.33
+        ],
+        [
+          1000,
+          499.42
+        ]
+      ],
+      "wall_clock_seconds": 596.0798063278198
+    },
+    {
+      "run_name": "dense_timing__T-lora64__april_august__seed1",
+      "output_dir_on_volume": "gate_runs/dense_timing__T-lora64__april_august__seed1",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "total_seconds": 432.2685091495514,
+      "final_step": 900,
+      "stop_reason": "early stopping: validation metric plateaued",
+      "early_stopping_metric": "exact_match__cf_validation__april_august__answer_differs_from_true_order",
+      "best_step": 400,
+      "best_value": 1.0,
+      "metric_history": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          0.19010416666666666
+        ],
+        [
+          200,
+          0.9713541666666666
+        ],
+        [
+          300,
+          0.9869791666666666
+        ],
+        [
+          400,
+          1.0
+        ],
+        [
+          500,
+          1.0
+        ],
+        [
+          600,
+          0.9973958333333334
+        ],
+        [
+          700,
+          1.0
+        ],
+        [
+          800,
+          0.9973958333333334
+        ],
+        [
+          900,
+          0.9973958333333334
+        ]
+      ],
+      "primary_analysis_step": 400,
+      "geometry_steps_saved": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700,
+        750,
+        800,
+        850,
+        900
+      ],
+      "weight_steps_saved": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700,
+        750,
+        800,
+        850,
+        900
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 41,
+      "geometry_metrics_seconds": 74.67,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          10,
+          8.85
+        ],
+        [
+          20,
+          19.43
+        ],
+        [
+          30,
+          29.27
+        ],
+        [
+          40,
+          38.88
+        ],
+        [
+          50,
+          49.26
+        ],
+        [
+          60,
+          59.67
+        ],
+        [
+          70,
+          69.5
+        ],
+        [
+          80,
+          79.19
+        ],
+        [
+          90,
+          88.74
+        ],
+        [
+          100,
+          100.13
+        ],
+        [
+          110,
+          108.79
+        ],
+        [
+          120,
+          118.35
+        ],
+        [
+          130,
+          127.56
+        ],
+        [
+          140,
+          137.24
+        ],
+        [
+          150,
+          147.19
+        ],
+        [
+          160,
+          156.7
+        ],
+        [
+          170,
+          166.3
+        ],
+        [
+          180,
+          175.46
+        ],
+        [
+          190,
+          184.46
+        ],
+        [
+          200,
+          193.93
+        ],
+        [
+          225,
+          204.26
+        ],
+        [
+          250,
+          214.86
+        ],
+        [
+          275,
+          226.0
+        ],
+        [
+          300,
+          236.9
+        ],
+        [
+          325,
+          246.62
+        ],
+        [
+          350,
+          257.21
+        ],
+        [
+          375,
+          267.75
+        ],
+        [
+          400,
+          279.27
+        ],
+        [
+          425,
+          289.32
+        ],
+        [
+          450,
+          299.95
+        ],
+        [
+          475,
+          310.06
+        ],
+        [
+          500,
+          320.76
+        ],
+        [
+          550,
+          332.99
+        ],
+        [
+          600,
+          346.23
+        ],
+        [
+          650,
+          358.56
+        ],
+        [
+          700,
+          372.63
+        ],
+        [
+          750,
+          384.91
+        ],
+        [
+          800,
+          398.71
+        ],
+        [
+          850,
+          410.95
+        ],
+        [
+          900,
+          424.37
+        ]
+      ],
+      "wall_clock_seconds": 515.6787819862366
+    },
+    {
+      "run_name": "dense_timing__T-lora64__april_august__seed2",
+      "output_dir_on_volume": "gate_runs/dense_timing__T-lora64__april_august__seed2",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "total_seconds": 431.8334834575653,
+      "final_step": 700,
+      "stop_reason": "early stopping: validation metric plateaued",
+      "early_stopping_metric": "exact_match__cf_validation__april_august__answer_differs_from_true_order",
+      "best_step": 200,
+      "best_value": 1.0,
+      "metric_history": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          0.24479166666666666
+        ],
+        [
+          200,
+          1.0
+        ],
+        [
+          300,
+          1.0
+        ],
+        [
+          400,
+          0.9973958333333334
+        ],
+        [
+          500,
+          0.9739583333333334
+        ],
+        [
+          600,
+          1.0
+        ],
+        [
+          700,
+          0.9895833333333334
+        ]
+      ],
+      "primary_analysis_step": 200,
+      "geometry_steps_saved": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700
+      ],
+      "weight_steps_saved": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 37,
+      "geometry_metrics_seconds": 71.86,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          10,
+          9.15
+        ],
+        [
+          20,
+          24.3
+        ],
+        [
+          30,
+          35.56
+        ],
+        [
+          40,
+          46.52
+        ],
+        [
+          50,
+          57.91
+        ],
+        [
+          60,
+          69.64
+        ],
+        [
+          70,
+          80.47
+        ],
+        [
+          80,
+          92.03
+        ],
+        [
+          90,
+          102.68
+        ],
+        [
+          100,
+          113.56
+        ],
+        [
+          110,
+          122.55
+        ],
+        [
+          120,
+          134.03
+        ],
+        [
+          130,
+          145.01
+        ],
+        [
+          140,
+          155.71
+        ],
+        [
+          150,
+          166.93
+        ],
+        [
+          160,
+          178.49
+        ],
+        [
+          170,
+          189.48
+        ],
+        [
+          180,
+          202.0
+        ],
+        [
+          190,
+          213.33
+        ],
+        [
+          200,
+          224.5
+        ],
+        [
+          225,
+          235.16
+        ],
+        [
+          250,
+          247.41
+        ],
+        [
+          275,
+          259.74
+        ],
+        [
+          300,
+          272.45
+        ],
+        [
+          325,
+          283.1
+        ],
+        [
+          350,
+          295.6
+        ],
+        [
+          375,
+          307.67
+        ],
+        [
+          400,
+          319.8
+        ],
+        [
+          425,
+          330.32
+        ],
+        [
+          450,
+          342.87
+        ],
+        [
+          475,
+          354.73
+        ],
+        [
+          500,
+          367.0
+        ],
+        [
+          550,
+          380.19
+        ],
+        [
+          600,
+          395.48
+        ],
+        [
+          650,
+          408.57
+        ],
+        [
+          700,
+          423.7
+        ]
+      ],
+      "wall_clock_seconds": 513.2252960205078
+    },
+    {
+      "run_name": "dense_timing__T-full__april_august__seed0",
+      "output_dir_on_volume": "gate_runs/dense_timing__T-full__april_august__seed0",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "total_seconds": 722.1501789093018,
+      "final_step": 1200,
+      "stop_reason": "early stopping: validation metric plateaued",
+      "early_stopping_metric": "exact_match__cf_validation__april_august__answer_differs_from_true_order",
+      "best_step": 700,
+      "best_value": 1.0,
+      "metric_history": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          0.15885416666666666
+        ],
+        [
+          200,
+          0.6536458333333334
+        ],
+        [
+          300,
+          0.9661458333333334
+        ],
+        [
+          400,
+          0.9869791666666666
+        ],
+        [
+          500,
+          0.9869791666666666
+        ],
+        [
+          600,
+          0.9947916666666666
+        ],
+        [
+          700,
+          1.0
+        ],
+        [
+          800,
+          0.9973958333333334
+        ],
+        [
+          900,
+          0.9895833333333334
+        ],
+        [
+          1000,
+          0.9973958333333334
+        ],
+        [
+          1100,
+          0.9973958333333334
+        ],
+        [
+          1200,
+          1.0
+        ]
+      ],
+      "primary_analysis_step": 700,
+      "geometry_steps_saved": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700,
+        750,
+        800,
+        850,
+        900,
+        950,
+        1000,
+        1050,
+        1100,
+        1150,
+        1200
+      ],
+      "weight_steps_saved": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700,
+        750,
+        800,
+        850,
+        900,
+        950,
+        1000,
+        1050,
+        1100,
+        1150,
+        1200
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 47,
+      "geometry_metrics_seconds": 80.73,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          10,
+          8.77
+        ],
+        [
+          20,
+          22.0
+        ],
+        [
+          30,
+          35.96
+        ],
+        [
+          40,
+          49.44
+        ],
+        [
+          50,
+          62.8
+        ],
+        [
+          60,
+          76.32
+        ],
+        [
+          70,
+          89.65
+        ],
+        [
+          80,
+          102.65
+        ],
+        [
+          90,
+          115.83
+        ],
+        [
+          100,
+          129.6
+        ],
+        [
+          110,
+          142.66
+        ],
+        [
+          120,
+          155.67
+        ],
+        [
+          130,
+          169.06
+        ],
+        [
+          140,
+          182.13
+        ],
+        [
+          150,
+          195.21
+        ],
+        [
+          160,
+          208.35
+        ],
+        [
+          170,
+          221.42
+        ],
+        [
+          180,
+          234.61
+        ],
+        [
+          190,
+          249.55
+        ],
+        [
+          200,
+          263.07
+        ],
+        [
+          225,
+          278.41
+        ],
+        [
+          250,
+          293.75
+        ],
+        [
+          275,
+          309.8
+        ],
+        [
+          300,
+          326.52
+        ],
+        [
+          325,
+          341.84
+        ],
+        [
+          350,
+          356.75
+        ],
+        [
+          375,
+          374.06
+        ],
+        [
+          400,
+          389.27
+        ],
+        [
+          425,
+          404.15
+        ],
+        [
+          450,
+          419.66
+        ],
+        [
+          475,
+          434.99
+        ],
+        [
+          500,
+          450.46
+        ],
+        [
+          550,
+          468.44
+        ],
+        [
+          600,
+          486.19
+        ],
+        [
+          650,
+          504.24
+        ],
+        [
+          700,
+          521.98
+        ],
+        [
+          750,
+          540.53
+        ],
+        [
+          800,
+          558.86
+        ],
+        [
+          850,
+          576.97
+        ],
+        [
+          900,
+          595.61
+        ],
+        [
+          950,
+          613.94
+        ],
+        [
+          1000,
+          632.55
+        ],
+        [
+          1050,
+          653.8
+        ],
+        [
+          1100,
+          672.53
+        ],
+        [
+          1150,
+          690.71
+        ],
+        [
+          1200,
+          708.86
+        ]
+      ],
+      "wall_clock_seconds": 815.4048998355865
+    },
+    {
+      "run_name": "dense_timing__T-full__april_august__seed1",
+      "output_dir_on_volume": "gate_runs/dense_timing__T-full__april_august__seed1",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "total_seconds": 470.1106514930725,
+      "final_step": 900,
+      "stop_reason": "early stopping: validation metric plateaued",
+      "early_stopping_metric": "exact_match__cf_validation__april_august__answer_differs_from_true_order",
+      "best_step": 400,
+      "best_value": 0.9713541666666666,
+      "metric_history": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          0.010416666666666666
+        ],
+        [
+          200,
+          0.5911458333333334
+        ],
+        [
+          300,
+          0.9557291666666666
+        ],
+        [
+          400,
+          0.9713541666666666
+        ],
+        [
+          500,
+          0.9791666666666666
+        ],
+        [
+          600,
+          0.96875
+        ],
+        [
+          700,
+          0.9739583333333334
+        ],
+        [
+          800,
+          0.9713541666666666
+        ],
+        [
+          900,
+          0.9765625
+        ]
+      ],
+      "primary_analysis_step": 400,
+      "geometry_steps_saved": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700,
+        750,
+        800,
+        850,
+        900
+      ],
+      "weight_steps_saved": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700,
+        750,
+        800,
+        850,
+        900
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 41,
+      "geometry_metrics_seconds": 74.92,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          10,
+          7.76
+        ],
+        [
+          20,
+          17.48
+        ],
+        [
+          30,
+          27.61
+        ],
+        [
+          40,
+          37.95
+        ],
+        [
+          50,
+          48.21
+        ],
+        [
+          60,
+          58.48
+        ],
+        [
+          70,
+          68.08
+        ],
+        [
+          80,
+          78.33
+        ],
+        [
+          90,
+          88.22
+        ],
+        [
+          100,
+          99.24
+        ],
+        [
+          110,
+          108.69
+        ],
+        [
+          120,
+          119.75
+        ],
+        [
+          130,
+          129.47
+        ],
+        [
+          140,
+          139.52
+        ],
+        [
+          150,
+          149.18
+        ],
+        [
+          160,
+          159.61
+        ],
+        [
+          170,
+          169.98
+        ],
+        [
+          180,
+          179.94
+        ],
+        [
+          190,
+          189.65
+        ],
+        [
+          200,
+          199.88
+        ],
+        [
+          225,
+          212.35
+        ],
+        [
+          250,
+          223.94
+        ],
+        [
+          275,
+          235.58
+        ],
+        [
+          300,
+          247.07
+        ],
+        [
+          325,
+          258.71
+        ],
+        [
+          350,
+          271.22
+        ],
+        [
+          375,
+          283.12
+        ],
+        [
+          400,
+          294.98
+        ],
+        [
+          425,
+          306.84
+        ],
+        [
+          450,
+          318.48
+        ],
+        [
+          475,
+          330.32
+        ],
+        [
+          500,
+          344.29
+        ],
+        [
+          550,
+          358.73
+        ],
+        [
+          600,
+          373.24
+        ],
+        [
+          650,
+          387.83
+        ],
+        [
+          700,
+          402.12
+        ],
+        [
+          750,
+          416.41
+        ],
+        [
+          800,
+          431.3
+        ],
+        [
+          850,
+          446.46
+        ],
+        [
+          900,
+          461.17
+        ]
+      ],
+      "wall_clock_seconds": 554.6708595752716
+    },
+    {
+      "run_name": "dense_timing__T-full__april_august__seed2",
+      "output_dir_on_volume": "gate_runs/dense_timing__T-full__april_august__seed2",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "total_seconds": 679.778352022171,
+      "final_step": 1200,
+      "stop_reason": "early stopping: validation metric plateaued",
+      "early_stopping_metric": "exact_match__cf_validation__april_august__answer_differs_from_true_order",
+      "best_step": 700,
+      "best_value": 1.0,
+      "metric_history": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          0.12760416666666666
+        ],
+        [
+          200,
+          0.6223958333333334
+        ],
+        [
+          300,
+          0.9765625
+        ],
+        [
+          400,
+          0.9869791666666666
+        ],
+        [
+          500,
+          0.9791666666666666
+        ],
+        [
+          600,
+          0.9765625
+        ],
+        [
+          700,
+          1.0
+        ],
+        [
+          800,
+          0.9973958333333334
+        ],
+        [
+          900,
+          0.9947916666666666
+        ],
+        [
+          1000,
+          1.0
+        ],
+        [
+          1100,
+          0.9973958333333334
+        ],
+        [
+          1200,
+          0.9791666666666666
+        ]
+      ],
+      "primary_analysis_step": 700,
+      "geometry_steps_saved": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700,
+        750,
+        800,
+        850,
+        900,
+        950,
+        1000,
+        1050,
+        1100,
+        1150,
+        1200
+      ],
+      "weight_steps_saved": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700,
+        750,
+        800,
+        850,
+        900,
+        950,
+        1000,
+        1050,
+        1100,
+        1150,
+        1200
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 47,
+      "geometry_metrics_seconds": 73.34,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          10,
+          8.01
+        ],
+        [
+          20,
+          21.21
+        ],
+        [
+          30,
+          33.55
+        ],
+        [
+          40,
+          46.27
+        ],
+        [
+          50,
+          58.52
+        ],
+        [
+          60,
+          71.27
+        ],
+        [
+          70,
+          83.79
+        ],
+        [
+          80,
+          96.11
+        ],
+        [
+          90,
+          107.87
+        ],
+        [
+          100,
+          120.74
+        ],
+        [
+          110,
+          133.06
+        ],
+        [
+          120,
+          145.96
+        ],
+        [
+          130,
+          158.72
+        ],
+        [
+          140,
+          170.51
+        ],
+        [
+          150,
+          183.31
+        ],
+        [
+          160,
+          196.64
+        ],
+        [
+          170,
+          209.02
+        ],
+        [
+          180,
+          221.73
+        ],
+        [
+          190,
+          233.35
+        ],
+        [
+          200,
+          246.42
+        ],
+        [
+          225,
+          260.64
+        ],
+        [
+          250,
+          277.69
+        ],
+        [
+          275,
+          291.84
+        ],
+        [
+          300,
+          305.88
+        ],
+        [
+          325,
+          319.94
+        ],
+        [
+          350,
+          333.62
+        ],
+        [
+          375,
+          347.41
+        ],
+        [
+          400,
+          364.29
+        ],
+        [
+          425,
+          378.08
+        ],
+        [
+          450,
+          394.67
+        ],
+        [
+          475,
+          413.45
+        ],
+        [
+          500,
+          427.34
+        ],
+        [
+          550,
+          443.98
+        ],
+        [
+          600,
+          462.07
+        ],
+        [
+          650,
+          479.65
+        ],
+        [
+          700,
+          500.86
+        ],
+        [
+          750,
+          518.25
+        ],
+        [
+          800,
+          535.96
+        ],
+        [
+          850,
+          552.09
+        ],
+        [
+          900,
+          568.74
+        ],
+        [
+          950,
+          585.48
+        ],
+        [
+          1000,
+          602.2
+        ],
+        [
+          1050,
+          618.35
+        ],
+        [
+          1100,
+          634.65
+        ],
+        [
+          1150,
+          651.48
+        ],
+        [
+          1200,
+          668.11
+        ]
+      ],
+      "wall_clock_seconds": 762.4576539993286
+    },
+    {
+      "run_name": "dense_timing__T-lora16__tuesday_friday__seed0",
+      "output_dir_on_volume": "gate_runs/dense_timing__T-lora16__tuesday_friday__seed0",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "total_seconds": 554.5519862174988,
+      "final_step": 1000,
+      "stop_reason": "early stopping: validation metric plateaued",
+      "early_stopping_metric": "exact_match__cf_validation__tuesday_friday__answer_differs_from_true_order",
+      "best_step": 500,
+      "best_value": 1.0,
+      "metric_history": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          0.21354166666666666
+        ],
+        [
+          200,
+          0.5078125
+        ],
+        [
+          300,
+          0.6119791666666666
+        ],
+        [
+          400,
+          0.9895833333333334
+        ],
+        [
+          500,
+          1.0
+        ],
+        [
+          600,
+          1.0
+        ],
+        [
+          700,
+          1.0
+        ],
+        [
+          800,
+          1.0
+        ],
+        [
+          900,
+          1.0
+        ],
+        [
+          1000,
+          1.0
+        ]
+      ],
+      "primary_analysis_step": 500,
+      "geometry_steps_saved": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700,
+        750,
+        800,
+        850,
+        900,
+        950,
+        1000
+      ],
+      "weight_steps_saved": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700,
+        750,
+        800,
+        850,
+        900,
+        950,
+        1000
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 43,
+      "geometry_metrics_seconds": 79.64,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          10,
+          8.24
+        ],
+        [
+          20,
+          21.75
+        ],
+        [
+          30,
+          34.39
+        ],
+        [
+          40,
+          46.14
+        ],
+        [
+          50,
+          58.21
+        ],
+        [
+          60,
+          70.78
+        ],
+        [
+          70,
+          83.28
+        ],
+        [
+          80,
+          97.11
+        ],
+        [
+          90,
+          109.83
+        ],
+        [
+          100,
+          121.77
+        ],
+        [
+          110,
+          130.33
+        ],
+        [
+          120,
+          142.78
+        ],
+        [
+          130,
+          155.82
+        ],
+        [
+          140,
+          168.1
+        ],
+        [
+          150,
+          181.07
+        ],
+        [
+          160,
+          195.34
+        ],
+        [
+          170,
+          208.57
+        ],
+        [
+          180,
+          221.03
+        ],
+        [
+          190,
+          233.31
+        ],
+        [
+          200,
+          245.62
+        ],
+        [
+          225,
+          255.52
+        ],
+        [
+          250,
+          269.84
+        ],
+        [
+          275,
+          283.31
+        ],
+        [
+          300,
+          296.78
+        ],
+        [
+          325,
+          306.86
+        ],
+        [
+          350,
+          320.62
+        ],
+        [
+          375,
+          335.68
+        ],
+        [
+          400,
+          349.53
+        ],
+        [
+          425,
+          359.82
+        ],
+        [
+          450,
+          374.62
+        ],
+        [
+          475,
+          388.75
+        ],
+        [
+          500,
+          402.03
+        ],
+        [
+          550,
+          414.46
+        ],
+        [
+          600,
+          429.62
+        ],
+        [
+          650,
+          442.3
+        ],
+        [
+          700,
+          458.17
+        ],
+        [
+          750,
+          471.04
+        ],
+        [
+          800,
+          488.58
+        ],
+        [
+          850,
+          501.29
+        ],
+        [
+          900,
+          517.56
+        ],
+        [
+          950,
+          529.96
+        ],
+        [
+          1000,
+          545.87
+        ]
+      ],
+      "wall_clock_seconds": 645.46555352211
+    },
+    {
+      "run_name": "dense_timing__T-lora16__tuesday_friday__seed1",
+      "output_dir_on_volume": "gate_runs/dense_timing__T-lora16__tuesday_friday__seed1",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "total_seconds": 418.9238283634186,
+      "final_step": 1000,
+      "stop_reason": "early stopping: validation metric plateaued",
+      "early_stopping_metric": "exact_match__cf_validation__tuesday_friday__answer_differs_from_true_order",
+      "best_step": 500,
+      "best_value": 0.9973958333333334,
+      "metric_history": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          0.2552083333333333
+        ],
+        [
+          200,
+          0.5026041666666666
+        ],
+        [
+          300,
+          0.4583333333333333
+        ],
+        [
+          400,
+          0.8046875
+        ],
+        [
+          500,
+          0.9973958333333334
+        ],
+        [
+          600,
+          1.0
+        ],
+        [
+          700,
+          1.0
+        ],
+        [
+          800,
+          0.9973958333333334
+        ],
+        [
+          900,
+          1.0
+        ],
+        [
+          1000,
+          1.0
+        ]
+      ],
+      "primary_analysis_step": 500,
+      "geometry_steps_saved": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700,
+        750,
+        800,
+        850,
+        900,
+        950,
+        1000
+      ],
+      "weight_steps_saved": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700,
+        750,
+        800,
+        850,
+        900,
+        950,
+        1000
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 43,
+      "geometry_metrics_seconds": 77.09,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          10,
+          7.99
+        ],
+        [
+          20,
+          17.12
+        ],
+        [
+          30,
+          26.7
+        ],
+        [
+          40,
+          35.97
+        ],
+        [
+          50,
+          44.74
+        ],
+        [
+          60,
+          53.69
+        ],
+        [
+          70,
+          62.63
+        ],
+        [
+          80,
+          71.56
+        ],
+        [
+          90,
+          80.51
+        ],
+        [
+          100,
+          89.55
+        ],
+        [
+          110,
+          96.93
+        ],
+        [
+          120,
+          105.51
+        ],
+        [
+          130,
+          115.46
+        ],
+        [
+          140,
+          124.26
+        ],
+        [
+          150,
+          132.75
+        ],
+        [
+          160,
+          141.99
+        ],
+        [
+          170,
+          150.59
+        ],
+        [
+          180,
+          160.03
+        ],
+        [
+          190,
+          168.7
+        ],
+        [
+          200,
+          177.76
+        ],
+        [
+          225,
+          187.25
+        ],
+        [
+          250,
+          197.47
+        ],
+        [
+          275,
+          208.22
+        ],
+        [
+          300,
+          219.0
+        ],
+        [
+          325,
+          227.69
+        ],
+        [
+          350,
+          238.46
+        ],
+        [
+          375,
+          248.41
+        ],
+        [
+          400,
+          258.05
+        ],
+        [
+          425,
+          266.84
+        ],
+        [
+          450,
+          276.99
+        ],
+        [
+          475,
+          286.91
+        ],
+        [
+          500,
+          297.24
+        ],
+        [
+          550,
+          308.16
+        ],
+        [
+          600,
+          321.17
+        ],
+        [
+          650,
+          332.06
+        ],
+        [
+          700,
+          344.52
+        ],
+        [
+          750,
+          355.08
+        ],
+        [
+          800,
+          366.73
+        ],
+        [
+          850,
+          377.35
+        ],
+        [
+          900,
+          389.61
+        ],
+        [
+          950,
+          400.39
+        ],
+        [
+          1000,
+          412.57
+        ]
+      ],
+      "wall_clock_seconds": 506.0322506427765
+    },
+    {
+      "run_name": "dense_timing__T-lora16__tuesday_friday__seed2",
+      "output_dir_on_volume": "gate_runs/dense_timing__T-lora16__tuesday_friday__seed2",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "total_seconds": 577.749504327774,
+      "final_step": 1000,
+      "stop_reason": "early stopping: validation metric plateaued",
+      "early_stopping_metric": "exact_match__cf_validation__tuesday_friday__answer_differs_from_true_order",
+      "best_step": 500,
+      "best_value": 1.0,
+      "metric_history": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          0.2942708333333333
+        ],
+        [
+          200,
+          0.5260416666666666
+        ],
+        [
+          300,
+          0.4322916666666667
+        ],
+        [
+          400,
+          0.6822916666666666
+        ],
+        [
+          500,
+          1.0
+        ],
+        [
+          600,
+          1.0
+        ],
+        [
+          700,
+          1.0
+        ],
+        [
+          800,
+          1.0
+        ],
+        [
+          900,
+          1.0
+        ],
+        [
+          1000,
+          1.0
+        ]
+      ],
+      "primary_analysis_step": 500,
+      "geometry_steps_saved": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700,
+        750,
+        800,
+        850,
+        900,
+        950,
+        1000
+      ],
+      "weight_steps_saved": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700,
+        750,
+        800,
+        850,
+        900,
+        950,
+        1000
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 43,
+      "geometry_metrics_seconds": 102.47,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          10,
+          11.12
+        ],
+        [
+          20,
+          23.88
+        ],
+        [
+          30,
+          36.16
+        ],
+        [
+          40,
+          47.8
+        ],
+        [
+          50,
+          59.66
+        ],
+        [
+          60,
+          71.94
+        ],
+        [
+          70,
+          84.42
+        ],
+        [
+          80,
+          97.37
+        ],
+        [
+          90,
+          110.05
+        ],
+        [
+          100,
+          122.46
+        ],
+        [
+          110,
+          132.9
+        ],
+        [
+          120,
+          145.2
+        ],
+        [
+          130,
+          158.52
+        ],
+        [
+          140,
+          174.2
+        ],
+        [
+          150,
+          187.28
+        ],
+        [
+          160,
+          199.98
+        ],
+        [
+          170,
+          215.57
+        ],
+        [
+          180,
+          228.42
+        ],
+        [
+          190,
+          241.4
+        ],
+        [
+          200,
+          253.94
+        ],
+        [
+          225,
+          265.55
+        ],
+        [
+          250,
+          280.17
+        ],
+        [
+          275,
+          293.62
+        ],
+        [
+          300,
+          307.94
+        ],
+        [
+          325,
+          320.48
+        ],
+        [
+          350,
+          334.48
+        ],
+        [
+          375,
+          348.28
+        ],
+        [
+          400,
+          362.26
+        ],
+        [
+          425,
+          376.37
+        ],
+        [
+          450,
+          390.42
+        ],
+        [
+          475,
+          404.68
+        ],
+        [
+          500,
+          418.55
+        ],
+        [
+          550,
+          432.87
+        ],
+        [
+          600,
+          448.9
+        ],
+        [
+          650,
+          462.94
+        ],
+        [
+          700,
+          478.95
+        ],
+        [
+          750,
+          493.21
+        ],
+        [
+          800,
+          508.89
+        ],
+        [
+          850,
+          522.9
+        ],
+        [
+          900,
+          538.93
+        ],
+        [
+          950,
+          553.14
+        ],
+        [
+          1000,
+          568.35
+        ]
+      ],
+      "wall_clock_seconds": 698.7554605007172
+    },
+    {
+      "run_name": "dense_timing__T-full__tuesday_friday__seed0",
+      "output_dir_on_volume": "gate_runs/dense_timing__T-full__tuesday_friday__seed0",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "total_seconds": 415.56170415878296,
+      "final_step": 900,
+      "stop_reason": "early stopping: validation metric plateaued",
+      "early_stopping_metric": "exact_match__cf_validation__tuesday_friday__answer_differs_from_true_order",
+      "best_step": 400,
+      "best_value": 1.0,
+      "metric_history": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          0.2552083333333333
+        ],
+        [
+          200,
+          0.3880208333333333
+        ],
+        [
+          300,
+          0.7604166666666666
+        ],
+        [
+          400,
+          1.0
+        ],
+        [
+          500,
+          1.0
+        ],
+        [
+          600,
+          1.0
+        ],
+        [
+          700,
+          1.0
+        ],
+        [
+          800,
+          1.0
+        ],
+        [
+          900,
+          1.0
+        ]
+      ],
+      "primary_analysis_step": 400,
+      "geometry_steps_saved": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700,
+        750,
+        800,
+        850,
+        900
+      ],
+      "weight_steps_saved": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700,
+        750,
+        800,
+        850,
+        900
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 41,
+      "geometry_metrics_seconds": 76.43,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          10,
+          6.44
+        ],
+        [
+          20,
+          15.27
+        ],
+        [
+          30,
+          23.8
+        ],
+        [
+          40,
+          32.44
+        ],
+        [
+          50,
+          40.86
+        ],
+        [
+          60,
+          50.05
+        ],
+        [
+          70,
+          59.29
+        ],
+        [
+          80,
+          67.68
+        ],
+        [
+          90,
+          76.21
+        ],
+        [
+          100,
+          84.57
+        ],
+        [
+          110,
+          92.96
+        ],
+        [
+          120,
+          101.89
+        ],
+        [
+          130,
+          110.4
+        ],
+        [
+          140,
+          119.22
+        ],
+        [
+          150,
+          127.76
+        ],
+        [
+          160,
+          136.06
+        ],
+        [
+          170,
+          144.62
+        ],
+        [
+          180,
+          152.82
+        ],
+        [
+          190,
+          161.43
+        ],
+        [
+          200,
+          170.47
+        ],
+        [
+          225,
+          180.72
+        ],
+        [
+          250,
+          192.03
+        ],
+        [
+          275,
+          202.31
+        ],
+        [
+          300,
+          212.61
+        ],
+        [
+          325,
+          223.3
+        ],
+        [
+          350,
+          233.64
+        ],
+        [
+          375,
+          243.89
+        ],
+        [
+          400,
+          255.29
+        ],
+        [
+          425,
+          267.66
+        ],
+        [
+          450,
+          277.7
+        ],
+        [
+          475,
+          288.32
+        ],
+        [
+          500,
+          298.52
+        ],
+        [
+          550,
+          311.85
+        ],
+        [
+          600,
+          325.1
+        ],
+        [
+          650,
+          338.21
+        ],
+        [
+          700,
+          354.4
+        ],
+        [
+          750,
+          367.56
+        ],
+        [
+          800,
+          381.18
+        ],
+        [
+          850,
+          394.44
+        ],
+        [
+          900,
+          407.82
+        ]
+      ],
+      "wall_clock_seconds": 500.86983370780945
+    },
+    {
+      "run_name": "dense_timing__T-full__tuesday_friday__seed1",
+      "output_dir_on_volume": "gate_runs/dense_timing__T-full__tuesday_friday__seed1",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "total_seconds": 526.5050227642059,
+      "final_step": 900,
+      "stop_reason": "early stopping: validation metric plateaued",
+      "early_stopping_metric": "exact_match__cf_validation__tuesday_friday__answer_differs_from_true_order",
+      "best_step": 400,
+      "best_value": 0.9947916666666666,
+      "metric_history": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          0.28125
+        ],
+        [
+          200,
+          0.4661458333333333
+        ],
+        [
+          300,
+          0.5546875
+        ],
+        [
+          400,
+          0.9947916666666666
+        ],
+        [
+          500,
+          1.0
+        ],
+        [
+          600,
+          1.0
+        ],
+        [
+          700,
+          1.0
+        ],
+        [
+          800,
+          1.0
+        ],
+        [
+          900,
+          1.0
+        ]
+      ],
+      "primary_analysis_step": 400,
+      "geometry_steps_saved": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700,
+        750,
+        800,
+        850,
+        900
+      ],
+      "weight_steps_saved": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700,
+        750,
+        800,
+        850,
+        900
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 41,
+      "geometry_metrics_seconds": 70.94,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          10,
+          7.21
+        ],
+        [
+          20,
+          17.99
+        ],
+        [
+          30,
+          28.83
+        ],
+        [
+          40,
+          39.54
+        ],
+        [
+          50,
+          50.47
+        ],
+        [
+          60,
+          62.38
+        ],
+        [
+          70,
+          72.73
+        ],
+        [
+          80,
+          84.25
+        ],
+        [
+          90,
+          94.61
+        ],
+        [
+          100,
+          106.4
+        ],
+        [
+          110,
+          118.21
+        ],
+        [
+          120,
+          129.27
+        ],
+        [
+          130,
+          140.19
+        ],
+        [
+          140,
+          155.26
+        ],
+        [
+          150,
+          165.3
+        ],
+        [
+          160,
+          175.68
+        ],
+        [
+          170,
+          186.57
+        ],
+        [
+          180,
+          198.05
+        ],
+        [
+          190,
+          209.38
+        ],
+        [
+          200,
+          221.44
+        ],
+        [
+          225,
+          234.16
+        ],
+        [
+          250,
+          246.59
+        ],
+        [
+          275,
+          259.08
+        ],
+        [
+          300,
+          271.79
+        ],
+        [
+          325,
+          283.65
+        ],
+        [
+          350,
+          296.01
+        ],
+        [
+          375,
+          308.36
+        ],
+        [
+          400,
+          320.09
+        ],
+        [
+          425,
+          333.49
+        ],
+        [
+          450,
+          345.79
+        ],
+        [
+          475,
+          358.06
+        ],
+        [
+          500,
+          370.33
+        ],
+        [
+          550,
+          385.46
+        ],
+        [
+          600,
+          407.44
+        ],
+        [
+          650,
+          424.78
+        ],
+        [
+          700,
+          442.53
+        ],
+        [
+          750,
+          462.01
+        ],
+        [
+          800,
+          480.42
+        ],
+        [
+          850,
+          497.36
+        ],
+        [
+          900,
+          515.32
+        ]
+      ],
+      "wall_clock_seconds": 608.161298751831
+    },
+    {
+      "run_name": "dense_timing__T-full__tuesday_friday__seed2",
+      "output_dir_on_volume": "gate_runs/dense_timing__T-full__tuesday_friday__seed2",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "total_seconds": 442.7616488933563,
+      "final_step": 1000,
+      "stop_reason": "early stopping: validation metric plateaued",
+      "early_stopping_metric": "exact_match__cf_validation__tuesday_friday__answer_differs_from_true_order",
+      "best_step": 500,
+      "best_value": 1.0,
+      "metric_history": [
+        [
+          0,
+          0.0
+        ],
+        [
+          100,
+          0.3489583333333333
+        ],
+        [
+          200,
+          0.5234375
+        ],
+        [
+          300,
+          0.5052083333333334
+        ],
+        [
+          400,
+          0.9375
+        ],
+        [
+          500,
+          1.0
+        ],
+        [
+          600,
+          1.0
+        ],
+        [
+          700,
+          0.9973958333333334
+        ],
+        [
+          800,
+          0.9973958333333334
+        ],
+        [
+          900,
+          1.0
+        ],
+        [
+          1000,
+          1.0
+        ]
+      ],
+      "primary_analysis_step": 500,
+      "geometry_steps_saved": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700,
+        750,
+        800,
+        850,
+        900,
+        950,
+        1000
+      ],
+      "weight_steps_saved": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700,
+        750,
+        800,
+        850,
+        900,
+        950,
+        1000
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 43,
+      "geometry_metrics_seconds": 75.72,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          10,
+          6.12
+        ],
+        [
+          20,
+          15.31
+        ],
+        [
+          30,
+          24.01
+        ],
+        [
+          40,
+          32.52
+        ],
+        [
+          50,
+          40.98
+        ],
+        [
+          60,
+          50.17
+        ],
+        [
+          70,
+          58.64
+        ],
+        [
+          80,
+          67.33
+        ],
+        [
+          90,
+          75.66
+        ],
+        [
+          100,
+          84.16
+        ],
+        [
+          110,
+          93.62
+        ],
+        [
+          120,
+          101.99
+        ],
+        [
+          130,
+          111.38
+        ],
+        [
+          140,
+          120.57
+        ],
+        [
+          150,
+          128.98
+        ],
+        [
+          160,
+          137.68
+        ],
+        [
+          170,
+          145.97
+        ],
+        [
+          180,
+          154.37
+        ],
+        [
+          190,
+          163.2
+        ],
+        [
+          200,
+          171.93
+        ],
+        [
+          225,
+          182.72
+        ],
+        [
+          250,
+          192.7
+        ],
+        [
+          275,
+          203.44
+        ],
+        [
+          300,
+          217.29
+        ],
+        [
+          325,
+          227.91
+        ],
+        [
+          350,
+          237.84
+        ],
+        [
+          375,
+          249.33
+        ],
+        [
+          400,
+          259.88
+        ],
+        [
+          425,
+          269.86
+        ],
+        [
+          450,
+          280.66
+        ],
+        [
+          475,
+          290.78
+        ],
+        [
+          500,
+          301.2
+        ],
+        [
+          550,
+          314.57
+        ],
+        [
+          600,
+          327.97
+        ],
+        [
+          650,
+          340.99
+        ],
+        [
+          700,
+          354.33
+        ],
+        [
+          750,
+          368.38
+        ],
+        [
+          800,
+          381.5
+        ],
+        [
+          850,
+          395.38
+        ],
+        [
+          900,
+          408.33
+        ],
+        [
+          950,
+          421.78
+        ],
+        [
+          1000,
+          434.92
+        ]
+      ],
+      "wall_clock_seconds": 528.0272679328918
+    },
+    {
+      "run_name": "dense_timing__NC-true-full__months__seed0",
+      "output_dir_on_volume": "gate_runs/dense_timing__NC-true-full__months__seed0",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "total_seconds": 676.5047817230225,
+      "final_step": 700,
+      "stop_reason": "reached num_steps",
+      "geometry_steps_saved": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700
+      ],
+      "weight_steps_saved": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 37,
+      "geometry_metrics_seconds": 73.48,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          10,
+          7.97
+        ],
+        [
+          20,
+          26.16
+        ],
+        [
+          30,
+          45.03
+        ],
+        [
+          40,
+          63.31
+        ],
+        [
+          50,
+          82.8
+        ],
+        [
+          60,
+          102.02
+        ],
+        [
+          70,
+          120.86
+        ],
+        [
+          80,
+          139.09
+        ],
+        [
+          90,
+          158.17
+        ],
+        [
+          100,
+          176.59
+        ],
+        [
+          110,
+          191.24
+        ],
+        [
+          120,
+          207.58
+        ],
+        [
+          130,
+          222.86
+        ],
+        [
+          140,
+          242.39
+        ],
+        [
+          150,
+          255.41
+        ],
+        [
+          160,
+          273.95
+        ],
+        [
+          170,
+          292.34
+        ],
+        [
+          180,
+          311.02
+        ],
+        [
+          190,
+          329.7
+        ],
+        [
+          200,
+          348.0
+        ],
+        [
+          225,
+          368.53
+        ],
+        [
+          250,
+          386.71
+        ],
+        [
+          275,
+          405.5
+        ],
+        [
+          300,
+          422.67
+        ],
+        [
+          325,
+          441.23
+        ],
+        [
+          350,
+          461.17
+        ],
+        [
+          375,
+          480.36
+        ],
+        [
+          400,
+          498.98
+        ],
+        [
+          425,
+          519.45
+        ],
+        [
+          450,
+          538.02
+        ],
+        [
+          475,
+          559.53
+        ],
+        [
+          500,
+          578.26
+        ],
+        [
+          550,
+          600.52
+        ],
+        [
+          600,
+          620.59
+        ],
+        [
+          650,
+          641.05
+        ],
+        [
+          700,
+          664.34
+        ]
+      ],
+      "wall_clock_seconds": 760.7477169036865
+    },
+    {
+      "run_name": "dense_timing__NC-true-full__months__seed1",
+      "output_dir_on_volume": "gate_runs/dense_timing__NC-true-full__months__seed1",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "total_seconds": 740.2305009365082,
+      "final_step": 700,
+      "stop_reason": "reached num_steps",
+      "geometry_steps_saved": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700
+      ],
+      "weight_steps_saved": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 37,
+      "geometry_metrics_seconds": 74.68,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          10,
+          9.48
+        ],
+        [
+          20,
+          27.28
+        ],
+        [
+          30,
+          46.35
+        ],
+        [
+          40,
+          65.65
+        ],
+        [
+          50,
+          84.76
+        ],
+        [
+          60,
+          105.5
+        ],
+        [
+          70,
+          124.47
+        ],
+        [
+          80,
+          146.03
+        ],
+        [
+          90,
+          166.29
+        ],
+        [
+          100,
+          184.57
+        ],
+        [
+          110,
+          203.17
+        ],
+        [
+          120,
+          220.34
+        ],
+        [
+          130,
+          237.47
+        ],
+        [
+          140,
+          256.94
+        ],
+        [
+          150,
+          275.23
+        ],
+        [
+          160,
+          296.28
+        ],
+        [
+          170,
+          315.93
+        ],
+        [
+          180,
+          337.36
+        ],
+        [
+          190,
+          354.44
+        ],
+        [
+          200,
+          374.18
+        ],
+        [
+          225,
+          396.85
+        ],
+        [
+          250,
+          417.35
+        ],
+        [
+          275,
+          438.57
+        ],
+        [
+          300,
+          460.8
+        ],
+        [
+          325,
+          481.3
+        ],
+        [
+          350,
+          501.78
+        ],
+        [
+          375,
+          522.91
+        ],
+        [
+          400,
+          544.19
+        ],
+        [
+          425,
+          563.68
+        ],
+        [
+          450,
+          584.13
+        ],
+        [
+          475,
+          604.55
+        ],
+        [
+          500,
+          631.74
+        ],
+        [
+          550,
+          653.92
+        ],
+        [
+          600,
+          678.44
+        ],
+        [
+          650,
+          700.38
+        ],
+        [
+          700,
+          722.45
+        ]
+      ],
+      "wall_clock_seconds": 835.1418876647949
+    },
+    {
+      "run_name": "dense_timing__NC-true-lora64__months__seed0",
+      "output_dir_on_volume": "gate_runs/dense_timing__NC-true-lora64__months__seed0",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "total_seconds": 433.8008370399475,
+      "final_step": 700,
+      "stop_reason": "reached num_steps",
+      "geometry_steps_saved": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700
+      ],
+      "weight_steps_saved": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 37,
+      "geometry_metrics_seconds": 82.62,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          10,
+          10.31
+        ],
+        [
+          20,
+          20.89
+        ],
+        [
+          30,
+          31.28
+        ],
+        [
+          40,
+          42.34
+        ],
+        [
+          50,
+          53.47
+        ],
+        [
+          60,
+          64.08
+        ],
+        [
+          70,
+          74.66
+        ],
+        [
+          80,
+          85.79
+        ],
+        [
+          90,
+          96.57
+        ],
+        [
+          100,
+          107.32
+        ],
+        [
+          110,
+          117.52
+        ],
+        [
+          120,
+          129.43
+        ],
+        [
+          130,
+          140.31
+        ],
+        [
+          140,
+          150.87
+        ],
+        [
+          150,
+          162.01
+        ],
+        [
+          160,
+          172.53
+        ],
+        [
+          170,
+          183.61
+        ],
+        [
+          180,
+          194.45
+        ],
+        [
+          190,
+          205.59
+        ],
+        [
+          200,
+          216.18
+        ],
+        [
+          225,
+          227.52
+        ],
+        [
+          250,
+          240.13
+        ],
+        [
+          275,
+          252.23
+        ],
+        [
+          300,
+          265.03
+        ],
+        [
+          325,
+          276.66
+        ],
+        [
+          350,
+          289.26
+        ],
+        [
+          375,
+          301.35
+        ],
+        [
+          400,
+          313.72
+        ],
+        [
+          425,
+          325.56
+        ],
+        [
+          450,
+          338.94
+        ],
+        [
+          475,
+          351.4
+        ],
+        [
+          500,
+          364.43
+        ],
+        [
+          550,
+          378.44
+        ],
+        [
+          600,
+          393.22
+        ],
+        [
+          650,
+          408.37
+        ],
+        [
+          700,
+          423.56
+        ]
+      ],
+      "wall_clock_seconds": 528.4209425449371
+    },
+    {
+      "run_name": "dense_timing__NC-true-lora64__months__seed1",
+      "output_dir_on_volume": "gate_runs/dense_timing__NC-true-lora64__months__seed1",
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "total_seconds": 443.1449382305145,
+      "final_step": 700,
+      "stop_reason": "reached num_steps",
+      "geometry_steps_saved": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700
+      ],
+      "weight_steps_saved": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200,
+        225,
+        250,
+        275,
+        300,
+        325,
+        350,
+        375,
+        400,
+        425,
+        450,
+        475,
+        500,
+        550,
+        600,
+        650,
+        700
+      ],
+      "geometry_metrics_status": "completed",
+      "geometry_metrics_checkpoints": 37,
+      "geometry_metrics_seconds": 67.98,
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          10,
+          9.22
+        ],
+        [
+          20,
+          20.92
+        ],
+        [
+          30,
+          34.57
+        ],
+        [
+          40,
+          46.51
+        ],
+        [
+          50,
+          57.95
+        ],
+        [
+          60,
+          69.7
+        ],
+        [
+          70,
+          81.4
+        ],
+        [
+          80,
+          92.33
+        ],
+        [
+          90,
+          103.76
+        ],
+        [
+          100,
+          115.55
+        ],
+        [
+          110,
+          124.5
+        ],
+        [
+          120,
+          135.21
+        ],
+        [
+          130,
+          146.19
+        ],
+        [
+          140,
+          157.62
+        ],
+        [
+          150,
+          169.35
+        ],
+        [
+          160,
+          181.6
+        ],
+        [
+          170,
+          192.65
+        ],
+        [
+          180,
+          204.28
+        ],
+        [
+          190,
+          215.57
+        ],
+        [
+          200,
+          227.72
+        ],
+        [
+          225,
+          238.37
+        ],
+        [
+          250,
+          252.52
+        ],
+        [
+          275,
+          264.8
+        ],
+        [
+          300,
+          277.91
+        ],
+        [
+          325,
+          288.12
+        ],
+        [
+          350,
+          300.29
+        ],
+        [
+          375,
+          312.6
+        ],
+        [
+          400,
+          325.2
+        ],
+        [
+          425,
+          336.19
+        ],
+        [
+          450,
+          348.86
+        ],
+        [
+          475,
+          361.62
+        ],
+        [
+          500,
+          374.09
+        ],
+        [
+          550,
+          388.9
+        ],
+        [
+          600,
+          403.25
+        ],
+        [
+          650,
+          418.41
+        ],
+        [
+          700,
+          433.09
+        ]
+      ],
+      "wall_clock_seconds": 520.8431377410889
+    }
+  ],
+  "launch_wall_clock_seconds": 2141.676858186722,
+  "finished_utc": "2026-11-30T06:42:15+00:00"
+}

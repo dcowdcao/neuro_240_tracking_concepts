@@ -1,0 +1,455 @@
+{
+  "provenance": {
+    "git_commit": "f5e51cd82c8a3c56a64ac80be0a3b96c486152fb",
+    "git_branch": "gating-and-setup",
+    "git_tree_dirty": false,
+    "git_dirty_paths": [],
+    "git_untracked_paths": [
+      "configs/board_walk_experiment_DRAFT.yaml",
+      "configs/board_walk_experiment_SMOKE.yaml",
+      "results/step0_baseline_calendar_circles__selection_excludes_L0_embed/",
+      "scripts/run_board_walk_experiment.py",
+      "src/analysis/board_representation_geometry.py",
+      "src/analysis/gate_geometry_metrics.py",
+      "src/models/build_board_walk_transformer.py",
+      "src/training/finetune_gpt2_calendar_gate.py",
+      "src/training/train_board_walk_transformer.py",
+      "tests/test_board_walk_training_and_geometry.py"
+    ],
+    "utc_timestamp": "2026-11-29T03:30:27+00:00",
+    "python_version": "3.11.14",
+    "platform": "macOS-15.3.1-arm64-arm-64bit"
+  },
+  "smoke_test": false,
+  "sae": [
+    "gpt2-small-res-jb",
+    "blocks.7.hook_resid_pre"
+  ],
+  "concepts": {
+    "months": {
+      "engels_cluster_id": 251,
+      "cluster_latents": [
+        3977,
+        4140,
+        5993,
+        7299,
+        9104,
+        9401,
+        10449,
+        11196,
+        12661,
+        14715,
+        17068,
+        17528,
+        19589,
+        21033,
+        22043,
+        23304
+      ],
+      "fraction_prompts_with_any_active_cluster_latent": 1.0,
+      "mean_active_cluster_latents_per_prompt": 2.9340277777777777,
+      "development": {
+        "c1_rsa_cyclic": {
+          "observed_rho": 0.6829802206839736,
+          "p_value": 9.999000099990002e-05,
+          "num_permutations": 10000,
+          "exact_enumeration": false
+        },
+        "c2_cyclic_minus_linear": {
+          "observed_difference": -0.029674657300703067,
+          "observed_rho_cyclic": 0.6829802206839736,
+          "observed_rho_linear": 0.7126548779846766,
+          "ci_low": -0.05568793146217561,
+          "ci_high": 0.02502116314434597,
+          "num_bootstrap": 2000
+        },
+        "c3_leave_one_value_out_probe": {
+          "mean_absolute_angular_error_degrees": 9.378850694727102,
+          "permutation_p_value": 0.000999000999000999,
+          "num_permutations": 1000,
+          "chosen_alpha_per_held_out_value": [
+            100.0,
+            100.0,
+            1000.0,
+            100.0,
+            1000.0,
+            1000.0,
+            1000.0,
+            1000.0,
+            1000.0,
+            10.0,
+            10.0,
+            1000.0
+          ],
+          "per_value_mean_error_degrees": [
+            23.220584754192334,
+            6.842106129784042,
+            10.12801072576304,
+            4.161481325537778,
+            4.1410804636850145,
+            3.8913744047262617,
+            8.73941660781729,
+            8.26336857971053,
+            3.1952579961463576,
+            1.108492729767183,
+            15.217450016207257,
+            23.637584603388134
+          ]
+        },
+        "pca_descriptive": {
+          "explained_variance_ratio_top2": [
+            0.23042297176680854,
+            0.17993861265953615
+          ],
+          "cyclic_adjacency_preserved_fraction": 1.0,
+          "top2_coordinates": [
+            [
+              -0.3676620704074652,
+              14.180494090878527
+            ],
+            [
+              3.3440854559783406,
+              13.870226053535498
+            ],
+            [
+              10.201527675235338,
+              8.931592938234065
+            ],
+            [
+              10.577174148595605,
+              1.1930774078483475
+            ],
+            [
+              15.329485343255808,
+              -5.092102701687054
+            ],
+            [
+              6.850508618366779,
+              -8.390987927708531
+            ],
+            [
+              3.881442514201143,
+              -9.171909919068177
+            ],
+            [
+              -1.9653132402096831,
+              -8.756311652255066
+            ],
+            [
+              -7.20346171124951,
+              -9.478911689992902
+            ],
+            [
+              -11.094685162846124,
+              -4.870213429658982
+            ],
+            [
+              -14.563505017727708,
+              0.963767033021914
+            ],
+            [
+              -14.989596553192499,
+              6.6212797968523684
+            ]
+          ]
+        },
+        "c1_threshold": 0.05,
+        "passes_c1": true,
+        "passes_c2": false,
+        "passes_c3": true,
+        "passes_all": false
+      },
+      "confirmation": {
+        "c1_rsa_cyclic": {
+          "observed_rho": 0.6766198163192505,
+          "p_value": 9.999000099990002e-05,
+          "num_permutations": 10000,
+          "exact_enumeration": false
+        },
+        "c2_cyclic_minus_linear": {
+          "observed_difference": -0.04137723906502788,
+          "observed_rho_cyclic": 0.6766198163192505,
+          "observed_rho_linear": 0.7179970553842784,
+          "ci_low": -0.048733430403324424,
+          "ci_high": -0.0077899134790166144,
+          "num_bootstrap": 2000
+        },
+        "c3_leave_one_value_out_probe": {
+          "mean_absolute_angular_error_degrees": 8.33788435510384,
+          "permutation_p_value": 0.000999000999000999,
+          "num_permutations": 1000,
+          "chosen_alpha_per_held_out_value": [
+            100.0,
+            100.0,
+            1000.0,
+            100.0,
+            1000.0,
+            1000.0,
+            1000.0,
+            1000.0,
+            1000.0,
+            100.0,
+            1000.0,
+            1000.0
+          ],
+          "per_value_mean_error_degrees": [
+            23.63256877829835,
+            6.277399288048497,
+            10.20137632204198,
+            3.0762451773052533,
+            3.656445418703605,
+            2.991514533957156,
+            8.579486748595249,
+            8.857857311902654,
+            2.92506802976447,
+            5.755940512581485,
+            1.1246285288828943,
+            22.97608161116449
+          ]
+        },
+        "pca_descriptive": {
+          "explained_variance_ratio_top2": [
+            0.2334160174116514,
+            0.17788086789341362
+          ],
+          "cyclic_adjacency_preserved_fraction": 1.0,
+          "top2_coordinates": [
+            [
+              -0.2158173327454274,
+              13.495730957041825
+            ],
+            [
+              3.4329161159745416,
+              13.73306333993122
+            ],
+            [
+              10.164869248994377,
+              8.90225237142386
+            ],
+            [
+              10.838815684044746,
+              1.0122887186816472
+            ],
+            [
+              15.000516074986596,
+              -4.996507506313465
+            ],
+            [
+              6.6707645357920615,
+              -8.10585584746656
+            ],
+            [
+              3.7215244704498405,
+              -8.803015720388425
+            ],
+            [
+              -1.8377718727782717,
+              -8.598515290278687
+            ],
+            [
+              -6.965664390452148,
+              -9.710859507092545
+            ],
+            [
+              -11.038031065514046,
+              -5.049147148737748
+            ],
+            [
+              -14.515596616164054,
+              1.0841424908581843
+            ],
+            [
+              -15.25652485258821,
+              7.036423142340725
+            ]
+          ]
+        },
+        "c1_threshold": 0.05,
+        "passes_c1": true,
+        "passes_c2": false,
+        "passes_c3": true,
+        "passes_all": false
+      },
+      "passes_on_both_template_halves": false
+    },
+    "days_of_week": {
+      "engels_cluster_id": 138,
+      "cluster_latents": [
+        2592,
+        4445,
+        4663,
+        4733,
+        6531,
+        8179,
+        9566,
+        20927,
+        24185
+      ],
+      "fraction_prompts_with_any_active_cluster_latent": 1.0,
+      "mean_active_cluster_latents_per_prompt": 3.0833333333333335,
+      "development": {
+        "c1_rsa_cyclic": {
+          "observed_rho": 0.7223569954963308,
+          "p_value": 0.002777777777777778,
+          "num_permutations": 5040,
+          "exact_enumeration": true
+        },
+        "c2_cyclic_minus_linear": {
+          "observed_difference": 0.06769489032312104,
+          "observed_rho_cyclic": 0.7223569954963308,
+          "observed_rho_linear": 0.6546621051732098,
+          "ci_low": 0.03846256342704468,
+          "ci_high": 0.14011680727125053,
+          "num_bootstrap": 2000
+        },
+        "c3_leave_one_value_out_probe": {
+          "mean_absolute_angular_error_degrees": 10.142804581046061,
+          "permutation_p_value": 0.002997002997002997,
+          "num_permutations": 1000,
+          "chosen_alpha_per_held_out_value": [
+            1000.0,
+            100.0,
+            1000.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "per_value_mean_error_degrees": [
+            19.865547047630113,
+            13.617019018652256,
+            21.64806195264104,
+            5.605418783067006,
+            3.013933631120698,
+            3.069905546768988,
+            4.179746087442335
+          ]
+        },
+        "pca_descriptive": {
+          "explained_variance_ratio_top2": [
+            0.4365996358170268,
+            0.279911767513096
+          ],
+          "cyclic_adjacency_preserved_fraction": 1.0,
+          "top2_coordinates": [
+            [
+              -1.2779151516021576,
+              12.10159095952895
+            ],
+            [
+              -9.280912966095944,
+              6.586268912455252
+            ],
+            [
+              -14.395210069819642,
+              2.2997573798123825
+            ],
+            [
+              -11.299534843443928,
+              -9.557811786764072
+            ],
+            [
+              3.081208553040622,
+              -14.39373817252185
+            ],
+            [
+              16.777853518980788,
+              -6.636518034816259
+            ],
+            [
+              16.394510958940252,
+              9.600450742305595
+            ]
+          ]
+        },
+        "c1_threshold": 0.05,
+        "passes_c1": true,
+        "passes_c2": true,
+        "passes_c3": true,
+        "passes_all": true
+      },
+      "confirmation": {
+        "c1_rsa_cyclic": {
+          "observed_rho": 0.6934627156764777,
+          "p_value": 0.002777777777777778,
+          "num_permutations": 5040,
+          "exact_enumeration": true
+        },
+        "c2_cyclic_minus_linear": {
+          "observed_difference": 0.039465242082123875,
+          "observed_rho_cyclic": 0.6934627156764777,
+          "observed_rho_linear": 0.6539974735943538,
+          "ci_low": -0.0027102067412604347,
+          "ci_high": 0.06869756897820012,
+          "num_bootstrap": 2000
+        },
+        "c3_leave_one_value_out_probe": {
+          "mean_absolute_angular_error_degrees": 11.75908281325305,
+          "permutation_p_value": 0.003996003996003996,
+          "num_permutations": 1000,
+          "chosen_alpha_per_held_out_value": [
+            1000.0,
+            100.0,
+            1000.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "per_value_mean_error_degrees": [
+            23.252752417039147,
+            15.134015769837118,
+            23.721022554517543,
+            7.500516374688374,
+            1.7537155490345622,
+            3.0802468839807773,
+            7.871310143673824
+          ]
+        },
+        "pca_descriptive": {
+          "explained_variance_ratio_top2": [
+            0.44259407865759165,
+            0.2741885472369017
+          ],
+          "cyclic_adjacency_preserved_fraction": 1.0,
+          "top2_coordinates": [
+            [
+              -1.769676880657876,
+              11.874851272252071
+            ],
+            [
+              -9.02371367466033,
+              6.284440679432788
+            ],
+            [
+              -14.155089890499255,
+              2.7333216022698754
+            ],
+            [
+              -11.291515643107005,
+              -9.240355467345427
+            ],
+            [
+              2.1713727538859806,
+              -14.030823626617588
+            ],
+            [
+              16.915338306780125,
+              -7.322535007650483
+            ],
+            [
+              17.15328502825837,
+              9.701100547658779
+            ]
+          ]
+        },
+        "c1_threshold": 0.05,
+        "passes_c1": true,
+        "passes_c2": false,
+        "passes_c3": true,
+        "passes_all": false
+      },
+      "passes_on_both_template_halves": false
+    }
+  }
+}

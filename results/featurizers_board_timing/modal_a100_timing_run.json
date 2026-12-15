@@ -1,0 +1,87 @@
+{
+  "kind": "board_featurizer_modal_timing_run",
+  "timing": {
+    "container_start_seconds": 16.188894033432007,
+    "levels": {
+      "1": {
+        "lanes": 1,
+        "threads_per_process": 8,
+        "lane_wall_seconds": [
+          168.7031810283661
+        ],
+        "lane_compute_seconds": [
+          140.9653377532959
+        ],
+        "max_lane_wall_seconds": 168.7031810283661,
+        "max_lane_compute_seconds": 140.9653377532959,
+        "link_equivalents_per_lane": 6
+      },
+      "2": {
+        "lanes": 2,
+        "threads_per_process": 4,
+        "lane_wall_seconds": [
+          226.60422682762146,
+          239.10516500473022
+        ],
+        "lane_compute_seconds": [
+          196.34482407569885,
+          207.78631258010864
+        ],
+        "max_lane_wall_seconds": 239.10516500473022,
+        "max_lane_compute_seconds": 207.78631258010864,
+        "link_equivalents_per_lane": 6
+      },
+      "4": {
+        "lanes": 4,
+        "threads_per_process": 2,
+        "lane_wall_seconds": [
+          361.5402121543884,
+          374.1517586708069,
+          363.57704973220825,
+          370.94191431999207
+        ],
+        "lane_compute_seconds": [
+          327.04809069633484,
+          339.9564232826233,
+          328.55205631256104,
+          336.5950057506561
+        ],
+        "max_lane_wall_seconds": 374.1517586708069,
+        "max_lane_compute_seconds": 339.9564232826233,
+        "link_equivalents_per_lane": 6
+      }
+    }
+  },
+  "device_equivalence": {
+    "device": "cuda",
+    "num_steps": 20,
+    "forward_tolerance": 0.0001,
+    "relative_loss_trajectory_tolerance": 0.001,
+    "per_kind": {
+      "batchtopk_sae": {
+        "max_abs_forward_reconstruction_difference": 5.960464477539063e-08,
+        "max_relative_loss_trajectory_difference": 1.2516828876424354e-07,
+        "matches": true
+      },
+      "vanilla_bsf": {
+        "max_abs_forward_reconstruction_difference": 9.5367431640625e-07,
+        "max_relative_loss_trajectory_difference": 8.49721414585621e-08,
+        "matches": true
+      }
+    },
+    "matches": true,
+    "torch_version": "2.15.0+cu132"
+  },
+  "gpu_name": "NVIDIA A100-SXM4-80GB",
+  "provenance": {
+    "git_commit": "8aa94281c328351705e2f1749be3391c854fc588",
+    "git_branch": "HEAD",
+    "git_tree_dirty": false,
+    "git_dirty_paths": [],
+    "git_untracked_paths": [],
+    "utc_timestamp": "2026-11-30T21:38:35+00:00",
+    "python_version": "3.11.14",
+    "platform": "macOS-15.3.1-arm64-arm-64bit"
+  },
+  "launch_record": "results/featurizers_board_launch_records/20261130T213844Z_TIMING_RUN.json"
+}

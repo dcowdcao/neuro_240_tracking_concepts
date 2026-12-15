@@ -1,0 +1,134 @@
+{
+  "app": "neuro240-gate",
+  "smoke_test": true,
+  "grid": "configs/training_time_interventions_grid.yaml",
+  "only": "",
+  "gpu": "A100",
+  "usd_per_gpu_second": 0.000583,
+  "budget_item": "smoke",
+  "estimated_total_usd": 0.1,
+  "estimated_worst_case_total_usd": 0.1,
+  "estimated_typical_total_usd": 0.1,
+  "confirm_estimate_usd": 0.1,
+  "budget_before_launch": {
+    "item": "smoke",
+    "estimated_cost_usd": 0.1,
+    "item_cap_usd": 5.0,
+    "spent_on_item_usd": 1.814,
+    "total_spent_usd": 123.18400000000003,
+    "total_budget_usd": 250.0,
+    "reserve_usd": 125.0,
+    "num_pending_rows": 2,
+    "violations": []
+  },
+  "git_commit": "0a12c55ce6abf5b883cad8fd060bfb16f44cd3c5",
+  "provenance": {
+    "git_commit": "0a12c55ce6abf5b883cad8fd060bfb16f44cd3c5",
+    "git_branch": "HEAD",
+    "git_tree_dirty": false,
+    "git_dirty_paths": [],
+    "git_untracked_paths": [],
+    "utc_timestamp": "2026-11-30T23:11:13+00:00",
+    "python_version": "3.11.14",
+    "platform": "macOS-15.3.1-arm64-arm-64bit"
+  },
+  "results_volume": "neuro240-results",
+  "runs": [
+    {
+      "run_name": "p_pilot__T-lora16__april_august_p010__seed0_SMOKE_TEST",
+      "expected_minutes": 3.0,
+      "worst_case_minutes": 3.0,
+      "estimated_usd": 0.1049,
+      "estimated_worst_case_usd": 0.1049,
+      "config": {
+        "num_steps": 12,
+        "relation_examples_per_batch": 6,
+        "wikitext_chunks_per_batch": 2,
+        "max_relation_tokens": 64,
+        "wikitext_chunk_tokens": 64,
+        "warmup_fraction": 0.05,
+        "eval_every_steps": 2,
+        "num_wikitext_validation_chunks": 10,
+        "save_final_weights": true,
+        "loss_mode": "answer_only_separate_means",
+        "wikitext_loss_weight": 1.0,
+        "early_stopping": false,
+        "early_stopping_patience_evaluations": 2,
+        "early_stopping_min_delta": 0.01,
+        "early_stopping_min_steps": 2,
+        "warmup_steps": 2,
+        "geometry_every_steps": 4,
+        "save_weights_every_evaluation": true,
+        "run_name": "p_pilot__T-lora16__april_august_p010__seed0_SMOKE_TEST",
+        "method": "lora",
+        "data_condition": "counterfactual",
+        "swap_arm": "april_august",
+        "lora_rank": 16,
+        "learning_rate": 0.001,
+        "seed": 0,
+        "extra": {
+          "phase": "p_pilot",
+          "condition": "T-lora16",
+          "concept": "months",
+          "arm_label": "april_august_p010",
+          "learning_rate_from": "T-lora16",
+          "learning_rate_concept": "months",
+          "protocol": "amendment7"
+        },
+        "checkpoint_segments": [
+          [
+            null,
+            4
+          ]
+        ],
+        "save_training_state": true,
+        "disable_dropout": true,
+        "critical_fraction": 0.1
+      }
+    }
+  ],
+  "status": "finished",
+  "results": [
+    {
+      "run_name": "p_pilot__T-lora16__april_august_p010__seed0_SMOKE_TEST",
+      "output_dir_on_volume": "gate_runs/p_pilot__T-lora16__april_august_p010__seed0_SMOKE_TEST",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "total_seconds": 42.347723960876465,
+      "final_step": 12,
+      "stop_reason": "reached num_steps",
+      "geometry_steps_saved": [
+        0,
+        4,
+        8,
+        12
+      ],
+      "weight_steps_saved": [
+        4,
+        8,
+        12
+      ],
+      "status": "completed",
+      "checkpoint_step_and_seconds_elapsed": [
+        [
+          0,
+          0.0
+        ],
+        [
+          4,
+          9.64
+        ],
+        [
+          8,
+          20.52
+        ],
+        [
+          12,
+          31.77
+        ]
+      ],
+      "wall_clock_seconds": 56.60046076774597
+    }
+  ],
+  "launch_wall_clock_seconds": 68.46067500114441,
+  "finished_utc": "2026-11-30T23:12:21+00:00"
+}

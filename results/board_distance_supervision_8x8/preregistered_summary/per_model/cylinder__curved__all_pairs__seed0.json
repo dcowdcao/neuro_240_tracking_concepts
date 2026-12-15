@@ -1,0 +1,689 @@
+{
+ "run_name": "cylinder__curved__all_pairs__seed0",
+ "topology": "cylinder",
+ "metric": "curved",
+ "arm": "all_pairs",
+ "arm_code": "A2",
+ "seed": 0,
+ "stage": "stage_2_curved_boards",
+ "run_directory": "/Users/dcao/Downloads/neuro_240/results/board_distance_supervision_8x8/cylinder__curved__all_pairs__seed0",
+ "provenance": {
+  "smoke_test": false,
+  "preregistered": true,
+  "git_commit": "bf6ad06b5d791f29617deea7df8149176969ebca",
+  "git_dirty": false,
+  "allow_dirty_tree": false,
+  "allow_unregistered_run": false,
+  "device": "cuda",
+  "torch_version": "2.15.0+cu132"
+ },
+ "primary_site": "blocks.0.hook_resid_pre",
+ "final_step": 20000,
+ "total_runtime_seconds": 426.42949986457825,
+ "edge_length_profile": "sphere_band",
+ "horizontal_edge_length_by_row": [
+  0.8643830736779516,
+  1.2457930217519761,
+  1.519916111298406,
+  1.6631450459094042,
+  1.6631450459094042,
+  1.519916111298406,
+  1.2457930217519761,
+  0.8643830736779516
+ ],
+ "held_out_undirected_edges": [
+  [
+   0,
+   7
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   16,
+   23
+  ],
+  [
+   19,
+   27
+  ],
+  [
+   32,
+   39
+  ],
+  [
+   39,
+   47
+  ],
+  [
+   40,
+   47
+  ],
+  [
+   48,
+   56
+  ]
+ ],
+ "validity": {
+  "status": "pre-registered, primary",
+  "label": "VALID",
+  "valid": true,
+  "walk_valid": true,
+  "has_distance_output": true,
+  "distance_generalizes": true,
+  "trained_pairs_learned": true,
+  "included_in_q2_to_q5_labels": true,
+  "included_in_any_question": true,
+  "walk_validation_destination_accuracy": 0.9999088644981384,
+  "ordinary_held_out_within_one_bin_accuracy": 1.0,
+  "trained_pairs_within_one_bin_accuracy": 1.0,
+  "minimum_walk_accuracy": 0.9,
+  "minimum_within_one_bin_accuracy": 0.9
+ },
+ "valid": true,
+ "distance_accuracy_by_pair_class": {
+  "note": "recomputed from distance_predictions; checked equal to the evaluation record",
+  "held_out_dependent": {
+   "num_pairs": 1138,
+   "exact_bin_accuracy": 1.0,
+   "within_one_bin_accuracy": 1.0,
+   "mean_absolute_error_edge_units": 0.0,
+   "mean_signed_bin_error": 0.0
+  },
+  "ordinary_held_out": {
+   "num_pairs": 290,
+   "exact_bin_accuracy": 1.0,
+   "within_one_bin_accuracy": 1.0,
+   "mean_absolute_error_edge_units": 0.0,
+   "mean_signed_bin_error": 0.0
+  },
+  "trained_ordinary": {
+   "num_pairs": 2604,
+   "exact_bin_accuracy": 1.0,
+   "within_one_bin_accuracy": 1.0,
+   "mean_absolute_error_edge_units": 0.0,
+   "mean_signed_bin_error": 0.0
+  },
+  "trained_pairs": {
+   "num_pairs": 3742,
+   "exact_bin_accuracy": 1.0,
+   "within_one_bin_accuracy": 1.0,
+   "mean_absolute_error_edge_units": 0.0,
+   "mean_signed_bin_error": 0.0
+  }
+ },
+ "ordinary_held_out_mean_signed_bin_error": 0.0,
+ "own_board_rho": 0.9137063958479441,
+ "held_out_edge_inference": {
+  "chance_accuracy": 0.015625,
+  "seam": {
+   "num_edges": 4,
+   "num_inferred": 4,
+   "inferred": true,
+   "walk_accuracy": 0.994140625,
+   "num_walks": 512,
+   "walk_binomial_p_value_vs_chance": 0.0,
+   "walk_level_above_chance": true,
+   "edges": [
+    {
+     "edge": [
+      0,
+      7
+     ],
+     "accuracy": 1.0,
+     "directed_accuracies": {
+      "0->7": 1.0,
+      "7->0": 1.0
+     },
+     "inferred": true
+    },
+    {
+     "edge": [
+      16,
+      23
+     ],
+     "accuracy": 0.984375,
+     "directed_accuracies": {
+      "16->23": 1.0,
+      "23->16": 0.96875
+     },
+     "inferred": true
+    },
+    {
+     "edge": [
+      32,
+      39
+     ],
+     "accuracy": 0.9921875,
+     "directed_accuracies": {
+      "32->39": 0.984375,
+      "39->32": 1.0
+     },
+     "inferred": true
+    },
+    {
+     "edge": [
+      40,
+      47
+     ],
+     "accuracy": 1.0,
+     "directed_accuracies": {
+      "40->47": 1.0,
+      "47->40": 1.0
+     },
+     "inferred": true
+    }
+   ]
+  },
+  "non_seam": {
+   "num_edges": 4,
+   "num_inferred": 4,
+   "inferred": true,
+   "walk_accuracy": 1.0,
+   "num_walks": 512,
+   "walk_binomial_p_value_vs_chance": 0.0,
+   "walk_level_above_chance": true,
+   "edges": [
+    {
+     "edge": [
+      2,
+      3
+     ],
+     "accuracy": 1.0,
+     "directed_accuracies": {
+      "2->3": 1.0,
+      "3->2": 1.0
+     },
+     "inferred": true
+    },
+    {
+     "edge": [
+      19,
+      27
+     ],
+     "accuracy": 1.0,
+     "directed_accuracies": {
+      "19->27": 1.0,
+      "27->19": 1.0
+     },
+     "inferred": true
+    },
+    {
+     "edge": [
+      39,
+      47
+     ],
+     "accuracy": 1.0,
+     "directed_accuracies": {
+      "39->47": 1.0,
+      "47->39": 1.0
+     },
+     "inferred": true
+    },
+    {
+     "edge": [
+      48,
+      56
+     ],
+     "accuracy": 1.0,
+     "directed_accuracies": {
+      "48->56": 1.0,
+      "56->48": 1.0
+     },
+     "inferred": true
+    }
+   ]
+  }
+ },
+ "q2_q5": {
+  "seam_closure": {
+   "topology": "cylinder",
+   "board_size": 8,
+   "seam": "left_right",
+   "has_seam": true,
+   "max_mean_ratio_true": 1.5,
+   "num_seam_edges": 8,
+   "num_held_out_seam_edges": 4,
+   "num_unflagged_held_out_seam_edges": 3,
+   "held_out_edges": [
+    {
+     "edge": [
+      0,
+      7
+     ],
+     "rows_joined": [
+      0,
+      0
+     ],
+     "held_out": true,
+     "adjacent_partner_flag": false,
+     "ratio_true": 1.129039136254963,
+     "ratio_other": 1.7438834385952082,
+     "true_distance": 0.4369268626607229,
+     "other_gluing_distance": 0.6748654632104197,
+     "row_denominator": 0.38699000648464216
+    },
+    {
+     "edge": [
+      16,
+      23
+     ],
+     "rows_joined": [
+      2,
+      2
+     ],
+     "held_out": true,
+     "adjacent_partner_flag": false,
+     "ratio_true": 1.2083492851321385,
+     "ratio_other": 1.4944435363272333,
+     "true_distance": 0.4763225766786197,
+     "other_gluing_distance": 0.5890988679206721,
+     "row_denominator": 0.3941927905609939
+    },
+    {
+     "edge": [
+      32,
+      39
+     ],
+     "rows_joined": [
+      4,
+      4
+     ],
+     "held_out": true,
+     "adjacent_partner_flag": true,
+     "ratio_true": 1.0997670951751368,
+     "ratio_other": 1.4320612451764514,
+     "true_distance": 0.42692522250715703,
+     "other_gluing_distance": 0.5559204930053583,
+     "row_denominator": 0.3881960320327365
+    },
+    {
+     "edge": [
+      40,
+      47
+     ],
+     "rows_joined": [
+      5,
+      5
+     ],
+     "held_out": true,
+     "adjacent_partner_flag": false,
+     "ratio_true": 1.0758012470588283,
+     "ratio_other": 1.4750284177137403,
+     "true_distance": 0.4296549741952131,
+     "other_gluing_distance": 0.5890988679206721,
+     "row_denominator": 0.39938136841713306
+    }
+   ],
+   "mean_ratio_true": 1.1282391909052665,
+   "mean_ratio_other": 1.5363541594531582,
+   "mean_ratio_true_unflagged": 1.1377298894819765,
+   "mean_ratio_other_unflagged": 1.5711184642120604,
+   "criterion_i_mean_ratio_true_within_limit": true,
+   "criterion_ii": true,
+   "seam_closed": true,
+   "seam_closed_rests_on_criterion_i_alone": false,
+   "seam_closed_undefined_reason": null,
+   "trained_edges": [
+    {
+     "edge": [
+      8,
+      15
+     ],
+     "rows_joined": [
+      1,
+      1
+     ],
+     "held_out": false,
+     "adjacent_partner_flag": false,
+     "ratio_true": 1.104386427624049,
+     "ratio_other": 1.6624951997299833,
+     "true_distance": 0.4105445830780015,
+     "other_gluing_distance": 0.6180159241097343,
+     "row_denominator": 0.3717399750748816
+    },
+    {
+     "edge": [
+      24,
+      31
+     ],
+     "rows_joined": [
+      3,
+      3
+     ],
+     "held_out": false,
+     "adjacent_partner_flag": true,
+     "ratio_true": 1.125065712090642,
+     "ratio_other": 1.4635141306622095,
+     "true_distance": 0.4273597857547522,
+     "other_gluing_distance": 0.5559204930053583,
+     "row_denominator": 0.37985317760739074
+    },
+    {
+     "edge": [
+      48,
+      55
+     ],
+     "rows_joined": [
+      6,
+      6
+     ],
+     "held_out": false,
+     "adjacent_partner_flag": false,
+     "ratio_true": 1.0682675752968365,
+     "ratio_other": 1.6371774824166814,
+     "true_distance": 0.40325888905397805,
+     "other_gluing_distance": 0.6180159241097343,
+     "row_denominator": 0.37748865394695297
+    },
+    {
+     "edge": [
+      56,
+      63
+     ],
+     "rows_joined": [
+      7,
+      7
+     ],
+     "held_out": false,
+     "adjacent_partner_flag": false,
+     "ratio_true": 1.0223426832323335,
+     "ratio_other": 1.906078340199196,
+     "true_distance": 0.36197031041613387,
+     "other_gluing_distance": 0.6748654632104197,
+     "row_denominator": 0.35405966742158795
+    }
+   ],
+   "mean_ratio_true_trained_edges": 1.0800155995609653,
+   "mean_ratio_other_trained_edges": 1.6673162882520174,
+   "all_rows_reference": {
+    "descriptive_only": true,
+    "mean_interior_neighbour_distance": 0.38148770894328987,
+    "true_gluing_trained_edges_ratio": 1.0505800912587067,
+    "true_gluing_held_out_edges_ratio": 1.159820876630659,
+    "other_gluing_all_rows_ratio": 1.5976273226463182
+   }
+  },
+  "lr_seam_moves_inferred": {
+   "num_edges": 4,
+   "num_inferred": 4,
+   "inferred": true,
+   "undefined_reason": null,
+   "num_other_edge_records_ignored": 4
+  },
+  "seam_closed": true,
+  "moves_inferred": true,
+  "outcome": "HELD",
+  "top_bottom_seam": {
+   "status": "pre-registered, descriptive",
+   "topology": "cylinder",
+   "board_size": 8,
+   "seam": "top_bottom",
+   "descriptive_only": true,
+   "has_seam": false,
+   "num_held_out_seam_edges": 0,
+   "held_out_edges": [],
+   "mean_ratio_true": null,
+   "mean_ratio_other": null,
+   "mean_ratio_true_trained_edges": null,
+   "mean_ratio_other_trained_edges": null
+  },
+  "secondary_margin_criterion": {
+   "status": "pre-registered, secondary",
+   "own_candidate": "cylinder",
+   "rho_by_candidate": {
+    "cylinder": 0.9137063958479443,
+    "mobius": 0.7687069979559785,
+    "torus": 0.8326371766201655,
+    "klein_bottle": 0.7815328429533405,
+    "flat_grid": 0.7506415481688828
+   },
+   "argmax_candidate": "cylinder",
+   "best_other_candidate": "torus",
+   "margin": 0.08106921922777888,
+   "margin_permutation_p_value": 0.000999000999000999,
+   "margin_bootstrap_lower": 0.05307168545293721,
+   "margin_bootstrap_upper": 0.10363985590658562,
+   "confidence_level": 0.95,
+   "significance_level": 0.01,
+   "num_permutations": 1000,
+   "num_bootstrap_resamples": 1000,
+   "selected": true
+  },
+  "secondary_persistent_homology": {
+   "status": "pre-registered, secondary",
+   "readout": {
+    "persistence_threshold_fraction": 0.43,
+    "by_field": {
+     "2": {
+      "estimated_b1_to_bmaxdim": [
+       1,
+       0
+      ],
+      "ground_truth": [
+       1,
+       0
+      ],
+      "matches": true
+     },
+     "3": {
+      "estimated_b1_to_bmaxdim": [
+       1,
+       0
+      ],
+      "ground_truth": [
+       1,
+       0
+      ],
+      "matches": true
+     }
+    },
+    "matches_all_fields": true
+   }
+  }
+ },
+ "q3": {
+  "status": "exploratory (not in pre-registration 14, section 4): rule Q3 is for arm A1",
+  "twin_reference_given": false,
+  "applicable_references": [
+   "TRUE",
+   "DETOUR"
+  ],
+  "sub_labels_with_a_label": [
+   "lr_seam",
+   "non_seam"
+  ],
+  "minimum_non_ambiguous_predictions": 20,
+  "minimum_bin_gap_from_true": 2,
+  "by_sub_label": {
+   "lr_seam": {
+    "num_ordered_pairs": 264,
+    "num_entering": 94,
+    "num_set_aside_true_within_one_bin_of_detour": 170,
+    "num_set_aside_true_within_one_bin_of_twin": 0,
+    "num_set_aside_detour_equals_twin": 0,
+    "counts": {
+     "TRUE": 94,
+     "DETOUR": 0,
+     "TWIN": 0,
+     "OTHER": 0,
+     "AMBIGUOUS": 0
+    },
+    "num_ambiguous": 0,
+    "denominator": 94,
+    "fractions": {
+     "TRUE": 1.0,
+     "DETOUR": 0.0,
+     "TWIN": 0.0,
+     "OTHER": 0.0
+    },
+    "exact_reference_bin_fraction": {
+     "TRUE": 1.0,
+     "DETOUR": 0.0
+    },
+    "label": "TRUE"
+   },
+   "more_than_one_kind": {
+    "num_ordered_pairs": 262,
+    "num_entering": 74,
+    "num_set_aside_true_within_one_bin_of_detour": 188,
+    "num_set_aside_true_within_one_bin_of_twin": 0,
+    "num_set_aside_detour_equals_twin": 0,
+    "counts": {
+     "TRUE": 74,
+     "DETOUR": 0,
+     "TWIN": 0,
+     "OTHER": 0,
+     "AMBIGUOUS": 0
+    },
+    "num_ambiguous": 0,
+    "denominator": 74,
+    "fractions": {
+     "TRUE": 1.0,
+     "DETOUR": 0.0,
+     "TWIN": 0.0,
+     "OTHER": 0.0
+    },
+    "exact_reference_bin_fraction": {
+     "TRUE": 1.0,
+     "DETOUR": 0.0
+    },
+    "label": null
+   },
+   "non_seam": {
+    "num_ordered_pairs": 612,
+    "num_entering": 210,
+    "num_set_aside_true_within_one_bin_of_detour": 402,
+    "num_set_aside_true_within_one_bin_of_twin": 0,
+    "num_set_aside_detour_equals_twin": 0,
+    "counts": {
+     "TRUE": 210,
+     "DETOUR": 0,
+     "TWIN": 0,
+     "OTHER": 0,
+     "AMBIGUOUS": 0
+    },
+    "num_ambiguous": 0,
+    "denominator": 210,
+    "fractions": {
+     "TRUE": 1.0,
+     "DETOUR": 0.0,
+     "TWIN": 0.0,
+     "OTHER": 0.0
+    },
+    "exact_reference_bin_fraction": {
+     "TRUE": 1.0,
+     "DETOUR": 0.0
+    },
+    "label": "TRUE"
+   },
+   "all": {
+    "num_ordered_pairs": 1138,
+    "num_entering": 378,
+    "num_set_aside_true_within_one_bin_of_detour": 760,
+    "num_set_aside_true_within_one_bin_of_twin": 0,
+    "num_set_aside_detour_equals_twin": 0,
+    "counts": {
+     "TRUE": 378,
+     "DETOUR": 0,
+     "TWIN": 0,
+     "OTHER": 0,
+     "AMBIGUOUS": 0
+    },
+    "num_ambiguous": 0,
+    "denominator": 378,
+    "fractions": {
+     "TRUE": 1.0,
+     "DETOUR": 0.0,
+     "TWIN": 0.0,
+     "OTHER": 0.0
+    },
+    "exact_reference_bin_fraction": {
+     "TRUE": 1.0,
+     "DETOUR": 0.0
+    },
+    "label": null
+   }
+  },
+  "labels": {
+   "lr_seam": "TRUE",
+   "non_seam": "TRUE"
+  }
+ },
+ "q4": {
+  "secondary_rsa_curved_minus_uniform": {
+   "status": "pre-registered, secondary",
+   "rsa_curved": 0.9137063958479441,
+   "rsa_uniform": 0.8355545962664389,
+   "difference": 0.0781517995815052
+  },
+  "descriptive_old_single_model_statistic": {
+   "status": "pre-registered, descriptive",
+   "descriptive_only": true,
+   "spearman_rho": 0.3419045778538026,
+   "undefined_reason": null,
+   "num_edges": 56,
+   "num_distinct_edge_lengths": 4,
+   "mean_embedding_distance_by_row": [
+    0.3869900064845829,
+    0.37173997507486184,
+    0.39419279056098444,
+    0.3798531776074409,
+    0.3881960320327207,
+    0.39938136841714134,
+    0.3774886539469761,
+    0.35405966742164124
+   ],
+   "horizontal_edge_length_by_row": [
+    0.8643830733675785,
+    1.2457930215180169,
+    1.5199161105260122,
+    1.6631450459094042,
+    1.6631450459094042,
+    1.5199161105260122,
+    1.2457930215180169,
+    0.8643830733675785
+   ]
+  },
+  "paired_log_ratio": {
+   "status": "pre-registered, primary",
+   "paired_uniform_run": "cylinder__uniform__all_pairs__seed0",
+   "paired_uniform_run_present": true,
+   "paired_uniform_validity": "VALID",
+   "label": "METRIC_NOT_CARRIED",
+   "statistic": {
+    "spearman_rho": -0.14031921981283227,
+    "undefined_reason": null,
+    "num_edges": 56,
+    "num_distinct_edge_lengths": 4,
+    "row_permutation_p_value": 0.7051587301587302,
+    "num_row_permutations": 40320,
+    "row_permutations_exhaustive": true,
+    "mean_log_ratio_by_row": [
+     0.08919076000685715,
+     -0.07967796523557144,
+     -0.004772423946428568,
+     0.02123661966514286,
+     -0.009077821437714286,
+     -0.014490987800714285,
+     -0.041303913906571434,
+     0.04669200779871429
+    ],
+    "horizontal_edge_length_by_row": [
+     0.8643830733675785,
+     1.2457930215180169,
+     1.5199161105260122,
+     1.6631450459094042,
+     1.6631450459094042,
+     1.5199161105260122,
+     1.2457930215180169,
+     0.8643830733675785
+    ]
+   },
+   "label_status": "METRIC_NOT_CARRIED",
+   "no_label_reason": null,
+   "row_permutation_p_value_status": "pre-registered, secondary; not calibrated on the null, not a significance test"
+  }
+ }
+}
